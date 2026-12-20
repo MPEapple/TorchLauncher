@@ -5,8 +5,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.torch.launcher.core.AppGraph
-import com.torch.launcher.core.easytier.EasyTierManager
-import com.torch.launcher.core.easytier.NetworkWatchdog
+import com.torch.launcher.core.terracotta.TerracottaManager
 import com.torch.launcher.core.lobby.AgreementState
 import com.torch.launcher.core.lobby.BlacklistEntry
 import com.torch.launcher.core.lobby.ChatMessage
@@ -70,8 +69,7 @@ data class LobbyUiState(
 class LobbyViewModel(app: Application) : AndroidViewModel(app) {
     private val store = LobbySessionStore()
     private val api = LobbyApi(store.serverBase)
-    private val watchdog = NetworkWatchdog(app)
-    val easyTier = EasyTierManager(app, viewModelScope, watchdog)
+    val terracotta = TerracottaManager(app, viewModelScope)
 
     private val _ui = MutableStateFlow(LobbyUiState(session = store.session.value))
     val ui: StateFlow<LobbyUiState> = _ui.asStateFlow()
@@ -94,7 +92,6 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
     private var lastChatId = 0L
 
     init {
-        watchdog.start()
         bootstrap()
     }
 
@@ -109,10 +106,11 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
             refreshAgreement()
             refresh()
             if (store.session.value != null) enterSession(store.session.value!!, reconnect = true)
-            _ui.value = _ui.value.copy(natHint = watchdog.predictNatHint(watchdog.current()))
+            // 陶瓦端口转发模式不建虚拟网卡，无 NAT 类型预测提示。
+            _ui.value = _ui.value.copy(natHint = "联机由陶瓦建立，无需配置虚拟网卡")
         }
         viewModelScope.launch {
-            easyTier.link.collect { snap ->
+            terracotta.link.collect { snap ->
                 _ui.value = _ui.value.copy(
                     linkMode = snap.mode,
                     linkMessage = snap.message,
@@ -215,12 +213,6 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
                             title = grant.title,
                             isHost = false,
                             hostToken = "",
-                            networkName = grant.network_name,
-                            networkSecret = grant.network_secret,
-                            peer = grant.peer,
-                            virtualIp = grant.virtual_ip,
-                            hostVirtualIp = grant.host_virtual_ip,
-                            allowRelay = grant.allow_relay,
                         ),
                     )
                     enterSession(store.session.value!!, reconnect = false)
@@ -250,12 +242,6 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
                 title = _ui.value.rooms.firstOrNull { it.code == grant.code }?.title ?: "$nickname 的房间",
                 isHost = true,
                 hostToken = grant.host_token,
-                networkName = grant.network_name,
-                networkSecret = grant.network_secret,
-                peer = grant.peer,
-                virtualIp = grant.virtual_ip,
-                hostVirtualIp = grant.virtual_ip,
-                allowRelay = grant.allow_relay,
             ),
         )
         _ui.value = _ui.value.copy(creating = false)
@@ -263,18 +249,15 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { announceHostIp() }
     }
 
+    /** 陶瓦模式下不再公告房主虚拟地址（连接由陶瓦按房间码建立）。保留方法签名以兼容调用点。 */
     private suspend fun announceHostIp() {
-        val s = store.session.value ?: return
-        runCatching { api.announce(s.code, s.hostToken, "房主地址：${s.virtualIp}") }
+        // 无需动作：陶瓦按 4 位房间码自动建连，服务端无需房主 IP。
     }
 
     private fun enterSession(session: LobbySession, reconnect: Boolean) {
         _ui.value = _ui.value.copy(session = session, joining = false)
-        if (!easyTier.hasVpnPermission()) {
-            _events.tryEmit(LobbyEvent.NeedVpnPermission)
-            return
-        }
-        easyTier.connect(session)
+        // 陶瓦端口转发模式不需要 VPN 权限，直接连接。
+        terracotta.connect(session)
         startSessionTasks(session)
     }
 
@@ -286,11 +269,10 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
         if (session.isHost) loadBlacklist() else loadRoomBans()
     }
 
-    /** VPN 授权完成：组网连接 + 补齐会话后台任务（首次授权路径）。 */
+    /** 兼容旧 UI 调用：陶瓦无需 VPN 授权，进入会话时已自动连接，此处仅刷新后台任务。 */
     fun onVpnGranted() {
         val session = store.session.value ?: return
-        easyTier.connect(session)
-        startSessionTasks(session)
+        if (!terracotta.hasVpnPermission()) terracotta.connect(session)
     }
 
     private fun startHeartbeat() {
@@ -446,15 +428,14 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
 
     fun launchGame() {
         val s = store.session.value ?: return
-        val hostIp = if (s.isHost) s.virtualIp else s.hostVirtualIp
-        if (hostIp.isNullOrBlank()) {
-            toast("尚未获取房主地址")
-            return
-        }
+        // 陶瓦访客连接后给出本地转发地址（如 127.0.0.1 或 127.0.0.1:25570）；房主用本地默认端口。
+        val url = terracotta.gameUrl
+        val host = url?.substringBefore(':')?.takeIf { it.isNotBlank() } ?: "127.0.0.1"
+        val port = url?.substringAfter(':', "")?.toIntOrNull() ?: 25565
         viewModelScope.launch {
-            val entry = ServerList.Entry(name = "联机房间 ${RoomCode.display(s.code)}", host = hostIp, port = 25565)
+            val entry = ServerList.Entry(name = "联机房间 ${RoomCode.display(s.code)}", host = host, port = port)
             AppGraph.servers.add(entry)
-            _events.emit(LobbyEvent.LaunchGame(hostIp, s.code))
+            _events.emit(LobbyEvent.LaunchGame("$host:$port", s.code))
         }
     }
 
@@ -462,7 +443,7 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
         val s = store.session.value
         heartbeatJob?.cancel()
         chatJob?.cancel()
-        easyTier.disconnect()
+        terracotta.disconnect()
         if (s != null) viewModelScope.launch { runCatching { api.leaveRoom(s.code, clientId) } }
         store.clear()
         lastChatId = 0
@@ -506,7 +487,7 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
         discoverJob?.cancel()
         heartbeatJob?.cancel()
         chatJob?.cancel()
-        watchdog.stop()
+        terracotta.disconnect()
         super.onCleared()
     }
 }

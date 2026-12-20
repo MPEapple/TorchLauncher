@@ -32,17 +32,5 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density|uiMode"
             android:theme="@style/Theme.Sf">
         </activity>
-        <service
-            android:name=".core.easytier.EasyTierVpnService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse"
-            android:permission="android.permission.BIND_VPN_SERVICE">
-            <intent-filter>
-                <action android:name="android.net.VpnService"/>
-            </intent-filter>
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="virtual_network_adapter_for_lan_gaming"/>
-        </service>
     </application>
 </manifest>

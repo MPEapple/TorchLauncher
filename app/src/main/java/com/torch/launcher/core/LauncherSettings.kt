@@ -59,6 +59,29 @@ class LauncherSettings {
             mm.encode(SettingKey.RENDERER_ID, value.name)
         }
 
+    /** 用户是否手动选过渲染器（null 表示从未设置，可按版本智能选择）。 */
+    val rendererManuallySet: Boolean
+        get() = !mm.decodeString(SettingKey.RENDERER_ID, null).isNullOrBlank()
+
+    /**
+     * 启动某个版本时实际使用的渲染器。
+     *
+     * 用户手动选过就尊重用户选择；从未选过时按版本智能默认：
+     * 1.17+ 用 MobileGlues（可直接跑 Sodium，FPS 明显更好），旧版用 GL4ES 保证兼容。
+     * 这是性能差异化优势，且完全不覆盖用户的显式选择。
+     */
+    fun rendererFor(versionId: String): RendererSpec {
+        if (rendererManuallySet) return renderer
+        return if (supportsModernRenderer(versionId)) RendererSpec.MOBILEGLUES else RendererSpec.GL4ES
+    }
+
+    private fun supportsModernRenderer(versionId: String): Boolean {
+        val parts = versionId.removePrefix("release ").split(".")
+        val major = parts.getOrNull(0)?.toIntOrNull() ?: return false
+        val minor = parts.getOrNull(1)?.toIntOrNull() ?: return false
+        return major > 1 || (major == 1 && minor >= 17)
+    }
+
     var playerName: String
         get() = mm.decodeString(SettingKey.PLAYER_NAME, null)?.takeIf { it.isNotBlank() } ?: Defaults.PLAYER_NAME
         set(value) {

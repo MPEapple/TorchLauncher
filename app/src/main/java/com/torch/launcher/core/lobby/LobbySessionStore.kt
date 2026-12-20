@@ -5,17 +5,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.util.UUID
 
+/**
+ * 大厅会话。陶瓦架构下服务端只做协调，连接由陶瓦按 4 位房间码建立，
+ * 故不再保存 EasyTier 时代的 network_name/secret/peer/virtual_ip 等组网字段。
+ */
 data class LobbySession(
     val code: String,
     val title: String,
     val isHost: Boolean,
     val hostToken: String,
-    val networkName: String,
-    val networkSecret: String,
-    val peer: String,
-    val virtualIp: String,
-    val hostVirtualIp: String?,
-    val allowRelay: Boolean,
 )
 
 class LobbySessionStore {
@@ -55,12 +53,8 @@ class LobbySessionStore {
         mm.encode(KEY_TITLE, session.title)
         mm.encode(KEY_HOST, session.isHost)
         mm.encode(KEY_TOKEN, session.hostToken)
-        mm.encode(KEY_NET, session.networkName)
-        mm.encode(KEY_SECRET, session.networkSecret)
-        mm.encode(KEY_PEER, session.peer)
-        mm.encode(KEY_VIP, session.virtualIp)
-        mm.encode(KEY_HOST_VIP, session.hostVirtualIp)
-        mm.encode(KEY_RELAY, session.allowRelay)
+        // 清理 EasyTier 时代遗留字段（陶瓦模式不再使用）。
+        for (key in LEGACY_KEYS) mm.removeValueForKey(key)
         _session.value = session
     }
 
@@ -76,12 +70,6 @@ class LobbySessionStore {
             title = mm.decodeString(KEY_TITLE, "") ?: "",
             isHost = mm.decodeBool(KEY_HOST, false),
             hostToken = mm.decodeString(KEY_TOKEN, "") ?: "",
-            networkName = mm.decodeString(KEY_NET, "") ?: "",
-            networkSecret = mm.decodeString(KEY_SECRET, "") ?: "",
-            peer = mm.decodeString(KEY_PEER, "") ?: "",
-            virtualIp = mm.decodeString(KEY_VIP, "") ?: "",
-            hostVirtualIp = mm.decodeString(KEY_HOST_VIP, null),
-            allowRelay = mm.decodeBool(KEY_RELAY, true),
         )
     }
 
@@ -94,14 +82,10 @@ class LobbySessionStore {
         private const val KEY_TITLE = "title"
         private const val KEY_HOST = "is_host"
         private const val KEY_TOKEN = "host_token"
-        private const val KEY_NET = "network_name"
-        private const val KEY_SECRET = "network_secret"
-        private const val KEY_PEER = "peer"
-        private const val KEY_VIP = "virtual_ip"
-        private const val KEY_HOST_VIP = "host_vip"
-        private const val KEY_RELAY = "allow_relay"
-        private val SESSION_KEYS = listOf(
-            KEY_CODE, KEY_TITLE, KEY_HOST, KEY_TOKEN, KEY_NET, KEY_SECRET, KEY_PEER, KEY_VIP, KEY_HOST_VIP, KEY_RELAY,
+        private val SESSION_KEYS = listOf(KEY_CODE, KEY_TITLE, KEY_HOST, KEY_TOKEN)
+        /** EasyTier 时代遗留键，save 时清理，避免残留。 */
+        private val LEGACY_KEYS = listOf(
+            "network_name", "network_secret", "peer", "virtual_ip", "host_vip", "allow_relay",
         )
     }
 }

@@ -349,7 +349,8 @@ private fun GameScreen(instanceId: String, input: GameInput, quickPlay: String?,
                 accessToken = Protocol.OFFLINE_ACCESS_TOKEN,
                 versionType = Protocol.VERSION_TYPE_RELEASE,
                 extraJvmArgs = instance.jvmArgs,
-                renderer = AppGraph.settings.renderer,
+                // 未手动选过渲染器时按版本智能默认（1.17+ MobileGlues，旧版 GL4ES）；手动选择始终优先。
+                renderer = AppGraph.settings.rendererFor(installed.versionId),
                 quickPlayServer = quickPlay,
             )
 

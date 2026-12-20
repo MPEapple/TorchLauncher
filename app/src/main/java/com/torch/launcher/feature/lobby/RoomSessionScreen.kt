@@ -79,7 +79,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                if (ui.linkMode == LinkMode.Relay) "当前网络无法直连，已自动切换为节点中继" else ui.linkMessage.ifBlank { "我的虚拟地址 ${session.virtualIp}" },
+                ui.linkMessage.ifBlank { "房间 ${RoomCode.display(session.code)} · 连接由陶瓦建立" },
                 color = WoodDark.copy(alpha = 0.75f),
                 fontSize = 12.sp,
             )
@@ -149,7 +149,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
             Spacer(Modifier.height(10.dp))
             val started = ui.detail?.started == true
             val allReady = ui.members.isNotEmpty() && ui.members.all { it.ready }
-            val meReady = ui.members.firstOrNull { it.virtual_ip == session.virtualIp }?.ready == true
+            val meReady = ui.members.firstOrNull { it.client_id == vm.clientId }?.ready == true
             when {
                 started -> {
                     // 已开局：任何人（含后加入者）点立即加入，QuickPlay 直连房主
@@ -163,7 +163,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                 session.isHost -> {
                     WoodButton(
                         "开局",
-                        onClick = { vm.startGame(session.virtualIp, 25565) },
+                        onClick = { vm.startGame(ui.detail?.host_ip.orEmpty(), 25565) },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = allReady && (ui.linkMode == LinkMode.Connected || ui.linkMode == LinkMode.Relay),
                     )
@@ -214,7 +214,7 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
     // 从公开转私密时必须设新密码；原本已是私密房则留空表示沿用旧密码。
     val needNewPassword = !editPublic && ui.detail?.public == true
     val passwordOk = editPublic || !needNewPassword || editPassword.length >= minPassword
-    val me = ui.session?.let { s -> ui.members.firstOrNull { it.virtual_ip == s.virtualIp } }?.client_id
+    val me = vm.clientId
     Box(Modifier.fillMaxSize().background(Color(0x88000000)).clickable(onClick = onDismiss)) {
         Column(
             Modifier
