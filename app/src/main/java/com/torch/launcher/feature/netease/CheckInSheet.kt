@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.netease
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,9 +25,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.torch.launcher.R
 import androidx.compose.ui.unit.sp
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.CheckInResult
@@ -55,7 +58,16 @@ fun CheckInSheet(onDismiss: () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("每日签到", fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3A2E20))
             Spacer(Modifier.height(4.dp))
-            Text("连续签到 $streak 天 · 💎 $coins 碎片", fontSize = 13.sp, color = Color(0xFF8A6A42))
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text("连续签到 $streak 天 · ", fontSize = 13.sp, color = Color(0xFF8A6A42))
+                Image(
+                    painter = painterResource(R.drawable.ic_gem),
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                )
+                Spacer(Modifier.width(3.dp))
+                Text("$coins 碎片", fontSize = 13.sp, color = Color(0xFF8A6A42))
+            }
 
             Spacer(Modifier.height(16.dp))
 

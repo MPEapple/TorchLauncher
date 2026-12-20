@@ -92,7 +92,6 @@ fun GameHomePage(
     onContinue: () -> Unit,
     onOpenWardrobe: () -> Unit = {},
     onCheckIn: () -> Unit = {},
-    onBannerAction: (String) -> Unit = {},
 ) {
 
     val vault = com.torch.launcher.core.AppGraph.skinVault
@@ -116,14 +115,6 @@ fun GameHomePage(
                 null,
                 Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
-            )
-
-            BannerCarousel(
-                Modifier
-                    .align(Alignment.TopCenter)
-                    .statusBarsPadding()
-                    .padding(top = 62.dp, start = 84.dp, end = 12.dp),
-                onBannerClick = onBannerAction,
             )
 
             MainScreenCharacter(
@@ -195,7 +186,11 @@ fun GameHomePage(
                         .border(2.dp, Color(0xFFB26A00), RoundedCornerShape(8.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("🎁", fontSize = 24.sp)
+                    Image(
+                        painter = painterResource(R.drawable.ic_gift),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                    )
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(

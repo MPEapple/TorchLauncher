@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.me
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,11 +20,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.Achievement
 import com.torch.launcher.core.profile.Stats
@@ -50,10 +53,10 @@ fun ProfileStatsPanel() {
         Spacer(Modifier.height(10.dp))
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatCell("🔥", "${stats.launches}", "打开次数", Modifier.weight(1f))
-            StatCell("🎮", "${stats.plays}", "游玩次数", Modifier.weight(1f))
-            StatCell("⏳", "${stats.minutes}", "游玩分钟", Modifier.weight(1f))
-            StatCell("📅", "${stats.streak}", "连续签到", Modifier.weight(1f))
+            StatCell(R.drawable.ic_flame, "${stats.launches}", "打开次数", Modifier.weight(1f))
+            StatCell(R.drawable.ic_gamepad, "${stats.plays}", "游玩次数", Modifier.weight(1f))
+            StatCell(R.drawable.ic_hourglass, "${stats.minutes}", "游玩分钟", Modifier.weight(1f))
+            StatCell(R.drawable.ic_calendar, "${stats.streak}", "连续签到", Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(14.dp))
@@ -73,7 +76,7 @@ fun ProfileStatsPanel() {
 }
 
 @Composable
-private fun StatCell(icon: String, value: String, label: String, modifier: Modifier = Modifier) {
+private fun StatCell(iconRes: Int, value: String, label: String, modifier: Modifier = Modifier) {
     Column(
         modifier
             .clip(RoundedCornerShape(8.dp))
@@ -82,7 +85,11 @@ private fun StatCell(icon: String, value: String, label: String, modifier: Modif
             .padding(vertical = 10.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(icon, fontSize = 18.sp)
+        Image(
+            painter = painterResource(iconRes),
+            contentDescription = label,
+            modifier = Modifier.size(20.dp),
+        )
         Spacer(Modifier.height(2.dp))
         Text(value, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3A2E20))
         Text(label, fontSize = 10.sp, color = Color(0xFF7A6A50), textAlign = TextAlign.Center)
@@ -108,7 +115,11 @@ private fun AchievementRow(ach: Achievement) {
                 .background(if (ach.unlocked) Green else Color(0xFFC9B694)),
             contentAlignment = Alignment.Center,
         ) {
-            Text(ach.icon, fontSize = 17.sp)
+            Image(
+                painter = painterResource(ach.iconRes),
+                contentDescription = ach.title,
+                modifier = Modifier.size(20.dp),
+            )
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {

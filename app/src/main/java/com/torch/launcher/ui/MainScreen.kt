@@ -277,14 +277,6 @@ fun MainScreen(vm: LauncherViewModel = viewModel(), socialVm: SocialViewModel = 
                     },
                     onOpenWardrobe = { overlay = "wardrobe" },
                     onCheckIn = { showCheckIn = true },
-                    onBannerAction = { action ->
-                        when (action) {
-                            "checkin" -> showCheckIn = true
-                            "versions" -> showVersions = true
-                            "server" -> tab = TAB_FRIENDS
-                            "skins" -> overlay = "wardrobe"
-                        }
-                    },
                 )
                 TAB_COMMUNITY -> Box(Modifier.statusBarsPadding()) {
                     LayoutMarketScreen(onBack = {}, showBack = false)

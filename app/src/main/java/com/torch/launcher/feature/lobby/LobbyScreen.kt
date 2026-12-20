@@ -135,7 +135,11 @@ fun LobbyScreen(
                             .clickable { vm.addLan(w) }.padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("📡", fontSize = 18.sp)
+                        Image(
+                            painter = androidx.compose.ui.res.painterResource(R.drawable.ic_radar),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
                         Spacer(Modifier.width(10.dp))
                         Text(w.motd, Modifier.weight(1f), fontSize = 13.sp, color = Wood,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)

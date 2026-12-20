@@ -1,5 +1,6 @@
 package com.torch.launcher.core.profile
 
+import com.torch.launcher.R
 import com.tencent.mmkv.MMKV
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -85,12 +86,12 @@ class PlayerProfile {
     fun achievements(): List<Achievement> {
         val s = snapshot()
         return listOf(
-            Achievement("first", "初次点火", "第一次打开火把启动器", s.launches >= 1, "1 次启动", s.launches, 1, "🔥"),
-            Achievement("play1", "启程", "第一次启动游戏", s.plays >= 1, "1 次游玩", s.plays, 1, "🎮"),
-            Achievement("play10", "老手", "累计启动游戏 10 次", s.plays >= 10, "10 次游玩", s.plays, 10, "⚔️"),
-            Achievement("check3", "坚持不懈", "连续签到 3 天", s.bestStreak >= 3, "连续 3 天", s.bestStreak.toLong(), 3, "📅"),
-            Achievement("check7", "一周之约", "连续签到 7 天", s.bestStreak >= 7, "连续 7 天", s.bestStreak.toLong(), 7, "🏆"),
-            Achievement("time60", "沉浸其中", "累计游玩 60 分钟", s.minutes >= 60, "60 分钟", s.minutes, 60, "⏳"),
+            Achievement("first", "初次点火", "第一次打开火把启动器", s.launches >= 1, "1 次启动", s.launches, 1, R.drawable.ic_flame),
+            Achievement("play1", "启程", "第一次启动游戏", s.plays >= 1, "1 次游玩", s.plays, 1, R.drawable.ic_gamepad),
+            Achievement("play10", "老手", "累计启动游戏 10 次", s.plays >= 10, "10 次游玩", s.plays, 10, R.drawable.ic_sword),
+            Achievement("check3", "坚持不懈", "连续签到 3 天", s.bestStreak >= 3, "连续 3 天", s.bestStreak.toLong(), 3, R.drawable.ic_calendar),
+            Achievement("check7", "一周之约", "连续签到 7 天", s.bestStreak >= 7, "连续 7 天", s.bestStreak.toLong(), 7, R.drawable.ic_trophy),
+            Achievement("time60", "沉浸其中", "累计游玩 60 分钟", s.minutes >= 60, "60 分钟", s.minutes, 60, R.drawable.ic_hourglass),
         )
     }
 
@@ -145,5 +146,5 @@ data class Achievement(
     val targetLabel: String,
     val progress: Long,
     val target: Long,
-    val icon: String,
+    val iconRes: Int,
 )
