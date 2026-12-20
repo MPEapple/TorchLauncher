@@ -94,13 +94,11 @@ class AuthlibAuth(private val http: TorchHttp) {
         return account.copy(accessToken = access)
     }
 
-    suspend fun uploadSkin(account: Account, png: ByteArray, slim: Boolean): Boolean {
-        if (account.authServer.isBlank()) return false
+    /** 外置登录换肤。失败抛异常，由调用方带出原因。 */
+    suspend fun uploadSkin(account: Account, png: ByteArray, slim: Boolean) {
+        if (account.authServer.isBlank()) throw IllegalStateException("外置登录认证服务器地址为空，请重新登录")
         val url = "${account.authServer}/api/user/profile/${account.uuidDashed}/skin"
-        return runCatching {
-            http.postMultipart(url, account.accessToken, png, "skin.png", slim)
-            true
-        }.getOrDefault(false)
+        http.postMultipart(url, account.accessToken, png, "skin.png", slim)
     }
 
     fun javaAgentArg(injectorJarPath: String, serverUrl: String): String =

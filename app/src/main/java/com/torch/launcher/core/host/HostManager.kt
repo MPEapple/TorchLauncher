@@ -53,6 +53,7 @@ class HostManager(
     )
 
     private val hostsRoot: File get() = File(paths.root, "hosts")
+    private val json = Json { ignoreUnknownKeys = true }
     fun hostDir(name: String): File = File(hostsRoot, name)
 
     /** 安装开服实例：下载核心 + 生成 eula/properties。 */
@@ -63,18 +64,31 @@ class HostManager(
     ): File = withContext(Dispatchers.IO) {
         val dir = hostDir(name).also { it.mkdirs() }
         val jar = File(dir, "server.jar")
-        // 原版需要解析真实 sha1 直链；Paper 用 api 固定格式
-        val url = when (config.core) {
+        // 原版走 BMCL 清单解析；Paper 走 v3 API 拿真实直链（两者都返回直链）
+        val resolved = when (config.core) {
             Core.VANILLA -> resolveVanillaUrl(config.version)
-            Core.PAPER -> serverJarUrl(config)
+            Core.PAPER -> resolvePaperUrl(config.version)
         }
+        // 直链已经指向具体下载域名，只有原版 piston-data 需要镜像改写；
+        // 反代类镜像不改下载直链，避免把 fill-data 之类改坏。
+        val candidates = listOf(Mirror.BMCLAPI.rewrite(resolved), resolved).distinct()
 
         downloader.download(
-            mirrors = Mirror.fallbackOrder.map { it.rewrite(url) } + url,
+            mirrors = candidates,
             target = jar,
             expectSize = 0L,
             onProgress = { downloaded -> onProgress(downloaded, -1L) },
         )
+        // 防止 API 失效时把错误页（几百字节的 JSON）当成 server.jar 存下来。
+        // server.jar 本质是 zip，合法 jar 以 PK 魔数开头且有合理体积。
+        if (!jar.isFile || jar.length() < 1024L) {
+            throw IllegalStateException("服务端核心下载异常：文件过小（${jar.length()} 字节），可能下载源已失效")
+        }
+        java.util.zip.ZipFile(jar).use { check ->
+            if (check.getEntry("META-INF/MANIFEST.MF") == null) {
+                throw IllegalStateException("服务端核心不是合法 jar（缺少 MANIFEST.MF），下载源可能返回了错误内容")
+            }
+        }
 
         // eula 不自动同意，写好模板让用户去 UI 确认
         val eula = File(dir, "eula.txt")
@@ -123,33 +137,31 @@ class HostManager(
         else HostState(true, message = "服务端已启动（版本 ${config.version}）")
     }
 
-    /** 下发控制台指令。开服进程是独立 JVM，这里通过写入 stdin 由宿主转发。 */
-    fun command(name: String, line: String): Boolean {
-        val cmdFile = File(hostDir(name), ".cmd")
-        return try {
-            cmdFile.writeText(line + "\n", Charsets.UTF_8)
-            true
-        } catch (_: Throwable) {
-            false
-        }
-    }
-
     fun list(): List<String> =
         hostsRoot.listFiles()?.filter { it.isDirectory && File(it, "server.jar").isFile }
             ?.map { it.name } ?: emptyList()
 
-    private fun serverJarUrl(config: HostConfig): String {
-        // 原版 server.jar 走 BMCL 镜像（piston-data 会被 Mirror.rewrite 改写）
-        return when (config.core) {
-            Core.VANILLA -> "https://piston-data.mojang.com/v1/objects/PLACEHOLDER/server.jar"
-            Core.PAPER -> "https://api.papermc.io/v2/projects/paper/versions/${config.version}/builds/latest/downloads/paper-${config.version}.jar"
-        }
+    /**
+     * Paper 核心直链：走 PaperMC v3 (Fill) API。
+     * 老 api.papermc.io/v2 已于 2026-07 下线（返回 sunset），builds/latest 路径也不存在。
+     * v3 的 builds 是降序数组，第一个即最新；直链在 downloads["server:default"].url。
+     */
+    suspend fun resolvePaperUrl(version: String): String = withContext(Dispatchers.IO) {
+        val api = "https://fill.papermc.io/v3/projects/paper/versions/$version/builds"
+        val text = http.getString(api)
+        val arr = json.parseToJsonElement(text).jsonArray
+        val first = arr.firstOrNull()
+            ?: throw IllegalStateException("版本 $version 没有可用的 Paper 构建")
+        val url = first.jsonObject["downloads"]?.jsonObject
+            ?.get("server:default")?.jsonObject
+            ?.get("url")?.jsonPrimitive?.content
+            ?: throw IllegalStateException("Paper 构建 $version 缺少下载直链")
+        url
     }
 
     /** 真正解析原版 server.jar 的直链：从 manifest 拿版本元数据，再取 server 下载项。 */
     suspend fun resolveVanillaUrl(version: String): String = withContext(Dispatchers.IO) {
         val manifest = http.getString(Mirror.BMCLAPI.versionManifest)
-        val json = Json { ignoreUnknownKeys = true }
         val root = json.parseToJsonElement(manifest).jsonObject
         val entries = root["versions"]?.jsonArray ?: emptyList()
         val entry = entries.firstOrNull {
@@ -178,15 +190,26 @@ class HostManager(
         props.writeText(text, Charsets.UTF_8)
     }
 
+    /**
+     * MC 版本 → Java 主版本。与 VersionRepository.majorFor 保持同一套规则：
+     * 1.20.5+ 用 21（不是看 minor>=21，1.20.5 的 minor 是 20，最容易漏），
+     * 1.18+ 用 17，1.17 用 16，更早用 8。新的 26.x 版本号用 25。
+     */
     private fun javaMajorFor(version: String): Int {
         val parts = version.split(".").mapNotNull { it.toIntOrNull() }
-        if (parts.size < 2) return 17
+        if (parts.isEmpty()) return 8
         val major = parts[0]
+        // 26.x 及以后的新版本号体系
+        if (major >= 26) return 25
+        if (major > 1) return 21
+        if (parts.size < 2) return 8
         val minor = parts[1]
+        val patch = parts.getOrNull(2) ?: 0
         return when {
-            major > 1 -> 25
-            major == 1 && minor >= 21 -> 21
-            major == 1 && minor >= 18 -> 17
+            minor > 20 -> 21
+            minor == 20 && patch >= 5 -> 21
+            minor >= 18 -> 17
+            minor >= 17 -> 16
             else -> 8
         }
     }

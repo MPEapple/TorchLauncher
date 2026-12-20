@@ -87,7 +87,9 @@ class JreManager(
                 if (entry.isDirectory) {
                     out.mkdirs()
                 } else if (entry.isSymbolicLink) {
-
+                    // JRE 包里的符号链接都是 legal/ 下的许可证文档，跳过不影响 java 运行。
+                    // 真正的可执行文件和 .so 在 bin-arm64.tar.xz 里，都是普通文件。
+                    // 这里不建链接：Android 私有目录建 symlink 可能失败，且链接目标可能排在后面。
                     out.parentFile?.mkdirs()
                 } else {
                     out.parentFile?.mkdirs()

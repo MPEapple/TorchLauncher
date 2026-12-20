@@ -35,13 +35,17 @@ class SkinApply(
     ): Result {
         val acc = account ?: return Result(false, "没有选中的账号", Account.Type.Offline)
         return when (acc.type) {
-            Account.Type.Microsoft -> {
-                val ok = microsoft.uploadSkin(acc.accessToken, png, slim)
-                Result(ok, if (ok) "已更新正版皮肤" else "正版皮肤上传失败，请重新登录", acc.type)
+            Account.Type.Microsoft -> try {
+                microsoft.uploadSkin(acc.accessToken, png, slim)
+                Result(true, "已更新正版皮肤", acc.type)
+            } catch (t: Throwable) {
+                Result(false, "正版皮肤上传失败：${t.message ?: t.javaClass.simpleName}", acc.type)
             }
-            Account.Type.Authlib -> {
-                val ok = authlib.uploadSkin(acc, png, slim)
-                Result(ok, if (ok) "已更新外置登录皮肤" else "外置皮肤上传失败，请检查账号", acc.type)
+            Account.Type.Authlib -> try {
+                authlib.uploadSkin(acc, png, slim)
+                Result(true, "已更新外置登录皮肤", acc.type)
+            } catch (t: Throwable) {
+                Result(false, "外置皮肤上传失败：${t.message ?: t.javaClass.simpleName}", acc.type)
             }
             Account.Type.Offline -> {
                 val entry = vault.importBytes(png, localName)

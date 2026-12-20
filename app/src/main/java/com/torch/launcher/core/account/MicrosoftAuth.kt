@@ -218,15 +218,10 @@ class MicrosoftAuth(private val http: TorchHttp) {
         )
     }
 
-    /** 正版账号换肤：把 PNG 上传到 Mojang 官方 profile。返回是否成功。 */
-    suspend fun uploadSkin(accessToken: String, png: ByteArray, slim: Boolean): Boolean {
-        if (accessToken.isBlank()) return false
-        return try {
-            http.uploadSkinToMojang("$PROFILE_URL/skin", accessToken, png, slim)
-            true
-        } catch (t: Throwable) {
-            false
-        }
+    /** 正版账号换肤：把 PNG 上传到 Mojang 官方 profile。失败抛异常，由调用方带出原因。 */
+    suspend fun uploadSkin(accessToken: String, png: ByteArray, slim: Boolean) {
+        if (accessToken.isBlank()) throw IllegalStateException("正版 accessToken 为空，请重新登录")
+        http.uploadSkinToMojang("$PROFILE_URL/skin", accessToken, png, slim)
     }
 
     private fun form(vararg pairs: Pair<String, String>): String =
