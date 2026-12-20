@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -175,7 +176,6 @@ class AccountViewModel(app: Application) : AndroidViewModel(app) {
     fun clearError() = _state.update { it.copy(error = null) }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountScreen(onBack: () -> Unit, showBack: Boolean = true, vm: AccountViewModel = viewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -185,136 +185,30 @@ fun AccountScreen(onBack: () -> Unit, showBack: Boolean = true, vm: AccountViewM
     var showAuthlib by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = if (showBack) 4.dp else 20.dp, end = 8.dp, top = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (showBack) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
-                }
-            }
-            Text(
-                stringResource(R.string.account_title),
-                fontSize = 19.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-            )
-            IconButton(onClick = { addDialog = true }) {
-                Icon(Icons.Filled.Add, stringResource(R.string.account_add))
-            }
-        }
-        Column(Modifier.fillMaxSize()) {
-
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 216.dp)
-                    .padding(horizontal = 12.dp)
-            ) {
-                if (state.accounts.isEmpty()) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(stringResource(R.string.account_empty), color = MaterialTheme.colorScheme.outline)
-                    }
-                } else {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        items(state.accounts, key = { it.id + it.type }) { acc ->
-                            AccountRow(
-                                account = acc,
-                                selected = acc.id == state.selected?.id && acc.type == state.selected?.type,
-                                onClick = { vm.select(acc) },
-                                onDelete = { vm.remove(acc) },
-                            )
-                        }
-                    }
-                }
-            }
-
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 18.dp, vertical = 12.dp)
-            ) {
-                if (state.accounts.isEmpty()) {
-                    Text(stringResource(R.string.account_pick_hint), color = MaterialTheme.colorScheme.outline)
-                } else {
-                    state.selected?.let { acc ->
-                        Detail(acc = acc)
-                    }
-                }
-
-                Spacer(Modifier.height(16.dp))
-                if (state.status.isNotBlank()) {
-                    Text(state.status, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
-                }
-                state.error?.let {
-                    Spacer(Modifier.height(8.dp))
-                    Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error)
-                }
-
-                if (state.deviceCode != null) {
-                    Spacer(Modifier.height(16.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            state.deviceCode.orEmpty(),
-                            fontSize = 34.sp,
-                            fontWeight = FontWeight.Bold,
-                            fontFamily = FontFamily.Monospace,
-                            letterSpacing = 6.sp,
-                        )
-                        Spacer(Modifier.width(16.dp))
-                        Button(onClick = {
-                            openUrl(ctx, state.verifyUrl ?: "https://microsoft.com/link")
-                        }) {
-                            Icon(Icons.Filled.OpenInBrowser, null, Modifier.size(18.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.account_open))
-                        }
-                        if (state.busy) {
-                            Spacer(Modifier.width(16.dp))
-                            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                        }
-                    }
-                }
-            }
-        }
+        AccountHeader(showBack = showBack, onBack = onBack, onAdd = { addDialog = true })
+        AccountListPane(state = state, onSelect = vm::select, onDelete = vm::remove)
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        AccountDetailPane(state = state, onOpenLink = { openUrl(ctx, it) })
     }
 
     if (addDialog) {
-        AlertDialog(
-            onDismissRequest = { addDialog = false },
-            title = { Text(stringResource(R.string.account_add)) },
-            text = {
-                Column {
-                    TextButton(onClick = {
-                        addDialog = false
-                        vm.loginMicrosoft()
-                    }) { Text(stringResource(R.string.account_ms)) }
-                    HorizontalDivider()
-                    TextButton(onClick = {
-                        addDialog = false
-                        showAuthlib = true
-                    }) { Text(stringResource(R.string.account_authlib)) }
-                    HorizontalDivider()
-                    OutlinedTextField(
-                        value = offlineName,
-                        onValueChange = { offlineName = it },
-                        label = { Text(stringResource(R.string.account_offline_name)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                    )
-                    TextButton(onClick = {
-                        vm.addOffline(offlineName)
-                        offlineName = ""
-                        addDialog = false
-                    }) { Text(stringResource(R.string.account_offline_add)) }
-                }
+        AddAccountDialog(
+            offlineName = offlineName,
+            onNameChange = { offlineName = it },
+            onMicrosoft = {
+                addDialog = false
+                vm.loginMicrosoft()
             },
-            confirmButton = { TextButton(onClick = { addDialog = false }) { Text(stringResource(R.string.action_close)) } },
+            onAuthlib = {
+                addDialog = false
+                showAuthlib = true
+            },
+            onAddOffline = {
+                vm.addOffline(offlineName)
+                offlineName = ""
+                addDialog = false
+            },
+            onClose = { addDialog = false },
         )
     }
 
@@ -327,6 +221,145 @@ fun AccountScreen(onBack: () -> Unit, showBack: Boolean = true, vm: AccountViewM
             },
         )
     }
+}
+
+@Composable
+private fun AccountHeader(showBack: Boolean, onBack: () -> Unit, onAdd: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(start = if (showBack) 4.dp else 20.dp, end = 8.dp, top = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (showBack) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back))
+            }
+        }
+        Text(
+            stringResource(R.string.account_title),
+            fontSize = 19.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(onClick = onAdd) {
+            Icon(Icons.Filled.Add, stringResource(R.string.account_add))
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.AccountListPane(
+    state: AccountUi,
+    onSelect: (Account) -> Unit,
+    onDelete: (Account) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().heightIn(max = 216.dp).padding(horizontal = 12.dp)) {
+        if (state.accounts.isEmpty()) {
+            Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {
+                Text(stringResource(R.string.account_empty), color = MaterialTheme.colorScheme.outline)
+            }
+            return@Column
+        }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(state.accounts, key = { it.id + it.type }) { acc ->
+                AccountRow(
+                    account = acc,
+                    selected = acc.id == state.selected?.id && acc.type == state.selected?.type,
+                    onClick = { onSelect(acc) },
+                    onDelete = { onDelete(acc) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.AccountDetailPane(state: AccountUi, onOpenLink: (String) -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .weight(1f)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 18.dp, vertical = 12.dp)
+    ) {
+        val selected = state.selected
+        if (selected != null) {
+            Detail(acc = selected)
+        } else {
+            Text(stringResource(R.string.account_pick_hint), color = MaterialTheme.colorScheme.outline)
+        }
+
+        if (state.status.isNotBlank()) {
+            Spacer(Modifier.height(16.dp))
+            Text(state.status, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
+        }
+        state.error?.let {
+            Spacer(Modifier.height(8.dp))
+            Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.error)
+        }
+        state.deviceCode?.let { code ->
+            Spacer(Modifier.height(16.dp))
+            DeviceCodeRow(code = code, busy = state.busy) {
+                onOpenLink(state.verifyUrl ?: "https://microsoft.com/link")
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceCodeRow(code: String, busy: Boolean, onOpen: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            code,
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.Monospace,
+            letterSpacing = 6.sp,
+        )
+        Spacer(Modifier.width(16.dp))
+        Button(onClick = onOpen) {
+            Icon(Icons.Filled.OpenInBrowser, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.account_open))
+        }
+        if (busy) {
+            Spacer(Modifier.width(16.dp))
+            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        }
+    }
+}
+
+@Composable
+private fun AddAccountDialog(
+    offlineName: String,
+    onNameChange: (String) -> Unit,
+    onMicrosoft: () -> Unit,
+    onAuthlib: () -> Unit,
+    onAddOffline: () -> Unit,
+    onClose: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.account_add)) },
+        text = {
+            Column {
+                TextButton(onClick = onMicrosoft) { Text(stringResource(R.string.account_ms)) }
+                HorizontalDivider()
+                TextButton(onClick = onAuthlib) { Text(stringResource(R.string.account_authlib)) }
+                HorizontalDivider()
+                OutlinedTextField(
+                    value = offlineName,
+                    onValueChange = onNameChange,
+                    label = { Text(stringResource(R.string.account_offline_name)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                )
+                TextButton(onClick = onAddOffline) { Text(stringResource(R.string.account_offline_add)) }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onClose) { Text(stringResource(R.string.action_close)) }
+        },
+    )
 }
 
 @Composable

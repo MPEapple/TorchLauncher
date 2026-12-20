@@ -92,7 +92,6 @@ fun GameHomePage(
     onContinue: () -> Unit,
     onOpenWardrobe: () -> Unit = {},
     onOpenHost: () -> Unit = {},
-    onCheckIn: () -> Unit = {},
 ) {
 
     val vault = com.torch.launcher.core.AppGraph.skinVault
@@ -167,37 +166,6 @@ fun GameHomePage(
                     fontSize = 9.sp,
                     color = Color(0xFFE8F4D0),
                     maxLines = 1,
-                    style = TextStyle(shadow = Shadow(Color(0xCC000000), Offset(1f, 1f), 2f)),
-                )
-            }
-
-            Column(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .statusBarsPadding()
-                    .padding(end = 14.dp, top = 12.dp)
-                    .clickable { onCheckIn() },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Box(
-                    Modifier
-                        .size(46.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFFFA726))
-                        .border(2.dp, Color(0xFFB26A00), RoundedCornerShape(8.dp)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_gift),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "签到",
-                    fontSize = 11.sp,
-                    color = Color(0xFFFFF3D6),
                     style = TextStyle(shadow = Shadow(Color(0xCC000000), Offset(1f, 1f), 2f)),
                 )
             }

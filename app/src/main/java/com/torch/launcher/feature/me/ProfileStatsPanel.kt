@@ -56,7 +56,6 @@ fun ProfileStatsPanel() {
             StatCell(R.drawable.ic_flame, "${stats.launches}", "打开次数", Modifier.weight(1f))
             StatCell(R.drawable.ic_gamepad, "${stats.plays}", "游玩次数", Modifier.weight(1f))
             StatCell(R.drawable.ic_hourglass, "${stats.minutes}", "游玩分钟", Modifier.weight(1f))
-            StatCell(R.drawable.ic_calendar, "${stats.streak}", "连续签到", Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(14.dp))

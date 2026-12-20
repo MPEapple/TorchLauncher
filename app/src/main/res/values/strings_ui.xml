@@ -477,4 +477,7 @@
 <string name="guide_tip_blank">Tap any blank area to continue to the next step</string>
 <string name="guide_tip_finish">Tap any blank area to finish the guide</string>
 <string name="home_add_version_card">Add card to Home screen</string>
+    <string name="lobby_sub_room">房间</string>
+    <string name="lobby_sub_server">服务器</string>
+    <string name="lobby_friends_entry">好友</string>
 </resources>

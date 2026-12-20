@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  默认禁止明文 HTTP；只给陶瓦（Terracotta）本机回环开口子。
-  没有这份配置时，targetSdk>=28 会拦掉 http://127.0.0.1，联机握手直接失败且报错含糊。
--->
+<!-- 只放行回环地址的明文 HTTP，陶瓦联机用 -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false"/>
     <domain-config cleartextTrafficPermitted="true">

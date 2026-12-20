@@ -213,80 +213,13 @@ fun CrashScreen(instanceId: String, onBack: () -> Unit) {
             Spacer(Modifier.height(12.dp))
 
             state.diagnosis?.let { d ->
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.primaryContainer)
-                        .padding(16.dp)
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            stringResource(R.string.crash_diagnosis_title),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Text(
-                            confidenceLabel(d.confidence),
-                            fontSize = 10.sp,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        d.summary,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        d.reason,
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    d.suspect?.let {
-                        Spacer(Modifier.height(10.dp))
-                        Text(
-                            "${stringResource(R.string.crash_diagnosis_suspect)}：$it",
-                            fontSize = 11.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                    }
-                }
+                DiagnosisCard(d)
                 Spacer(Modifier.height(12.dp))
             }
 
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(MaterialTheme.colorScheme.errorContainer)
-                    .padding(16.dp)
-            ) {
-                Text(
-                    report.headline,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                )
-            }
-
+            HeadlineCard(report)
             Spacer(Modifier.height(18.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                report.javaVersion?.let { Meta("Java", it) }
-                report.gameVersion?.let { Meta("游戏", it) }
-                report.allocatedMb?.let { Meta("内存", "${it}MB") }
-                report.modCount?.let { Meta("模组", "${it} 个") }
-            }
+            MetaRow(report)
 
             state.diagnosis?.let { d ->
                 if (d.causes.isNotEmpty()) {
@@ -301,63 +234,152 @@ fun CrashScreen(instanceId: String, onBack: () -> Unit) {
 
             if (report.stack.isNotEmpty()) {
                 Spacer(Modifier.height(18.dp))
-                Text(stringResource(R.string.crash_stack), fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
-                Spacer(Modifier.height(6.dp))
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(12.dp)
-                ) {
-                    report.stack.forEach {
-                        Text(
-                            it.trim(),
-                            fontSize = 10.sp,
-                            fontFamily = FontFamily.Monospace,
-                            lineHeight = 15.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                StackCard(report.stack)
             }
 
             Spacer(Modifier.height(18.dp))
-            TextButton(onClick = { showRaw = !showRaw }) {
+            RawLogSection(state.rawTail, showRaw) { showRaw = !showRaw }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun DiagnosisCard(d: CrashDiagnosis) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .padding(16.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.crash_diagnosis_title),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+                confidenceLabel(d.confidence),
+                fontSize = 10.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            d.summary,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            d.reason,
+            fontSize = 12.sp,
+            lineHeight = 18.sp,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
+        d.suspect?.let {
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "${stringResource(R.string.crash_diagnosis_suspect)}：$it",
+                fontSize = 11.sp,
+                fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeadlineCard(report: CrashAnalyzer.Report) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .padding(16.dp)
+    ) {
+        Text(
+            report.headline,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            fontFamily = FontFamily.Monospace,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+        )
+    }
+}
+
+@Composable
+private fun MetaRow(report: CrashAnalyzer.Report) {
+    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+        report.javaVersion?.let { Meta("Java", it) }
+        report.gameVersion?.let { Meta("游戏", it) }
+        report.allocatedMb?.let { Meta("内存", "${it}MB") }
+        report.modCount?.let { Meta("模组", "${it} 个") }
+    }
+}
+
+@Composable
+private fun StackCard(stack: List<String>) {
+    Text(stringResource(R.string.crash_stack), fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
+    Spacer(Modifier.height(6.dp))
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(12.dp)
+    ) {
+        stack.forEach {
+            Text(
+                it.trim(),
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Monospace,
+                lineHeight = 15.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RawLogSection(rawTail: List<String>, expanded: Boolean, onToggle: () -> Unit) {
+    TextButton(onClick = onToggle) {
+        Text(
+            if (expanded) stringResource(R.string.crash_raw_hide)
+            else stringResource(R.string.crash_raw_show)
+        )
+    }
+    if (!expanded) return
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(12.dp)
+    ) {
+        if (rawTail.isEmpty()) {
+            Text(
+                stringResource(R.string.crash_no_report),
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            rawTail.forEach {
                 Text(
-                    if (showRaw) stringResource(R.string.crash_raw_hide)
-                    else stringResource(R.string.crash_raw_show)
+                    it,
+                    fontSize = 10.sp,
+                    fontFamily = FontFamily.Monospace,
+                    lineHeight = 14.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (showRaw) {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(12.dp)
-                ) {
-                    if (state.rawTail.isEmpty()) {
-                        Text(
-                            stringResource(R.string.crash_no_report),
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    } else {
-                        state.rawTail.forEach {
-                            Text(
-                                it,
-                                fontSize = 10.sp,
-                                fontFamily = FontFamily.Monospace,
-                                lineHeight = 14.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(24.dp))
         }
     }
 }

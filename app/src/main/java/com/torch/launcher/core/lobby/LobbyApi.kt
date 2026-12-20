@@ -175,7 +175,7 @@ class LobbyApi(
             execute(builder.build())
         }
 
-    /** 未配置服务地址时立刻给出可读错误，而不是把请求发到 https:// 。 */
+    /** 服务地址为空时直接报错，别把请求发出去。 */
     private fun base(): String {
         val b = normalizedBase
         if (b.isBlank() || b == "https://") {
@@ -212,12 +212,7 @@ class LobbyApi(
     companion object {
         private val JSON = "application/json; charset=utf-8".toMediaType()
         private const val UA = "TorchLauncher/0.3 (Lobby)"
-        /**
-         * 联机协调服务地址。开源包不附带官方服务，默认留空：
-         * 之前写的是 https://lobby.torchlauncher.example 这种占位域名，
-         * 会把请求真的发到 DNS 上并且永远失败，报错还是“无法连接服务器”，排查成本极高。
-         * 需要联机的用户/分支自己填。
-         */
+        /** 联机服务地址，开源包默认留空，需要的人自己填。 */
         const val DEFAULT_BASE: String = ""
 
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
