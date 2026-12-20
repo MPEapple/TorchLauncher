@@ -174,7 +174,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
 
             SectionLabel(stringResource(R.string.settings_section_runtime))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(null, 8, 17, 21).forEach { major ->
+                listOf(null, 8, 17, 21, 25).forEach { major ->
                     FilterChip(
                         selected = javaChoice == major,
                         onClick = { javaChoice = major; settings.javaMajorOverride = major },

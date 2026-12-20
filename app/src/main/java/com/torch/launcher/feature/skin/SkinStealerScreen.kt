@@ -228,15 +228,14 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                         scope.launch(Dispatchers.IO) {
                             try {
                                 val bytes = http.openStream(found.skinUrl).use { it.readBytes() }
-                                val entry = vault.importBytes(bytes, "${name.trim()}")
+                                val isSlim = runCatching {
+                                    val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                                    bmp != null && bmp.width == 64 && bmp.height == 64 && bmp.getPixel(54, 20) == 0
+                                }.getOrDefault(false)
+                                val result = AppGraph.skinApply.apply(bytes, isSlim, localName = name.trim())
                                 withContext(Dispatchers.Main) {
                                     busy = false
-                                    if (entry != null) {
-                                        vault.selectImported(entry.id)
-                                        msg = "已换上：${entry.name}"
-                                    } else {
-                                        msg = "导入失败：皮肤文件无效"
-                                    }
+                                    msg = result.message
                                 }
                             } catch (t: Throwable) {
                                 withContext(Dispatchers.Main) {
@@ -249,7 +248,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                     enabled = !busy,
                     colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
                 ) {
-                    Text("导入并换上", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("应用到账号", fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

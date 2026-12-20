@@ -15,13 +15,14 @@ class JreManager(
     private val paths: Paths,
 ) {
 
-    private val bundled = linkedSetOf(8, 17, 21)
+    private val bundled = linkedSetOf(8, 17, 21, 25)
 
     fun resolve(major: Int): Int = when {
         bundled.contains(major) -> major
         major <= 8 -> 8
         major <= 17 -> 17
-        else -> 21
+        major <= 21 -> 21
+        else -> 25
     }
 
     fun home(major: Int): File = File(paths.runtime, "jre${resolve(major)}")

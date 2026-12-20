@@ -85,6 +85,34 @@ class TorchHttp(
         execute(req, url)
     }
 
+    /**
+     * Mojang 官方换肤：PUT /minecraft/profile/skin
+     * multipart 字段：model=slim|classic, file=PNG。需正版 accessToken。
+     */
+    suspend fun uploadSkinToMojang(
+        url: String,
+        bearer: String,
+        png: ByteArray,
+        slim: Boolean,
+    ): String = withContext(Dispatchers.IO) {
+        val body = okhttp3.MultipartBody.Builder()
+            .setType(okhttp3.MultipartBody.FORM)
+            .addFormDataPart("model", if (slim) "slim" else "classic")
+            .addFormDataPart(
+                "file",
+                "skin.png",
+                png.toRequestBody("image/png".toMediaType()),
+            )
+            .build()
+        val req = Request.Builder()
+            .url(url)
+            .header("User-Agent", UA)
+            .header("Authorization", "Bearer $bearer")
+            .put(body)
+            .build()
+        execute(req, url)
+    }
+
     private fun execute(req: Request, url: String): String {
         client.newCall(req).execute().use { resp ->
             val text = resp.body?.string().orEmpty()

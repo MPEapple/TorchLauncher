@@ -91,6 +91,7 @@ fun GameHomePage(
     onNet: () -> Unit,
     onContinue: () -> Unit,
     onOpenWardrobe: () -> Unit = {},
+    onOpenHost: () -> Unit = {},
     onCheckIn: () -> Unit = {},
 ) {
 
@@ -249,7 +250,10 @@ fun GameHomePage(
                             showInteract = false
                             onOpenWardrobe()
                         }
-                        Spacer(Modifier.weight(1f))
+                        InteractTile("开服", false, Modifier.weight(1f)) {
+                            showInteract = false
+                            onOpenHost()
+                        }
                         Spacer(Modifier.weight(1f))
                     }
                 }

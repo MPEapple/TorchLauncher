@@ -218,6 +218,17 @@ class MicrosoftAuth(private val http: TorchHttp) {
         )
     }
 
+    /** 正版账号换肤：把 PNG 上传到 Mojang 官方 profile。返回是否成功。 */
+    suspend fun uploadSkin(accessToken: String, png: ByteArray, slim: Boolean): Boolean {
+        if (accessToken.isBlank()) return false
+        return try {
+            http.uploadSkinToMojang("$PROFILE_URL/skin", accessToken, png, slim)
+            true
+        } catch (t: Throwable) {
+            false
+        }
+    }
+
     private fun form(vararg pairs: Pair<String, String>): String =
         pairs.joinToString("&") { (k, v) ->
             "$k=${java.net.URLEncoder.encode(v, "UTF-8")}"

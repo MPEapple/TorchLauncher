@@ -159,6 +159,7 @@ fun MainScreen(vm: LauncherViewModel = viewModel(), socialVm: SocialViewModel = 
                 onOpenStealer = { overlay = "stealer" },
             )
             "stealer" -> SkinStealerScreen(onBack = { overlay = "wardrobe" })
+            "host" -> com.torch.launcher.feature.host.HostScreen(onBack = { overlay = "" })
         }
         return
     }
@@ -276,6 +277,7 @@ fun MainScreen(vm: LauncherViewModel = viewModel(), socialVm: SocialViewModel = 
                         }
                     },
                     onOpenWardrobe = { overlay = "wardrobe" },
+                    onOpenHost = { overlay = "host" },
                     onCheckIn = { showCheckIn = true },
                 )
                 TAB_COMMUNITY -> Box(Modifier.statusBarsPadding()) {
