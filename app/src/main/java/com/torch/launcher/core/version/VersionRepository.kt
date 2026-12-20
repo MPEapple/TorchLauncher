@@ -13,11 +13,7 @@ class VersionRepository(
     private val http: TorchHttp,
     private val paths: Paths,
 ) {
-    private val json = Json {
-        ignoreUnknownKeys = true
-        isLenient = true
-        encodeDefaults = true
-    }
+    private val json = AppJson
 
     private var manifestCache: VersionManifest? = null
 

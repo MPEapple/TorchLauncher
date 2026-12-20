@@ -1,5 +1,6 @@
 package com.torch.launcher.core.modpack
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.CoreMessages
 import com.torch.launcher.core.download.DownloadQueue
 import com.torch.launcher.core.network.ContentMirror
@@ -22,7 +23,7 @@ class ModpackImporter(
     private val paths: Paths,
     private val queue: DownloadQueue,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     enum class Format { Modrinth, CurseForge, Plain }
 

@@ -1,5 +1,6 @@
 package com.torch.launcher.core.update
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -10,7 +11,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 class UpdateChecker(private val http: TorchHttp) {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     data class Release(
         val version: String,

@@ -104,7 +104,7 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
             runCatching { api.config() }.onSuccess { cfg -> _ui.value = _ui.value.copy(config = cfg) }
             refreshAgreement()
             refresh()
-            if (store.session.value != null) enterSession(store.session.value!!, reconnect = true)
+            store.session.value?.let { enterSession(it, reconnect = true) }
             // 陶瓦端口转发模式不建虚拟网卡，无 NAT 类型预测提示。
             _ui.value = _ui.value.copy(natHint = "联机由陶瓦建立，无需配置虚拟网卡")
         }
@@ -214,7 +214,7 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
                             hostToken = "",
                         ),
                     )
-                    enterSession(store.session.value!!, reconnect = false)
+                    store.session.value?.let { enterSession(it, reconnect = false) }
                 }
                 .onFailure { e -> _ui.value = _ui.value.copy(joining = false); fail(e) }
         }
@@ -244,7 +244,7 @@ class LobbyViewModel(app: Application) : AndroidViewModel(app) {
             ),
         )
         _ui.value = _ui.value.copy(creating = false)
-        enterSession(store.session.value!!, reconnect = false)
+        store.session.value?.let { enterSession(it, reconnect = false) }
         viewModelScope.launch { announceHostIp() }
     }
 

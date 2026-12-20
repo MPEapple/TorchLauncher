@@ -1,5 +1,6 @@
 package com.torch.launcher.input.store
 
+import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.input.model.Binding
 import com.torch.launcher.input.model.Box
 import com.torch.launcher.input.model.Corners
@@ -27,7 +28,7 @@ import kotlinx.serialization.json.put
 
 object LayoutCodec {
 
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    private val json = AppJsonPretty
 
     fun encode(layout: Layout): String = buildJsonObject {
         put("v", layout.version)

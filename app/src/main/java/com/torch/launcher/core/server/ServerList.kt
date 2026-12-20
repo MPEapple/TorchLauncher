@@ -1,5 +1,6 @@
 package com.torch.launcher.core.server
 
+import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.protocol.ServerPing
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -15,7 +16,7 @@ import java.util.UUID
 
 class ServerList(private val file: File) {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true; prettyPrint = true }
+    private val json = AppJsonPretty
 
     @Serializable
     data class Entry(

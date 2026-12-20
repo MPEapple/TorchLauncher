@@ -1,5 +1,6 @@
 package com.torch.launcher.core.account
 
+import com.torch.launcher.core.AppJsonPretty
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -13,7 +14,7 @@ class AccountStore(
     private val microsoft: MicrosoftAuth,
     private val authlib: AuthlibAuth,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true; prettyPrint = true }
+    private val json = AppJsonPretty
 
     @Serializable
     private data class Payload(

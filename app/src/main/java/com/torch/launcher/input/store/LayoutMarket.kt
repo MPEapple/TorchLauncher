@@ -1,5 +1,6 @@
 package com.torch.launcher.input.store
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.input.model.Layout
 import kotlinx.coroutines.Dispatchers
@@ -117,6 +118,6 @@ class LayoutMarket(private val http: TorchHttp) {
         (this[key] as? JsonArray)?.mapNotNull { it.jsonPrimitive.intOrNull } ?: emptyList()
 
     companion object {
-        private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+        private val json = AppJson
     }
 }

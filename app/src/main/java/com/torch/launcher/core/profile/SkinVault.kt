@@ -1,5 +1,6 @@
 package com.torch.launcher.core.profile
 
+import com.torch.launcher.core.AppJson
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -15,7 +16,7 @@ import java.io.File
 class SkinVault(private val context: Context) {
 
     private val mm: MMKV = MMKV.mmkvWithID(FILE)
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = AppJson
     private val dir: File get() = File(context.filesDir, "skins").also { it.mkdirs() }
 
     private val _selection = MutableStateFlow(loadSelection())

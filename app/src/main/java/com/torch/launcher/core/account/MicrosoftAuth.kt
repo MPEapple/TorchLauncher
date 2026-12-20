@@ -1,5 +1,6 @@
 package com.torch.launcher.core.account
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -18,7 +19,7 @@ import java.util.concurrent.TimeUnit
 
 class MicrosoftAuth(private val http: TorchHttp) {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     data class DeviceCode(
         val deviceCode: String,

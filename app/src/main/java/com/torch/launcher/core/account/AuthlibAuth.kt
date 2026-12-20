@@ -1,5 +1,6 @@
 package com.torch.launcher.core.account
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -12,7 +13,7 @@ import kotlinx.serialization.json.put
 
 class AuthlibAuth(private val http: TorchHttp) {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     data class ServerInfo(
         val url: String,

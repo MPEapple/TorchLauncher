@@ -1,5 +1,6 @@
 package com.torch.launcher.core.profile
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -19,7 +20,7 @@ object SkinSources {
         Site("jingqing", "繁星若尘", "https://skin.jingqingg.com"),
     )
 
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = AppJson
 
     suspend fun resolve(http: TorchHttp, site: Site, name: String): Result {
         val clean = validate(name)

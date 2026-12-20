@@ -1,5 +1,6 @@
 package com.torch.launcher.core.instance
 
+import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.util.Paths
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -8,7 +9,7 @@ import java.io.File
 
 class InstanceRepository(private val paths: Paths) {
 
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    private val json = AppJsonPretty
 
     suspend fun list(): List<Instance> = withContext(Dispatchers.IO) {
         val dirs = paths.instances.listFiles()?.filter { it.isDirectory } ?: return@withContext emptyList()

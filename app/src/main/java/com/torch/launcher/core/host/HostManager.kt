@@ -1,5 +1,6 @@
 package com.torch.launcher.core.host
 
+import com.torch.launcher.core.AppJson
 import com.oracle.dalvik.VMLauncher
 import com.torch.launcher.core.download.FileDownloader
 import com.torch.launcher.core.network.Mirror
@@ -53,7 +54,7 @@ class HostManager(
     )
 
     private val hostsRoot: File get() = File(paths.root, "hosts")
-    private val json = Json { ignoreUnknownKeys = true }
+    private val json = AppJson
     fun hostDir(name: String): File = File(hostsRoot, name)
 
     /** 安装开服实例：下载核心 + 生成 eula/properties。 */

@@ -1,5 +1,6 @@
 package com.torch.launcher.core.runtime
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
 import kotlinx.coroutines.Dispatchers
@@ -16,7 +17,7 @@ class JvmCatalog(
     private val http: TorchHttp,
     private val paths: Paths,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     data class Entry(
         val major: Int,

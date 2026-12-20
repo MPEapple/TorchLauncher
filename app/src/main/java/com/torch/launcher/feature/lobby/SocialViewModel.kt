@@ -65,7 +65,7 @@ class SocialViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             if (isPremium) {
                 runCatching {
-                    val account = AppGraph.accounts.selected()!!
+                    val account = AppGraph.accounts.selected() ?: error("未选择账号")
                     val avatar = "https://mc-heads.net/avatar/${account.uuid}/64"
                     api.socialRegister(account.name, avatar, store.clientId)
                 }.onSuccess { me ->

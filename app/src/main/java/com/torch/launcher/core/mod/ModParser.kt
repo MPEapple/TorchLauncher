@@ -1,5 +1,6 @@
 package com.torch.launcher.core.mod
 
+import com.torch.launcher.core.AppJson
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -32,7 +33,7 @@ data class ModMeta(
 
 object ModParser {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     private const val FABRIC_META = "fabric.mod.json"
     private const val QUILT_META = "quilt.mod.json"

@@ -42,8 +42,9 @@ import java.util.Locale
 fun CheckInSheet(onDismiss: () -> Unit) {
     val profile = AppGraph.profile
     var result by remember { mutableStateOf<CheckInResult?>(null) }
-    val streak = if (result?.success == true) result!!.streak else profile.streak()
-    val coins = if (result?.success == true) result!!.coins else profile.coins()
+    val success = result?.takeIf { it.success }
+    val streak = success?.streak ?: profile.streak()
+    val coins = success?.coins ?: profile.coins()
     val signed = profile.checkedToday() || result?.success == true
     val signedDates = remember(result) { profile.checkInDates(7) }
 
@@ -117,7 +118,7 @@ fun CheckInSheet(onDismiss: () -> Unit) {
             when {
                 result?.success == true -> {
                     Text(
-                        "签到成功！+${result!!.reward} 碎片",
+                        "签到成功！+${success?.reward ?: 0} 碎片",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF3F7A2A),

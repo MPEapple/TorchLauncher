@@ -1,5 +1,6 @@
 package com.torch.launcher.core.protocol
 
+import com.torch.launcher.core.AppJson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -31,7 +32,7 @@ object ServerPing {
         val online_: Boolean get() = error == null
     }
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     suspend fun query(host: String, port: Int, timeoutMs: Int = DEFAULT_TIMEOUT): Status =
         withContext(Dispatchers.IO) {

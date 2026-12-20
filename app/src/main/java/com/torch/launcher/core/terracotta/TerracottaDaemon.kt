@@ -42,7 +42,7 @@ class TerracottaDaemon(private val context: Context) {
 
     /** 释放 BIN 并启动进程；返回 HTTP base（如 http://127.0.0.1:41237）。 */
     suspend fun start(): String = withContext(Dispatchers.IO) {
-        if (process != null && httpBase != null) return@withContext httpBase!!
+        httpBase?.let { running -> if (process != null) return@withContext running }
 
         status = "释放运行时"
         ensureBinReleased()
@@ -56,9 +56,10 @@ class TerracottaDaemon(private val context: Context) {
 
         status = "等待 HTTP 端口"
         val port = waitForPort(timeoutMs = 15_000)
-        httpBase = "http://127.0.0.1:$port"
+        val base = "http://127.0.0.1:$port"
+        httpBase = base
         status = "已就绪"
-        httpBase!!
+        base
     }
 
     /** 停止陶瓦进程，清理状态。 */

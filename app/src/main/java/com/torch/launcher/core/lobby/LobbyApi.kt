@@ -1,5 +1,6 @@
 package com.torch.launcher.core.lobby
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.AppGraph
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -16,7 +17,7 @@ class LobbyApi(
     private val baseUrl: String,
     private val client: OkHttpClient = defaultClient(),
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     val normalizedBase: String
         get() = baseUrl.trim().trimEnd('/').let { if (it.startsWith("http")) it else "https://$it" }

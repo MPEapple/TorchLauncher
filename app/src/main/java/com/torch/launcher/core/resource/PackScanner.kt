@@ -1,5 +1,6 @@
 package com.torch.launcher.core.resource
 
+import com.torch.launcher.core.AppJson
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -8,7 +9,7 @@ import java.util.zip.ZipFile
 
 class PackScanner {
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     enum class Kind { Resource, Shader }
 

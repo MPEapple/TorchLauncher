@@ -1,5 +1,6 @@
 package com.torch.launcher.core.install
 
+import com.torch.launcher.core.AppJson
 import android.content.Context
 import com.torch.launcher.core.DirName
 import com.torch.launcher.core.Defaults
@@ -38,7 +39,7 @@ class GameInstaller(
     private val queue: DownloadQueue,
     private val versions: VersionRepository,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     suspend fun install(
         instanceName: String,

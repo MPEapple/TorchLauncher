@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.netease
 
+import com.torch.launcher.core.AppJson
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -152,7 +153,7 @@ fun FeedPage() {
 }
 
 private fun parse(text: String): List<NoticeItem> {
-    val arr = Json { ignoreUnknownKeys = true; isLenient = true }
+    val arr = AppJson
         .parseToJsonElement(text).jsonArray
     return arr.mapNotNull { el ->
         val o = runCatching { el.jsonObject }.getOrNull() ?: return@mapNotNull null

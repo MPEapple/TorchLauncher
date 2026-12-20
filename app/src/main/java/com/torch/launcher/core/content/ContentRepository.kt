@@ -1,5 +1,6 @@
 package com.torch.launcher.core.content
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.download.FileDownloader
 import com.torch.launcher.core.network.ContentMirror
 import com.torch.launcher.core.network.TorchHttp
@@ -25,7 +26,7 @@ class ContentRepository(
     private val downloader: FileDownloader,
     private val paths: Paths,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     /** 搜索结果条目。 */
     @Serializable

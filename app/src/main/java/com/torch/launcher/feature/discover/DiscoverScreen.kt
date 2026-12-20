@@ -423,7 +423,7 @@ fun DiscoverScreen(
                     )
                 }
             } else {
-                ContentBrowser(type = contentType!!, onBack = onBack)
+                contentType?.let { ContentBrowser(type = it, onBack = onBack) }
             }
         }
     }

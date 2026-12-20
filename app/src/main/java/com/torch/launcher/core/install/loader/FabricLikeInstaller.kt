@@ -1,5 +1,6 @@
 package com.torch.launcher.core.install.loader
 
+import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.CoreMessages
 import com.torch.launcher.core.download.DownloadQueue
 import com.torch.launcher.core.download.FileDownloader
@@ -18,7 +19,7 @@ class FabricLikeInstaller(
     private val paths: Paths,
     private val queue: DownloadQueue,
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true; prettyPrint = true }
+    private val json = AppJsonPretty
 
     data class Result(
         val versionId: String,

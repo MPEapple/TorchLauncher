@@ -56,15 +56,16 @@ class TerracottaManager(
             try {
                 val base = daemon.start()
                 client = TerracottaClient(base)
+                val tc = client ?: throw IllegalStateException("陶瓦客户端未初始化")
                 val inviteCode = TerracottaRoomCode.derive(session.code)
 
                 if (session.isHost) {
-                    client!!.host(inviteCode, "torch-${session.code}")
+                    tc.host(inviteCode, "torch-${session.code}")
                     _link.value = LinkSnapshot(LinkMode.Connecting, "房主已建房，等待玩家加入")
                     // 房主侧：host-ok 后游戏直接开本地端口（MC 局域网端口由游戏监听）
                     awaitHostReady()
                 } else {
-                    val ok = client!!.join(inviteCode, "torch-${session.code}")
+                    val ok = tc.join(inviteCode, "torch-${session.code}")
                     if (!ok) {
                         _link.value = LinkSnapshot(LinkMode.Offline, "邀请码无效或房间不存在")
                         return@launch
@@ -99,7 +100,8 @@ class TerracottaManager(
         var ticks = 0
         while (currentCoroutineContext().isActive && ticks++ < 120) {
             val st = c.state()
-            if (st.state == "guest-ok" && !st.url.isNullOrBlank()) return st.url!!
+            val url = st.url
+            if (st.state == "guest-ok" && !url.isNullOrBlank()) return url
             if (st.state == "exception") throw IllegalStateException("加入房间失败（陶瓦异常：${st.type}）")
             delay(500)
         }

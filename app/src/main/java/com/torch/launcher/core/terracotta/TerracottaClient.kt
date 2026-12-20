@@ -1,5 +1,6 @@
 package com.torch.launcher.core.terracotta
 
+import com.torch.launcher.core.AppJson
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -26,7 +27,7 @@ class TerracottaClient(
         .readTimeout(5, TimeUnit.SECONDS)
         .build(),
 ) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = AppJson
 
     /** 陶瓦状态（只解析本应用关心的字段）。 */
     data class State(
