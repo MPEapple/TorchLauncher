@@ -1,0 +1,257 @@
+package com.torch.launcher.feature.skin
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import com.torch.launcher.core.AppGraph
+import com.torch.launcher.core.profile.SkinSources
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private val StealCream = Color(0xFFF6EFD9)
+private val StealWood = Color(0xFF5E3D1F)
+private val StealGreen = Color(0xFF67B33F)
+private val StealBeta = Color(0xFFD2453B)
+
+@Composable
+fun SkinStealerScreen(onBack: () -> Unit) {
+    BackHandler { onBack() }
+
+    val scope = rememberCoroutineScope()
+    val http = AppGraph.http
+    val vault = AppGraph.skinVault
+
+    var name by remember { mutableStateOf("") }
+    var siteIndex by remember { mutableIntStateOf(0) }
+    var result by remember { mutableStateOf<SkinSources.Result?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var msg by remember { mutableStateOf("") }
+
+    val allSites = listOf("自动搜索" to "") + SkinSources.sites.map { it.label to it.id }
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(StealCream)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 4.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回", tint = StealWood)
+            }
+            Text("皮肤窃取器", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = StealWood)
+            Spacer(Modifier.width(8.dp))
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(StealBeta)
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+            ) {
+                Text("BETA", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            }
+        }
+
+        Text(
+            "输入玩家名，从国内皮肤站获取他的皮肤并换上。",
+            fontSize = 12.sp,
+            color = Color(0xFF8A6A42),
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp),
+        )
+
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it; result = null; msg = "" },
+            label = { Text("玩家名", fontSize = 13.sp) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = StealGreen,
+                focusedLabelColor = StealWood,
+                cursorColor = StealGreen,
+            ),
+        )
+
+        Text("皮肤站", fontSize = 12.sp, color = Color(0xFF8A6A42),
+            modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 16.dp, top = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            allSites.forEachIndexed { index, (label, _) ->
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(if (siteIndex == index) StealGreen else Color(0xFFEDE0C0))
+                        .border(1.dp, Color(0xFFB49A72), RoundedCornerShape(16.dp))
+                        .clickable { siteIndex = index; result = null; msg = "" }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                ) {
+                    Text(label, fontSize = 12.sp,
+                        color = if (siteIndex == index) Color.White else StealWood)
+                }
+            }
+        }
+
+        Button(
+            onClick = {
+                if (name.trim().isEmpty()) {
+                    msg = "请输入玩家名"
+                    return@Button
+                }
+                busy = true
+                result = null
+                msg = ""
+                scope.launch(Dispatchers.IO) {
+                    try {
+                        val found = if (siteIndex == 0) {
+                            SkinSources.resolveAny(http, name)
+                        } else {
+                            SkinSources.resolve(http, SkinSources.sites[siteIndex - 1], name)
+                        }
+                        withContext(Dispatchers.Main) {
+                            busy = false
+                            result = found
+                            msg = "找到了：${found.siteLabel}"
+                        }
+                    } catch (t: Throwable) {
+                        withContext(Dispatchers.Main) {
+                            busy = false
+                            msg = "获取失败：${t.message ?: "未知错误"}"
+                        }
+                    }
+                }
+            },
+            enabled = !busy,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
+        ) {
+            Text("窃取皮肤", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        }
+
+        if (busy) {
+            Box(Modifier.fillMaxWidth().height(56.dp), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator(Modifier.size(26.dp), strokeWidth = 2.dp, color = StealGreen)
+            }
+        }
+
+        if (msg.isNotBlank()) {
+            Text(
+                msg,
+                fontSize = 12.sp,
+                color = Color(0xFF8A6A42),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
+            )
+        }
+
+        result?.let { found ->
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFFEDE0C0))
+                    .border(2.dp, Color(0xFFB49A72), RoundedCornerShape(10.dp))
+                    .padding(14.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                AsyncImage(
+                    model = found.skinUrl,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(128.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF2B2B2B)),
+                    contentScale = ContentScale.Fit,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text("${name.trim()} · ${found.siteLabel}", fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold, color = StealWood)
+                Spacer(Modifier.height(10.dp))
+                Button(
+                    onClick = {
+                        busy = true
+                        scope.launch(Dispatchers.IO) {
+                            try {
+                                val bytes = http.openStream(found.skinUrl).use { it.readBytes() }
+                                val entry = vault.importBytes(bytes, "${name.trim()}")
+                                withContext(Dispatchers.Main) {
+                                    busy = false
+                                    if (entry != null) {
+                                        vault.selectImported(entry.id)
+                                        msg = "已换上：${entry.name}"
+                                    } else {
+                                        msg = "导入失败：皮肤文件无效"
+                                    }
+                                }
+                            } catch (t: Throwable) {
+                                withContext(Dispatchers.Main) {
+                                    busy = false
+                                    msg = "下载失败：${t.message ?: "未知错误"}"
+                                }
+                            }
+                        }
+                    },
+                    enabled = !busy,
+                    colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
+                ) {
+                    Text("导入并换上", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}

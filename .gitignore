@@ -1,0 +1,30 @@
+# 构建产物
+build/
+app/build/
+.gradle/
+.kotlin/
+.pc/
+**/intermediates/
+**/outputs/
+**/bin/
+**/obj/
+**/out/
+**/release/
+externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.aar
+
+# 本地环境与密钥
+local.properties
+*.local
+.DS_Store
+*.keystore
+*.jks
+
+# IDE
+.idea/
+*.iml
+.vscode/
