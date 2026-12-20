@@ -42,4 +42,6 @@ com.torch.launcher
 
 ## 许可
 
-运行时桥接层与图形层来自 Fold Craft Launcher（GPLv3）。分发时须遵守 GPLv3。
+启动器客户端代码以 Apache-2.0 开源（见 `LICENSE`）。启动桥接层与图形运行时基于 Amethyst（LGPL-3.0）及自研实现，未使用 GPL 代码；联机服务端为私有部署、不随客户端分发。
+
+第三方组件（Amethyst / EasyTier / Pojav / LWJGL 及各渲染器）的版权与许可声明统一见应用内「设置 → 关于 → 开源许可」。
