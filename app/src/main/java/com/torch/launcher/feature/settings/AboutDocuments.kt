@@ -55,8 +55,7 @@ object AboutDocuments {
 · LWJGL / LWJGLX / AWT — BSD-3-Clause 及各自许可 — 输入与旧版兼容层
 
 联机
-· EasyTier — LGPL-3.0 — 虚拟局域网组网
-· Terracotta — AGPL-3.0 — 房间协调服务；以未经修改的二进制、独立进程、HTTP API 方式接入，未做链接（AGPL 例外条款）
+· EasyTier — LGPL-3.0 — 虚拟局域网组网（组网核心，动态链接）
 
 渲染与图形
 · gl4es / mobileglues / zink / ANGLE / Mesa / virGL / SDL2 / SDL3 / spirv-cross — 各自宽松许可（MIT / BSD / Apache / LGPL 等），随包二进制未修改
