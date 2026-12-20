@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
@@ -63,6 +64,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.CoreMessages
+import com.torch.launcher.core.network.ContentMirror
 import com.torch.launcher.core.install.InstallProgress
 import com.torch.launcher.core.install.InstallStage
 import com.torch.launcher.core.install.loader.LoaderCatalog
@@ -369,30 +371,61 @@ fun DiscoverScreen(
         if (state.createdInstance != null) onCreated()
     }
 
-    val selected = state.selected
+    // 统一下载页的分类标签：null = 游戏版本（原逻辑），其余 = 内容下载
+    var contentType by remember { mutableStateOf<ContentMirror.ContentType?>(null) }
 
-    if (selected == null) {
-        VersionList(
-            state = state,
-            onBack = onBack,
-            onQuery = vm::setQuery,
-            onFilter = vm::setFilter,
-            onRefresh = { vm.refreshManifest(force = true) },
-            onPick = vm::select,
-            showBack = showBack,
-        )
-    } else {
-        InstallPanel(
-            state = state,
-            entry = selected,
-            onBack = vm::clearSelection,
-            onLoader = vm::setLoader,
-            onLoaderVersion = vm::selectLoaderVersion,
-            onInstall = vm::install,
-            onCancel = vm::cancel,
-            onOptiFine = vm::toggleOptiFine,
-            onOptiFineVersion = vm::selectOptiFine,
-        )
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            FilterChip(
+                selected = contentType == null,
+                onClick = { contentType = null },
+                label = { Text("游戏版本", fontSize = 12.sp) },
+            )
+            ContentMirror.ContentType.entries.forEach { t ->
+                FilterChip(
+                    selected = contentType == t,
+                    onClick = { contentType = t },
+                    label = { Text(t.label, fontSize = 12.sp) },
+                )
+            }
+        }
+
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (contentType == null) {
+                val selected = state.selected
+                if (selected == null) {
+                    VersionList(
+                        state = state,
+                        onBack = onBack,
+                        onQuery = vm::setQuery,
+                        onFilter = vm::setFilter,
+                        onRefresh = { vm.refreshManifest(force = true) },
+                        onPick = vm::select,
+                        showBack = showBack,
+                    )
+                } else {
+                    InstallPanel(
+                        state = state,
+                        entry = selected,
+                        onBack = vm::clearSelection,
+                        onLoader = vm::setLoader,
+                        onLoaderVersion = vm::selectLoaderVersion,
+                        onInstall = vm::install,
+                        onCancel = vm::cancel,
+                        onOptiFine = vm::toggleOptiFine,
+                        onOptiFineVersion = vm::selectOptiFine,
+                    )
+                }
+            } else {
+                ContentBrowser(type = contentType!!, onBack = onBack)
+            }
+        }
     }
 }
 

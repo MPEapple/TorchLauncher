@@ -5,6 +5,7 @@ import com.torch.launcher.core.account.AccountStore
 import com.torch.launcher.core.account.AuthlibAuth
 import com.torch.launcher.core.account.MicrosoftAuth
 import com.torch.launcher.core.account.TokenVault
+import com.torch.launcher.core.content.ContentRepository
 import com.torch.launcher.core.crash.CrashAnalyzer
 import com.torch.launcher.core.download.DownloadQueue
 import com.torch.launcher.core.download.FileDownloader
@@ -56,6 +57,7 @@ object AppGraph {
     val launcher: GameLauncher by lazy { GameLauncher(ctx(), paths, jre) }
     val mods: ModRepository by lazy { ModRepository(paths) }
     val saves: SaveRepository by lazy { SaveRepository(paths, ctx().cacheDir) }
+    val content: ContentRepository by lazy { ContentRepository(http, downloader, paths) }
 
     val loaderCatalog: LoaderCatalog by lazy { LoaderCatalog(http) }
     val fabricInstaller: FabricLikeInstaller by lazy { FabricLikeInstaller(http, paths, queue) }

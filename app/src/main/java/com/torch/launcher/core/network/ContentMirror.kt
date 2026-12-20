@@ -30,6 +30,13 @@ object ContentMirror {
     const val CURSEFORGE_API = "https://api.curseforge.com"
     const val CURSEFORGE_CDN = "https://edge.forgecdn.net"
 
+    /** FastMirror 服务端核心镜像（实测比 BMCL 快且稳）。 */
+    const val FASTMIRROR_API = "https://download.fastmirror.net/api/v3"
+    const val FASTMIRROR_DOWNLOAD = "https://download.fastmirror.net/download"
+
+    /** BMCL 服务端核心 API（兜底）。 */
+    const val BMCLAPI_HOST = "https://bmclapi2.bangbang93.com"
+
     /** 支持的内容类型（Modrinth project_type）。 */
     enum class ContentType(val id: String, val label: String) {
         MOD("mod", "模组"),
@@ -79,6 +86,7 @@ object ContentMirror {
         offset: Int = 0,
         versions: String? = null,
         loaders: String? = null,
+        index: String = "downloads",
     ): String {
         val q = urlEncode(query)
         return buildString {
@@ -87,6 +95,7 @@ object ContentMirror {
             append("&project_type=").append(type.id)
             append("&limit=").append(limit)
             append("&offset=").append(offset)
+            append("&index=").append(index)
             if (!versions.isNullOrBlank()) append("&versions=").append(urlEncode(versions))
             if (!loaders.isNullOrBlank()) append("&loaders=").append(urlEncode(loaders))
         }
@@ -123,6 +132,37 @@ object ContentMirror {
         if (url.isNullOrBlank()) throw IOException("下载文件 URL 为空")
         return url
     }
+
+    /** 服务端核心候选源。 */
+    enum class CoreMirror { FASTMIRROR, BMCLAPI, OFFICIAL }
+
+    /** 服务端核心信息（fastmirror 格式）。 */
+    data class ServerCore(
+        val name: String,
+        val mcVersion: String,
+        val coreVersion: String,
+        val sha1: String?,
+        val downloadUrl: String,
+        val source: CoreMirror,
+    )
+
+    /**
+     * 服务端核心的镜像下载候选（BMCL 优先，官方兜底）。
+     * fastmirror 的直链依赖 mcVersion + coreVersion，须走 [fastMirrorDownload] 单独构造；
+     * 这里只处理「已知官方 URL」的镜像改写场景。
+     */
+    fun serverJarUrls(officialUrl: String): List<String> = listOf(
+        toMcim(officialUrl), // BMCL（改写 piston-data）
+        officialUrl,         // 官方兜底
+    ).distinct()
+
+    /** fastmirror 构建列表 URL。 */
+    fun fastMirrorBuilds(core: String, mcVersion: String, limit: Int = 10): String =
+        "$FASTMIRROR_API/$core/$mcVersion?offset=0&limit=$limit"
+
+    /** fastmirror 下载直链 URL。 */
+    fun fastMirrorDownload(core: String, mcVersion: String, coreVersion: String): String =
+        "$FASTMIRROR_DOWNLOAD/$core/$mcVersion/$coreVersion"
 
     /** 极简 URL 编码（空格→+，保留基础字符）。 */
     private fun urlEncode(s: String): String = java.net.URLEncoder.encode(s, "UTF-8")
