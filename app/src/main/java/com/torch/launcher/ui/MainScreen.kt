@@ -243,12 +243,10 @@ fun MainScreen(vm: LauncherViewModel = viewModel(), socialVm: SocialViewModel = 
                             if (lobbySubTab == 0) {
                                 // 房间大厅：联机核心 —— 建房/加入/准备/开局/房间聊天
                                 LobbyHallScreen(
-                                    onLaunchGame = { hostIp ->
-                                        state.selected?.let { inst ->
-                                            launch(inst.id, "$hostIp:25565") // QuickPlay 直连联机房间
-                                        } ?: Unit
+                                    onLaunchGame = { hostPort ->
+                                        // VM 已给出 host:port（陶瓦本地转发地址），直接使用，勿再拼端口。
+                                        state.selected?.let { inst -> launch(inst.id, hostPort) } ?: Unit
                                     },
-                                    onVpnRequest = {},
                                 )
                             } else {
                                 LobbyScreen(showBack = false, onBack = {}, scanSignal = lanSignal)

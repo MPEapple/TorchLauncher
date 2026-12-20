@@ -58,14 +58,12 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                 Spacer(Modifier.weight(1f))
                 StatusChip(
                     when (ui.linkMode) {
-                        LinkMode.Connected -> "P2P 直连"
-                        LinkMode.Relay -> "中继"
+                        LinkMode.Connected -> "陶瓦已连接"
                         LinkMode.Connecting -> "连接中"
                         else -> "未连接"
                     },
                     when (ui.linkMode) {
                         LinkMode.Connected -> Color(0xFF2F7D2F)
-                        LinkMode.Relay -> Color(0xFFB5742E)
                         LinkMode.Connecting -> Color(0xFF3F6FB5)
                         else -> Color(0xFF8A6A4A)
                     },
@@ -157,7 +155,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                         "进房",
                         onClick = vm::launchGame,
                         modifier = Modifier.fillMaxWidth(),
-                        enabled = ui.linkMode == LinkMode.Connected || ui.linkMode == LinkMode.Relay,
+                        enabled = ui.linkMode == LinkMode.Connected,
                     )
                 }
                 session.isHost -> {
@@ -165,7 +163,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                         "开局",
                         onClick = { vm.startGame(ui.detail?.host_ip.orEmpty(), 25565) },
                         modifier = Modifier.fillMaxWidth(),
-                        enabled = allReady && (ui.linkMode == LinkMode.Connected || ui.linkMode == LinkMode.Relay),
+                        enabled = allReady && ui.linkMode == LinkMode.Connected,
                     )
                     Spacer(Modifier.height(6.dp))
                     WoodButton(
@@ -295,7 +293,7 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(m.nickname ?: "玩家", color = WoodDark, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                Text("${m.virtual_ip ?: ""}", color = WoodDark.copy(alpha = 0.6f), fontSize = 11.sp)
+                Text(if (m.ready) "已准备" else "未准备", color = WoodDark.copy(alpha = 0.6f), fontSize = 11.sp)
                 Spacer(Modifier.width(8.dp))
                 Text("封禁", color = Color(0xFFB03030), fontSize = 12.sp)
             }

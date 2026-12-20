@@ -37,7 +37,6 @@ import kotlinx.coroutines.launch
 sealed interface LobbyEvent {
     data class LaunchGame(val hostIp: String, val code: String) : LobbyEvent
     data class Toast(val message: String) : LobbyEvent
-    data object NeedVpnPermission : LobbyEvent
 }
 
 data class LobbyUiState(

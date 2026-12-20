@@ -50,7 +50,6 @@ fun LobbyHallScreen(
     onLaunchGame: (hostIp: String) -> Unit,
     showBack: Boolean = false,
     onBack: () -> Unit = {},
-    onVpnRequest: () -> Unit = {},
     vm: LobbyViewModel = viewModel(),
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
@@ -65,7 +64,6 @@ fun LobbyHallScreen(
             when (ev) {
                 is LobbyEvent.LaunchGame -> onLaunchGame(ev.hostIp)
                 is LobbyEvent.Toast -> Unit
-                LobbyEvent.NeedVpnPermission -> onVpnRequest()
             }
         }
     }

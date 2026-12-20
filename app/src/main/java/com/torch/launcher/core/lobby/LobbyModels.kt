@@ -45,16 +45,13 @@ data class CreateRoomReq(
     val agreement_version: String? = null,
 )
 
+/** 建房回执。陶瓦架构下只需房间码与房主令牌，连接由陶瓦按房间码建立。
+ *  服务端可能仍下发 network_name/secret 等历史字段，ignoreUnknownKeys 会忽略。 */
 @Serializable
 data class HostGrant(
     val code: String,
     val public: Boolean,
-    val network_name: String,
-    val network_secret: String,
     val host_token: String,
-    val peer: String,
-    val virtual_ip: String,
-    val allow_relay: Boolean = true,
 )
 
 /** 房主修改房间设置。字段为 null 表示“不修改”，服务端据此只更新传入项。 */
@@ -78,20 +75,13 @@ data class JoinRoomReq(
     val nickname: String? = null,
 )
 
+/** 加入回执。陶瓦架构下只需房间码/标题/人数/开局状态，连接由陶瓦按房间码建立。 */
 @Serializable
 data class JoinGrant(
     val code: String,
     val title: String,
-    val network_name: String,
-    val network_secret: String,
-    val peer: String,
-    val virtual_ip: String,
-    val allow_relay: Boolean = true,
     val players: Int = 1,
     val started: Boolean = false,
-    val host_ip: String? = null,
-    val game_port: Int = 25565,
-    val host_virtual_ip: String? = null,
 )
 
 @Serializable
@@ -210,7 +200,8 @@ class LobbyException(
     val status: Int = 0,
 ) : Exception(message)
 
-enum class LinkMode { P2P, Relay, Connected, Connecting, Offline }
+/** 连接状态。陶瓦端口转发模式下只有 离线/连接中/已连接 三态。 */
+enum class LinkMode { Connected, Connecting, Offline }
 
 
 // ─────────────────────────────────────────────────────────────
