@@ -1,5 +1,6 @@
 package com.torch.launcher.core.version
 
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.Mirror
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths

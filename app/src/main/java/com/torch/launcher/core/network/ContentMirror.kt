@@ -113,7 +113,7 @@ object ContentMirror {
 
     /** 从 Modrinth 版本 JSON 里挑出首个主文件下载 URL（官方 CDN 格式）。 */
     fun primaryFileUrl(versionJson: String, loader: String?, gameVersion: String?): String {
-        val json = kotlinx.serialization.json.AppJson
+        val json = AppJson
         val root = json.parseToJsonElement(versionJson).jsonObject
         val files = root["files"]?.jsonArray
             ?: throw IOException("版本信息里没有 files 字段")
