@@ -120,10 +120,10 @@ class LobbyApi(
     private suspend inline fun <reified T> get(path: String): T = json.decodeFromString<T>(getText(path))
 
     private suspend inline fun <reified T> getWithHeader(path: String, clientId: String?): T =
-        json.decodeFromString<T>(execute(withHeader(Request.Builder().url(normalizedBase + path).header("User-Agent", UA), clientId)))
+        json.decodeFromString<T>(execute(withHeader(Request.Builder().url(base() + path).header("User-Agent", UA), clientId)))
 
     private suspend inline fun <reified T> delete(path: String, clientId: String?): T =
-        json.decodeFromString(execute(withHeader(Request.Builder().url(normalizedBase + path).header("User-Agent", UA).delete(), clientId)))
+        json.decodeFromString(execute(withHeader(Request.Builder().url(base() + path).header("User-Agent", UA).delete(), clientId)))
 
     private suspend inline fun <reified T> patch(path: String, body: String, clientId: String?): T =
         json.decodeFromString(patchRaw(path, body, clientId))
@@ -131,7 +131,7 @@ class LobbyApi(
     private suspend fun patchRaw(path: String, body: String, clientId: String?): String =
         withContext(Dispatchers.IO) {
             val builder = Request.Builder()
-                .url(normalizedBase + path)
+                .url(base() + path)
                 .header("User-Agent", UA)
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
@@ -156,7 +156,7 @@ class LobbyApi(
         authenticate(builder, clientId).build()
 
     private suspend fun getText(path: String): String = withContext(Dispatchers.IO) {
-        val req = authenticate(Request.Builder().url(normalizedBase + path).header("User-Agent", UA), null).build()
+        val req = authenticate(Request.Builder().url(base() + path).header("User-Agent", UA), null).build()
         execute(req)
     }
 
@@ -166,7 +166,7 @@ class LobbyApi(
     private suspend fun postRaw(path: String, body: String, clientId: String?): String =
         withContext(Dispatchers.IO) {
             val builder = Request.Builder()
-                .url(normalizedBase + path)
+                .url(base() + path)
                 .header("User-Agent", UA)
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
@@ -174,6 +174,15 @@ class LobbyApi(
             authenticate(builder, clientId)
             execute(builder.build())
         }
+
+    /** 未配置服务地址时立刻给出可读错误，而不是把请求发到 https:// 。 */
+    private fun base(): String {
+        val b = normalizedBase
+        if (b.isBlank() || b == "https://") {
+            throw LobbyException(LobbyErrorKind.Network, "联机服务地址未配置：请在设置里填写大厅服务地址")
+        }
+        return b
+    }
 
     private fun execute(req: Request): String {
         try {
@@ -203,7 +212,13 @@ class LobbyApi(
     companion object {
         private val JSON = "application/json; charset=utf-8".toMediaType()
         private const val UA = "TorchLauncher/0.3 (Lobby)"
-        const val DEFAULT_BASE = "https://lobby.torchlauncher.example"
+        /**
+         * 联机协调服务地址。开源包不附带官方服务，默认留空：
+         * 之前写的是 https://lobby.torchlauncher.example 这种占位域名，
+         * 会把请求真的发到 DNS 上并且永远失败，报错还是“无法连接服务器”，排查成本极高。
+         * 需要联机的用户/分支自己填。
+         */
+        const val DEFAULT_BASE: String = ""
 
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)

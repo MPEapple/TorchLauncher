@@ -276,12 +276,12 @@ private fun boxFaces(
 
     fun tf(p: V3): V3 {
         var r = p
-        if (yawRotating && yawPivot != null) {
+        if (yawRotating) {
             val px = r.x - yawPivot.x
             val pz = r.z - yawPivot.z
             r = V3(yawPivot.x + px * cyv + pz * syv, r.y, yawPivot.z - px * syv + pz * cyv)
         }
-        if (rotating && pivot != null) {
+        if (rotating) {
             val py = r.y - pivot.y
             val pz = r.z - pivot.z
             r = V3(r.x, pivot.y + py * c - pz * s, pivot.z + py * s + pz * c)

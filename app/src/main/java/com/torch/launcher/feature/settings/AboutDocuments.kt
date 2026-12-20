@@ -14,7 +14,8 @@ import com.torch.launcher.feature.lobby.LobbyGate
 object AboutDocuments {
 
     /** 联机协调服务地址，随 [LobbyApi.DEFAULT_BASE] 自动更新。 */
-    private val serverBase: String get() = LobbyApi.DEFAULT_BASE
+    private val serverBase: String
+        get() = LobbyApi.DEFAULT_BASE.ifBlank { "未配置（开源包不包含官方联机服务）" }
 
     /** 隐私政策：说明离线默认、联机可选、服务器存什么、账号令牌边界、如何关闭。 */
     val privacyPolicy: String get() = """火把启动器 · 隐私政策

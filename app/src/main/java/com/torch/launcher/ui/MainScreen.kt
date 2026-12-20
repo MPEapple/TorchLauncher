@@ -14,8 +14,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.filled.SportsEsports
-import androidx.compose.material.icons.outlined.Article
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.Person
@@ -292,7 +292,7 @@ fun MainScreen(vm: LauncherViewModel = viewModel(), socialVm: SocialViewModel = 
         BottomWoodBar(
             selected = tab,
             items = listOf(
-                stringResource(R.string.nt_feed) to Icons.Outlined.Article,
+                stringResource(R.string.nt_feed) to Icons.AutoMirrored.Outlined.Article,
                 stringResource(R.string.nt_friends) to Icons.Outlined.People,
                 stringResource(R.string.nt_game) to Icons.Filled.SportsEsports,
                 stringResource(R.string.nt_community) to Icons.Outlined.Widgets,
