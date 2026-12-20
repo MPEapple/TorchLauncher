@@ -2,6 +2,7 @@ package com.torch.launcher.core.modpack
 
 import com.torch.launcher.core.CoreMessages
 import com.torch.launcher.core.download.DownloadQueue
+import com.torch.launcher.core.network.ContentMirror
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
 import kotlinx.coroutines.Dispatchers
@@ -189,14 +190,28 @@ class ModpackImporter(
             val name = File(f.path).nameWithoutExtension
             val parts = name.split('-')
             if (parts.size != 2) continue
-            val url = "$CF_API/v1/mods/${parts[0]}/files/${parts[1]}/download-url"
-            val resp = runCatching { http.getString(url) }.getOrNull() ?: continue
-            val real = runCatching {
-                json.parseToJsonElement(resp).jsonObject["data"]?.jsonPrimitive?.contentOrNull
-            }.getOrNull() ?: continue
-            out.add(f.copy(urls = listOf(real)))
+            val official = "$CF_API/v1/mods/${parts[0]}/files/${parts[1]}/download-url"
+            // CurseForge API 需要 Key；MCIM 镜像优先、官方兜底，失败如实抛出不吞
+            val resp = fetchWithFallback(official, apiKey)
+            val real = json.parseToJsonElement(resp).jsonObject["data"]?.jsonPrimitive?.contentOrNull
+                ?: throw IllegalStateException("CurseForge 返回无下载链接: $name")
+            // 下载 CDN 同样换成 MCIM 镜像优先
+            out.add(f.copy(urls = ContentMirror.candidates(real)))
         }
         return out
+    }
+
+    /** 依次尝试候选 URL（MCIM 优先），带 API Key；全部失败抛最后一个异常。 */
+    private suspend fun fetchWithFallback(official: String, apiKey: String): String {
+        var last: Throwable? = null
+        for (url in ContentMirror.candidates(official)) {
+            try {
+                return http.getWithBearer(url, apiKey)
+            } catch (t: Throwable) {
+                last = t
+            }
+        }
+        throw last ?: IllegalStateException(CoreMessages.ALL_MIRRORS_FAILED)
     }
 
     private fun parsePlain(zip: ZipFile, archive: File): Plan {
