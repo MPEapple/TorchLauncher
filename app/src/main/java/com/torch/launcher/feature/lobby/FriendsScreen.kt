@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,10 +37,10 @@ import coil3.compose.AsyncImage
 import com.torch.launcher.core.lobby.SocialProfile
 
 // 木牌风：与联机页同一套色，不另起 Material 通用卡片。
-private val SignWood = Color(0xFF5A3A16)
-private val SignPaper = Color(0xFFF3D9A4)
+private val SignWood = TorchPalette.Wood
+private val SignPaper = TorchPalette.TabPaper
 private val SignBg = Color(0xFFE9C98A)
-private val SignEdge = Color(0xFF9A6B2F)
+private val SignEdge = TorchPalette.WoodDark
 private val SignOnline = Color(0xFF2F7D2F)
 
 /** 好友页：搜 UID 或名字加人，只看在线，不聊天。 */

@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.me
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -31,9 +33,9 @@ import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.Achievement
 import com.torch.launcher.core.profile.Stats
 
-private val Cream = Color(0xFFF6EFD9)
-private val Wood = Color(0xFF5E3D1F)
-private val Green = Color(0xFF67B33F)
+private val Cream = TorchPalette.Paper
+private val Wood = TorchPalette.WoodEdge
+private val Green = TorchPalette.Grass
 
 @Composable
 fun ProfileStatsPanel() {
@@ -49,7 +51,7 @@ fun ProfileStatsPanel() {
             .border(2.dp, Wood, RoundedCornerShape(12.dp))
             .padding(14.dp),
     ) {
-        Text("探索档案", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3A2E20))
+        Text("探索档案", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
         Spacer(Modifier.height(10.dp))
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -63,7 +65,7 @@ fun ProfileStatsPanel() {
             "成就 · ${achievements.count { it.unlocked }}/${achievements.size}",
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF3A2E20),
+            color = TorchPalette.Ink,
         )
         Spacer(Modifier.height(8.dp))
 
@@ -80,7 +82,7 @@ private fun StatCell(iconRes: Int, value: String, label: String, modifier: Modif
         modifier
             .clip(RoundedCornerShape(8.dp))
             .background(Color(0xFFE7D8B4))
-            .border(1.dp, Color(0xFFB49A72), RoundedCornerShape(8.dp))
+            .border(1.dp, TorchPalette.WoodMid, RoundedCornerShape(8.dp))
             .padding(vertical = 10.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -90,7 +92,7 @@ private fun StatCell(iconRes: Int, value: String, label: String, modifier: Modif
             modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.height(2.dp))
-        Text(value, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3A2E20))
+        Text(value, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
         Text(label, fontSize = 10.sp, color = Color(0xFF7A6A50), textAlign = TextAlign.Center)
     }
 }
@@ -126,7 +128,7 @@ private fun AchievementRow(ach: Achievement) {
                 ach.title + if (ach.unlocked) "  ✓" else "",
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF3A2E20),
+                color = TorchPalette.Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

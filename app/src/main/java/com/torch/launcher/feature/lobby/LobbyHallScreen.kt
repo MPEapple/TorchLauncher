@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -45,9 +47,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.torch.launcher.core.lobby.PublicRoom
 import com.torch.launcher.core.lobby.RoomCode
 
-private val WoodDark = Color(0xFF5A3A16)
-private val WoodLight = Color(0xFFFFF3D6)
-private val CardBg = Color(0xFFF3D9A4)
+private val WoodDark = TorchPalette.Wood
+private val WoodLight = TorchPalette.PaperLight
+private val CardBg = TorchPalette.TabPaper
 
 @Composable
 fun LobbyHallScreen(
@@ -89,7 +91,7 @@ fun LobbyHallScreen(
                         ui.config == null -> "连接中"
                         else -> "已连接"
                     },
-                    if (ui.config == null) Color(0xFFB5742E) else Color(0xFF3F8E3F),
+                    if (ui.config == null) TorchPalette.WoodWarm else Color(0xFF3F8E3F),
                 )
                 Spacer(Modifier.width(8.dp))
                 WoodButton("创建房间", onClick = { showCreate = true })
@@ -116,8 +118,8 @@ fun LobbyHallScreen(
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFFB5742E),
-                        unfocusedBorderColor = Color(0xFF9A6B2F),
+                        focusedBorderColor = TorchPalette.WoodWarm,
+                        unfocusedBorderColor = TorchPalette.WoodDark,
                     ),
                 )
                 Spacer(Modifier.width(8.dp))
@@ -182,7 +184,7 @@ private fun PublicRoomCard(room: PublicRoom, onClick: () -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(CardBg)
-            .border(2.dp, Color(0xFF9A6B2F), RoundedCornerShape(12.dp))
+            .border(2.dp, TorchPalette.WoodDark, RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -192,7 +194,7 @@ private fun PublicRoomCard(room: PublicRoom, onClick: () -> Unit) {
                 .width(44.dp)
                 .height(44.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFFB5742E)),
+                .background(TorchPalette.WoodWarm),
             contentAlignment = Alignment.Center,
         ) {
             Image(

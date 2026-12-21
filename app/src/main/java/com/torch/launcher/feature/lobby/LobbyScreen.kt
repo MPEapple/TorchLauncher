@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -59,9 +61,9 @@ import com.torch.launcher.core.server.ServerList
 import com.torch.launcher.feature.server.ServerUi
 import com.torch.launcher.feature.server.ServerViewModel
 
-private val Cream = Color(0xFFF6EFD9)
-private val Wood = Color(0xFF5E3D1F)
-private val Green = Color(0xFF67B33F)
+private val Cream = TorchPalette.Paper
+private val Wood = TorchPalette.WoodEdge
+private val Green = TorchPalette.Grass
 private val CardGold = Color(0xFFE7D2A6)
 
 @Composable
@@ -82,13 +84,13 @@ fun LobbyScreen(
             Modifier.fillMaxWidth().background(Wood).padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("联机大厅", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFF3D6),
+            Text("联机大厅", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TorchPalette.PaperLight,
                 modifier = Modifier.weight(1f))
             IconButton(onClick = vm::scanLan, enabled = !state.scanningLan) {
-                Icon(Icons.Filled.Refresh, "扫描", tint = Color(0xFFFFF3D6))
+                Icon(Icons.Filled.Refresh, "扫描", tint = TorchPalette.PaperLight)
             }
             IconButton(onClick = { adding = true }) {
-                Icon(Icons.Filled.Add, "添加房间", tint = Color(0xFFFFF3D6))
+                Icon(Icons.Filled.Add, "添加房间", tint = TorchPalette.PaperLight)
             }
         }
 
@@ -106,7 +108,7 @@ fun LobbyScreen(
                 item {
                     Box(
                         Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFFEDE0C0)).border(2.dp, Color(0xFFB49A72), RoundedCornerShape(12.dp)),
+                            .background(TorchPalette.PaperShade).border(2.dp, TorchPalette.WoodMid, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("还没有房间\n点右上角 + 添加，或扫描局域网", fontSize = 13.sp,
@@ -131,7 +133,7 @@ fun LobbyScreen(
                 items(state.lan) { w ->
                     Row(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-                            .background(CardGold).border(1.dp, Color(0xFFB49A72), RoundedCornerShape(8.dp))
+                            .background(CardGold).border(1.dp, TorchPalette.WoodMid, RoundedCornerShape(8.dp))
                             .clickable { vm.addLan(w) }.padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

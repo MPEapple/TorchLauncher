@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.netease
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -41,10 +43,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val CardCream = Color(0xFFF6EFD9)
-private val Ink = Color(0xFF3A2E20)
+private val CardCream = TorchPalette.Paper
+private val Ink = TorchPalette.Ink
 private val InkSoft = Color(0xFF6B5B45)
-private val LaunchGreen = Color(0xFF67B33F)
+private val LaunchGreen = TorchPalette.Grass
 
 @Composable
 fun InstanceListPage(

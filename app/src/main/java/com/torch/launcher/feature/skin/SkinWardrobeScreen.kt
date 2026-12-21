@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.skin
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -53,9 +55,9 @@ import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.SkinEntry
 import kotlinx.coroutines.launch
 
-private val Cream = Color(0xFFF6EFD9)
-private val Wood = Color(0xFF5E3D1F)
-private val Green = Color(0xFF67B33F)
+private val Cream = TorchPalette.Paper
+private val Wood = TorchPalette.WoodEdge
+private val Green = TorchPalette.Grass
 
 @Composable
 fun SkinWardrobeScreen(
@@ -118,7 +120,7 @@ fun SkinWardrobeScreen(
             Text(
                 msg,
                 fontSize = 12.sp,
-                color = Color(0xFF8A6A42),
+                color = TorchPalette.InkSoft,
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp),
             )
         }
@@ -194,7 +196,7 @@ fun SkinWardrobeScreen(
                 item {
                     Box(
                         Modifier.fillMaxWidth().height(120.dp).clip(RoundedCornerShape(10.dp))
-                            .background(Color(0xFFEDE0C0)).border(1.dp, Color(0xFFB49A72), RoundedCornerShape(10.dp)),
+                            .background(TorchPalette.PaperShade).border(1.dp, TorchPalette.WoodMid, RoundedCornerShape(10.dp)),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -225,8 +227,8 @@ private fun BuiltinCard(res: Int, name: String, selected: Boolean, onClick: () -
         Modifier
             .width(88.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) Color(0xFFE3F0D0) else Color(0xFFEDE0C0))
-            .border(2.dp, if (selected) Green else Color(0xFFB49A72), RoundedCornerShape(10.dp))
+            .background(if (selected) Color(0xFFE3F0D0) else TorchPalette.PaperShade)
+            .border(2.dp, if (selected) Green else TorchPalette.WoodMid, RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -248,8 +250,8 @@ private fun ImportedRow(entry: SkinEntry, selected: Boolean, onPick: () -> Unit,
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) Color(0xFFE3F0D0) else Color(0xFFEDE0C0))
-            .border(2.dp, if (selected) Green else Color(0xFFB49A72), RoundedCornerShape(10.dp))
+            .background(if (selected) Color(0xFFE3F0D0) else TorchPalette.PaperShade)
+            .border(2.dp, if (selected) Green else TorchPalette.WoodMid, RoundedCornerShape(10.dp))
             .clickable(onClick = onPick)
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,

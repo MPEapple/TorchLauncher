@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.host
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,9 +47,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val Cream = Color(0xFFF6EFD9)
-private val Wood = Color(0xFF5E3D1F)
-private val Green = Color(0xFF67B33F)
+private val Cream = TorchPalette.Paper
+private val Wood = TorchPalette.WoodEdge
+private val Green = TorchPalette.Grass
 private val Red = Color(0xFFB4453B)
 
 /** 手机端开服界面：选版本/核心、同意 EULA、启动、控制台。 */

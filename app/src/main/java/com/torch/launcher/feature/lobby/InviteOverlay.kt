@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -36,9 +38,9 @@ import com.torch.launcher.core.lobby.InviteInfo
 
 // 木牌风：整屏木底 + 木牌卡片，无紫渐变无发光。
 private val InviteBg = Color(0xFFE9C98A)
-private val InvitePaper = Color(0xFFF3D9A4)
-private val InviteWood = Color(0xFF5A3A16)
-private val InviteEdge = Color(0xFF9A6B2F)
+private val InvitePaper = TorchPalette.TabPaper
+private val InviteWood = TorchPalette.Wood
+private val InviteEdge = TorchPalette.WoodDark
 
 /**
  * 邀请弹窗：从屏幕上方滑下，盖满整屏。

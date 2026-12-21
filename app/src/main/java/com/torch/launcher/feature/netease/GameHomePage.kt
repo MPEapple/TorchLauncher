@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.netease
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -64,11 +66,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-private val PlankDark = Color(0xFF5E3D1F)
+private val PlankDark = TorchPalette.WoodEdge
 private val PlankFace = Color(0xFF8A6242)
 private val PlankEdge = Color(0xFFC79A63)
-private val CardCream = Color(0xFFF6EFD9)
-private val LaunchGreen = Color(0xFF67B33F)
+private val CardCream = TorchPalette.Paper
+private val LaunchGreen = TorchPalette.Grass
 private val WoodBar = Color(0xFF4B3621)
 private val LabelRed = Color(0xFFD2453B)
 
@@ -157,7 +159,7 @@ fun GameHomePage(
                 Text(
                     stringResource(R.string.nt_skin),
                     fontSize = 11.sp,
-                    color = Color(0xFFFFF3D6),
+                    color = TorchPalette.PaperLight,
                     style = TextStyle(shadow = Shadow(Color(0xCC000000), Offset(1f, 1f), 2f)),
                 )
                 Text(
@@ -193,11 +195,11 @@ fun GameHomePage(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("玩家互动", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF3A2E20))
+                        Text("玩家互动", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
                         Text(
                             "关闭",
                             fontSize = 13.sp,
-                            color = Color(0xFF8A6A42),
+                            color = TorchPalette.InkSoft,
                             modifier = Modifier.clickable { showInteract = false },
                         )
                     }
@@ -352,7 +354,7 @@ private fun LastPlayedBar(current: Instance?, onLaunch: () -> Unit, onOpenDetail
                 current?.displayName ?: stringResource(R.string.nt_no_save),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF3A2E20),
+                color = TorchPalette.Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -454,7 +456,7 @@ private fun InteractTile(
         modifier
             .height(38.dp)
             .clip(RoundedCornerShape(5.dp))
-            .background(if (active) Color(0xFF67B33F) else Color(0xFFCDB891))
+            .background(if (active) TorchPalette.Grass else Color(0xFFCDB891))
             .border(1.dp, if (active) Color(0xFF3F7A2A) else Color(0xFFA8906A), RoundedCornerShape(5.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -463,7 +465,7 @@ private fun InteractTile(
             label,
             fontSize = 13.sp,
             fontWeight = FontWeight.Bold,
-            color = if (active) Color.White else Color(0xFF3A2E20),
+            color = if (active) Color.White else TorchPalette.Ink,
         )
     }
 }

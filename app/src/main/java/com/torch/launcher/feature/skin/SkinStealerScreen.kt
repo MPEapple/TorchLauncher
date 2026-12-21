@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.skin
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -51,9 +53,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private val StealCream = Color(0xFFF6EFD9)
-private val StealWood = Color(0xFF5E3D1F)
-private val StealGreen = Color(0xFF67B33F)
+private val StealCream = TorchPalette.Paper
+private val StealWood = TorchPalette.WoodEdge
+private val StealGreen = TorchPalette.Grass
 private val StealBeta = Color(0xFFD2453B)
 
 @Composable
@@ -102,7 +104,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
         Text(
             "输入玩家名，从国内皮肤站获取他的皮肤并换上。",
             fontSize = 12.sp,
-            color = Color(0xFF8A6A42),
+            color = TorchPalette.InkSoft,
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp),
         )
 
@@ -121,7 +123,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             ),
         )
 
-        Text("皮肤站", fontSize = 12.sp, color = Color(0xFF8A6A42),
+        Text("皮肤站", fontSize = 12.sp, color = TorchPalette.InkSoft,
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp))
         Row(
             Modifier
@@ -133,8 +135,8 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                 Box(
                     Modifier
                         .clip(RoundedCornerShape(16.dp))
-                        .background(if (siteIndex == index) StealGreen else Color(0xFFEDE0C0))
-                        .border(1.dp, Color(0xFFB49A72), RoundedCornerShape(16.dp))
+                        .background(if (siteIndex == index) StealGreen else TorchPalette.PaperShade)
+                        .border(1.dp, TorchPalette.WoodMid, RoundedCornerShape(16.dp))
                         .clickable { siteIndex = index; result = null; msg = "" }
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                 ) {
@@ -192,7 +194,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             Text(
                 msg,
                 fontSize = 12.sp,
-                color = Color(0xFF8A6A42),
+                color = TorchPalette.InkSoft,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
             )
@@ -204,8 +206,8 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 10.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFEDE0C0))
-                    .border(2.dp, Color(0xFFB49A72), RoundedCornerShape(10.dp))
+                    .background(TorchPalette.PaperShade)
+                    .border(2.dp, TorchPalette.WoodMid, RoundedCornerShape(10.dp))
                     .padding(14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {

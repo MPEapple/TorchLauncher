@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -38,8 +40,8 @@ import androidx.compose.ui.unit.sp
 import com.torch.launcher.core.lobby.LinkMode
 import com.torch.launcher.core.lobby.RoomCode
 
-private val WoodDark = Color(0xFF5A3A16)
-private val CardBg = Color(0xFFF3D9A4)
+private val WoodDark = TorchPalette.Wood
+private val CardBg = TorchPalette.TabPaper
 
 @Composable
 fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (String) -> Unit) {
@@ -139,7 +141,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                     textStyle = TextStyle(color = WoodDark),
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp),
-                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Color(0xFFB5742E)),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = TorchPalette.WoodWarm),
                 )
                 Spacer(Modifier.width(8.dp))
                 WoodButton("发送", onClick = { vm.sendChat(ui.chatInput) }, enabled = !chatLocked && ui.chatInput.isNotBlank())

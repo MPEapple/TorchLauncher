@@ -1,5 +1,7 @@
 package com.torch.launcher.ui.theme
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import android.app.Activity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -46,24 +48,24 @@ private val Dark = darkColorScheme(
 
 private val Light = lightColorScheme(
     primary = Color(0xFF4E8F2E),
-    onPrimary = Color(0xFFFFFFFF),
+    onPrimary = Color.White,
     primaryContainer = Color(0xFFD8EFC2),
     onPrimaryContainer = Color(0xFF122A05),
     secondary = Color(0xFF8A6A3C),
-    onSecondary = Color(0xFFFFFFFF),
+    onSecondary = Color.White,
     secondaryContainer = Color(0xFFF0E0C2),
     onSecondaryContainer = Color(0xFF2C1E07),
     tertiary = Color(0xFF4A6B3A),
-    onTertiary = Color(0xFFFFFFFF),
+    onTertiary = Color.White,
     tertiaryContainer = Color(0xFFDCEBCE),
     onTertiaryContainer = Color(0xFF0F2007),
-    background = Color(0xFFF6EFD9),
-    onBackground = Color(0xFF3A2E20),
+    background = TorchPalette.Paper,
+    onBackground = TorchPalette.Ink,
     surface = Color(0xFFFFFDF6),
-    onSurface = Color(0xFF3A2E20),
+    onSurface = TorchPalette.Ink,
     surfaceVariant = Color(0xFFE8DCC0),
     onSurfaceVariant = Color(0xFF6B5B45),
-    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLowest = Color.White,
     surfaceContainerLow = Color(0xFFFBF5E4),
     surfaceContainer = Color(0xFFF7F0DC),
     surfaceContainerHigh = Color(0xFFF1E8D0),
@@ -71,7 +73,7 @@ private val Light = lightColorScheme(
     outline = Color(0xFFA08B6A),
     outlineVariant = Color(0xFFD9CBA9),
     error = Color(0xFFB3261E),
-    onError = Color(0xFFFFFFFF),
+    onError = Color.White,
 )
 private val SfTypography = Typography(
     headlineSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 28.sp),

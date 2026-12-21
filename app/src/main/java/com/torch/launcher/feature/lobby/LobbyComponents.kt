@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,7 +56,7 @@ fun RoomCodeEntry(
                         .aspectRatio(0.9f)
                         .clip(RoundedCornerShape(10.dp))
                         .background(Color(0xFFF7E4B5))
-                        .border(2.dp, if (focused && i == value.length) Color(0xFFE09A3A) else Color(0xFF9A6B2F), RoundedCornerShape(10.dp)),
+                        .border(2.dp, if (focused && i == value.length) Color(0xFFE09A3A) else TorchPalette.WoodDark, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -89,13 +91,13 @@ fun WoodButton(
     Box(
         modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(if (enabled) Color(0xFFB5742E) else Color(0xFF9C8A6A))
+            .background(if (enabled) TorchPalette.WoodWarm else Color(0xFF9C8A6A))
             .border(2.dp, Color(0xFF6E4316), RoundedCornerShape(10.dp))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(vertical = 12.dp, horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = Color(0xFFFFF3D6), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
+        Text(text, color = TorchPalette.PaperLight, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
     }
 }
 
@@ -115,8 +117,8 @@ fun StatusChip(text: String, color: Color, modifier: Modifier = Modifier) {
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Spacer(Modifier.width(4.dp).height(14.dp).background(Color(0xFFB5742E), RoundedCornerShape(2.dp)))
+        Spacer(Modifier.width(4.dp).height(14.dp).background(TorchPalette.WoodWarm, RoundedCornerShape(2.dp)))
         Spacer(Modifier.width(6.dp))
-        Text(text, color = Color(0xFF5A3A16), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Text(text, color = TorchPalette.Wood, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
     }
 }

@@ -1,5 +1,7 @@
 package com.torch.launcher.ui
 
+import com.torch.launcher.ui.theme.TorchPalette
+
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -70,10 +72,6 @@ import com.torch.launcher.feature.resource.PackScreen
 import com.torch.launcher.feature.settings.SettingsScreen
 import com.torch.launcher.feature.skin.SkinStealerScreen
 import com.torch.launcher.feature.skin.SkinWardrobeScreen
-
-// 联机子标签木牌色
-private val TabWood = Color(0xFF5A3A16)
-private val TabPaper = Color(0xFFF3D9A4)
 
 private const val TAB_FEED = 0
 private const val TAB_FRIENDS = 1
@@ -375,7 +373,7 @@ private fun LobbyTabBar(active: Int, onPick: (Int) -> Unit, onFriends: () -> Uni
 private fun TabLabel(label: String, active: Boolean, onClick: () -> Unit) {
     Text(
         label,
-        color = TabWood,
+        color = TorchPalette.Wood,
         fontSize = 13.sp,
         fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
         modifier = Modifier
@@ -384,7 +382,7 @@ private fun TabLabel(label: String, active: Boolean, onClick: () -> Unit) {
                 if (active) {
                     Modifier
                         .clip(RoundedCornerShape(4.dp))
-                        .background(TabPaper)
+                        .background(TorchPalette.TabPaper)
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 } else {
                     Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
