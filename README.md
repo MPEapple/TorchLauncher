@@ -80,8 +80,18 @@ Requires JDK 17, Android SDK 35, Gradle 8.9. Runtime assets under
 ./gradlew test            # 单元测试 / unit tests
 ```
 
-开发构建不混淆、不加密，方便查错；发布构建才启用 R8、DEX 加密与加固。
-Debug builds stay unobfuscated for troubleshooting; release builds enable R8 and hardening.
+开发构建不混淆，方便查错；发布构建启用 R8 常规优化。
+Debug builds stay unobfuscated for troubleshooting; release builds enable standard R8 optimization.
+
+## 签名密钥 / Signing keys
+
+发布签名密钥**不随源码分发**，本仓库（含构建配置）不含任何 keystore、口令或签名配置，
+也不提供密钥供第三方签名。签名只在私有环境临时进行，密钥存于私有仓库，构建后即从工作区清除。
+
+Release signing keys are **never distributed with the source**. This repository contains no keystore,
+password, or signing configuration, and provides no keys for third-party signing. Signing happens
+temporarily in a private environment; keys live in a private repository and are purged from the
+workspace after each build.
 
 ## 许可 / License
 
