@@ -95,23 +95,10 @@ workspace after each build.
 
 ## 许可 / License
 
-本项目采用 Torch Open License v1.0：以 Apache License 2.0 为基底，第 1 至 9 节逐字沿用，
-另加第 10 节，限制自动化系统与人工智能程序在未经书面许可的情况下使用、参考或衍生本作品。
-全文见 [LICENSE](LICENSE)。
+本项目采用 Apache License 2.0，另附[LICENSE-AGENT](LICENSE-AGENT) 附加条款：未经书面许可，不得用代理（自动化或智能程序）参考、修改或衍生本作品。两者全文见仓库根目录。
 
-Licensed under the Torch Open License v1.0, based on Apache License 2.0 with an
-additional section 10 restricting use by automated systems and artificial-intelligence
-programs without prior written permission. See [LICENSE](LICENSE).
+Licensed under Apache License 2.0, with an additional [LICENSE-AGENT](LICENSE-AGENT) term that restricts automated or intelligent agents from referencing, modifying, or deriving the Work without written permission. See both files in the repository root.
 
-启动桥接层与图形运行时基于 Amethyst（LGPL-3.0）及自研实现，未使用 GPL 代码。
-The launch bridge and graphics runtime are based on Amethyst (LGPL-3.0) plus our own code; no GPL code is used.
-
-联机服务端为私有部署，不随客户端分发。
-The lobby server is deployed privately and is not distributed with the client.
-
-第三方组件（Amethyst / EasyTier / Pojav / LWJGL 及各渲染器）的版权与许可声明，
-统一见应用内「设置 → 关于 → 开源许可」。
-Attributions for third-party components live in the app under Settings → About → Open source licenses.
 
 ## 说明 / Notes
 
