@@ -5,7 +5,10 @@ import com.torch.launcher.core.util.Paths
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import android.util.Log
 import java.io.File
+
+private const val TAG = "InstanceRepository"
 
 class InstanceRepository(private val paths: Paths) {
 
@@ -45,6 +48,18 @@ class InstanceRepository(private val paths: Paths) {
     private fun read(dir: File): Instance? {
         val f = File(dir, "instance.json")
         if (!f.isFile) return null
-        return runCatching { json.decodeFromString(Instance.serializer(), f.readText()) }.getOrNull()
+        return try {
+            json.decodeFromString(Instance.serializer(), f.readText())
+        } catch (e: Exception) {
+            quarantine(f, e)
+            null
+        }
+    }
+
+    /** 损坏的 instance.json 改名留档，避免下次扫描重复报错，也让文件不会被静默覆盖。 */
+    private fun quarantine(file: File, cause: Exception) {
+        val stamp = System.currentTimeMillis()
+        Log.w(TAG, "实例配置损坏，已隔离为 ${file.name}.corrupt-$stamp: ${cause.message}")
+        file.renameTo(File(file.parentFile, "${file.name}.corrupt-$stamp"))
     }
 }
