@@ -35,6 +35,9 @@ android {
         freeCompilerArgs += listOf("-opt-in=androidx.compose.material3.ExperimentalMaterial3Api")
     }
     buildFeatures { compose = true }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     sourceSets {
         getByName("main") {
             if (uiShell) {
@@ -77,6 +80,12 @@ dependencies {
     implementation("org.apache.commons:commons-compress:1.26.2")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    // Compose 渲染验证：Robolectric 在 JVM 上跑真实 Android 框架 + Compose 合成，
+    // 不需要模拟器或 KVM，用来验证 Composable 能真正渲染、不抛异常。
+    testImplementation("org.robolectric:robolectric:4.13")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     implementation("org.tukaani:xz:1.9")
     implementation("com.tencent:mmkv:2.4.3")
     implementation("com.google.code.gson:gson:2.15.0")
