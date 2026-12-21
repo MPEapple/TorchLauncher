@@ -20,10 +20,8 @@ android {
         versionName = "2.0.2"
     }
     buildTypes {
-        release {
-            isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
+        // 项目 Apache-2.0 全开源，混淆/加密无意义，release 与 debug 一样不混淆。
+        release { isMinifyEnabled = false }
         debug { isMinifyEnabled = false }
     }
     compileOptions {

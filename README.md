@@ -80,8 +80,8 @@ Requires JDK 17, Android SDK 35, Gradle 8.9. Runtime assets under
 ./gradlew test            # 单元测试 / unit tests
 ```
 
-开发构建不混淆，方便查错；发布构建启用 R8 常规优化。
-Debug builds stay unobfuscated for troubleshooting; release builds enable standard R8 optimization.
+项目 Apache-2.0 全开源，源码公开可见，混淆与加密无意义；debug 与 release 均不启用 R8，保持代码可读、便于排查。
+The project is Apache-2.0 open source; obfuscation and encryption add no value. Both debug and release builds skip R8 to keep code readable and debuggable.
 
 ## 签名密钥 / Signing keys
 
