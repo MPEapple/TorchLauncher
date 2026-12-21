@@ -51,7 +51,7 @@ import com.torch.launcher.feature.detail.InstanceDetailScreen
 import com.torch.launcher.feature.discover.DiscoverScreen
 import com.torch.launcher.feature.game.GameActivity
 import com.torch.launcher.feature.home.LauncherViewModel
-import com.torch.launcher.feature.host.HostScreen
+import com.torch.mcserver.TorchHostScreen
 import com.torch.launcher.feature.layout.LayoutMarketScreen
 import com.torch.launcher.feature.lobby.FriendsScreen
 import com.torch.launcher.feature.lobby.InviteOverlay
@@ -330,7 +330,13 @@ private fun OverlayHost(
             onOpenStealer = { onOverlay("stealer") },
         )
         "stealer" -> SkinStealerScreen(onBack = { onOverlay("wardrobe") })
-        "host" -> HostScreen(onBack = onBack)
+        "host" -> TorchHostScreen(
+            javaPath = {
+                AppGraph.jre.javaBinaryFor(25)?.absolutePath
+                    ?: AppGraph.jre.javaBinaryFor(17)?.absolutePath
+            },
+            onBack = onBack,
+        )
     }
 }
 

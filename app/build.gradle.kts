@@ -85,7 +85,14 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
     implementation("sh.calvin.reorderable:reorderable:3.1.0")
 
-    // 输入子系统（从 FCL 搬入）依赖
-    // TouchController 的启动器侧代理：和游戏内 mod 走 socket 通信
-    // Maven Central 对 aar 偶发 503，落成本地文件
+    // ===== 服务端模块（torch-server AAR）=====
+    // 开服的全部逻辑与 UI 都在 AAR 里，火把只负责加载 TorchHostScreen 入口。
+    // AAR 随源码进仓库，克隆即可编译；更新时重新构建 torch-server 覆盖即可。
+    implementation(files("libs/torch-server.aar"))
+    // AAR 传递依赖（文件方式不会自动传递，手动补齐）
+    val ktorVersion = "2.3.12"
+    implementation("io.ktor:ktor-client-core:$ktorVersion")
+    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+    implementation("io.ktor:ktor-client-okhttp:$ktorVersion")
 }

@@ -89,9 +89,5 @@ object AppGraph {
     val skinApply: com.torch.launcher.core.profile.SkinApply by lazy {
         com.torch.launcher.core.profile.SkinApply(accounts, microsoftAuth, authlibAuth, skinVault)
     }
-    val host: com.torch.launcher.core.host.HostManager by lazy {
-        com.torch.launcher.core.host.HostManager(paths, jre, downloader, http)
-    }
-
     val crashAnalyzer: CrashAnalyzer get() = CrashAnalyzer
 }

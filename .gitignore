@@ -16,6 +16,8 @@ externalNativeBuild/
 *.ap_
 *.dex
 *.aar
+# 火把开服能力来自这个 AAR，必须随源码进仓库，否则克隆后编译不过。
+!app/libs/torch-server.aar
 
 # 本地环境与密钥
 local.properties
