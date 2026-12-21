@@ -99,6 +99,8 @@ object LobbyGate {
         // 本地启用记录；服务端协议登记由大厅页的协议弹窗（acceptAgreement）完成，此处不重复上报。
         AppGraph.settings.lobbyAgreedVersion = AGREEMENT_VERSION
         AppGraph.settings.lobbyEnabled = true
+        // 启用提醒只在同意这一刻弹一次：两个入口组件各自判 promptedOnce 会重复弹。
+        markPrompted()
     }
 
     /** 关闭联机大厅（设置页开关）。 */

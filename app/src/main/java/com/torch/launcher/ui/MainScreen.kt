@@ -250,7 +250,10 @@ fun MainScreen(vm: LauncherViewModel = viewModel(), socialVm: SocialViewModel = 
                     }
 
                     else -> Box(Modifier.statusBarsPadding()) {
-                        AccountScreen(onBack = {}, showBack = false)
+                        AccountScreen(
+                            onBack = {}, showBack = false,
+                            onOpenSettings = { overlay = "settings" },
+                        )
                     }
                 }
             }

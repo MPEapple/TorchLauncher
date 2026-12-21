@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.OpenInBrowser
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -60,7 +61,12 @@ import com.torch.launcher.R
 import com.torch.launcher.core.account.Account
 
 @Composable
-fun AccountScreen(onBack: () -> Unit, showBack: Boolean = true, vm: AccountViewModel = viewModel()) {
+fun AccountScreen(
+    onBack: () -> Unit,
+    showBack: Boolean = true,
+    onOpenSettings: () -> Unit = {},
+    vm: AccountViewModel = viewModel(),
+) {
     val state by vm.state.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
     var addDialog by remember { mutableStateOf(false) }
@@ -68,7 +74,10 @@ fun AccountScreen(onBack: () -> Unit, showBack: Boolean = true, vm: AccountViewM
     var showAuthlib by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize()) {
-        AccountHeader(showBack = showBack, onBack = onBack, onAdd = { addDialog = true })
+        AccountHeader(
+            showBack = showBack, onBack = onBack,
+            onAdd = { addDialog = true }, onOpenSettings = onOpenSettings,
+        )
         AccountListPane(state = state, onSelect = vm::select, onDelete = vm::remove)
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         AccountDetailPane(state = state, onOpenLink = { openUrl(ctx, it) })
@@ -107,7 +116,9 @@ fun AccountScreen(onBack: () -> Unit, showBack: Boolean = true, vm: AccountViewM
 }
 
 @Composable
-private fun AccountHeader(showBack: Boolean, onBack: () -> Unit, onAdd: () -> Unit) {
+private fun AccountHeader(
+    showBack: Boolean, onBack: () -> Unit, onAdd: () -> Unit, onOpenSettings: () -> Unit,
+) {
     Row(
         Modifier.fillMaxWidth().padding(start = if (showBack) 4.dp else 20.dp, end = 8.dp, top = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -123,6 +134,9 @@ private fun AccountHeader(showBack: Boolean, onBack: () -> Unit, onAdd: () -> Un
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
         )
+        IconButton(onClick = onOpenSettings) {
+            Icon(Icons.Filled.Settings, stringResource(R.string.settings_title))
+        }
         IconButton(onClick = onAdd) {
             Icon(Icons.Filled.Add, stringResource(R.string.account_add))
         }
