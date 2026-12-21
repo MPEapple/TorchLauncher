@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.torch.launcher.core.lobby.PublicRoom
 import com.torch.launcher.core.lobby.RoomCode
+import androidx.compose.ui.res.stringResource
 
 private val WoodDark = TorchPalette.Wood
 private val WoodLight = TorchPalette.PaperLight
@@ -84,23 +85,23 @@ fun LobbyHallScreen(
         Column(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("联机大厅", color = WoodDark, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.hall_title), color = WoodDark, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.weight(1f))
                 StatusChip(
                     when {
-                        ui.config == null -> "连接中"
-                        else -> "已连接"
+                        ui.config == null -> stringResource(R.string.hall_connecting)
+                        else -> stringResource(R.string.hall_connected)
                     },
                     if (ui.config == null) TorchPalette.WoodWarm else Color(0xFF3F8E3F),
                 )
                 Spacer(Modifier.width(8.dp))
-                WoodButton("创建房间", onClick = { showCreate = true })
+                WoodButton(stringResource(R.string.hall_create_room), onClick = { showCreate = true })
             }
             Spacer(Modifier.height(6.dp))
             Text(ui.natHint, color = WoodDark.copy(alpha = 0.7f), fontSize = 12.sp)
             Spacer(Modifier.height(10.dp))
 
-            SectionTitle("输入 4 位房间码进入私密房")
+            SectionTitle(stringResource(R.string.hall_code_section))
             Spacer(Modifier.height(6.dp))
             RoomCodeEntry(value = ui.codeInput, onValueChange = vm::onCodeInput, modifier = Modifier.fillMaxWidth())
             ui.codeHint?.let {
@@ -113,7 +114,7 @@ fun LobbyHallScreen(
                     value = ui.passwordInput,
                     onValueChange = vm::onPasswordInput,
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("私密房密码（至少 5 位）", fontSize = 13.sp) },
+                    placeholder = { Text(stringResource(R.string.hall_password_at_least, 5), fontSize = 13.sp) },
                     textStyle = androidx.compose.ui.text.TextStyle(color = WoodDark),
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp),
@@ -123,14 +124,14 @@ fun LobbyHallScreen(
                     ),
                 )
                 Spacer(Modifier.width(8.dp))
-                WoodButton("进入", onClick = vm::joinByCode, enabled = RoomCode.isValid(ui.codeInput) && !ui.joining)
+                WoodButton(stringResource(R.string.hall_enter), onClick = vm::joinByCode, enabled = RoomCode.isValid(ui.codeInput) && !ui.joining)
             }
             if (ui.joining) {
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.width(16.dp).height(16.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(8.dp))
-                    Text("正在向服务器申请房间…", color = WoodDark, fontSize = 13.sp)
+                    Text(stringResource(R.string.hall_applying), color = WoodDark, fontSize = 13.sp)
                 }
             }
             ui.error?.let {
@@ -138,14 +139,14 @@ fun LobbyHallScreen(
                 Text(it, color = Color(0xFFB03030), fontSize = 13.sp, modifier = Modifier.clickable { vm.dismissError() })
             }
             Spacer(Modifier.height(12.dp))
-            SectionTitle("公开房间")
+            SectionTitle(stringResource(R.string.hall_public_section))
             Spacer(Modifier.height(6.dp))
             if (ui.refreshing && ui.rooms.isEmpty()) {
                 Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(strokeWidth = 3.dp)
                 }
             } else if (ui.rooms.isEmpty()) {
-                Text("暂时没有公开房间，点击右上角创建一个吧", color = WoodDark.copy(alpha = 0.7f), fontSize = 13.sp)
+                Text(stringResource(R.string.hall_public_empty), color = WoodDark.copy(alpha = 0.7f), fontSize = 13.sp)
             } else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -208,7 +209,12 @@ private fun PublicRoomCard(room: PublicRoom, onClick: () -> Unit) {
             Text(room.title, color = WoodDark, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(2.dp))
             Text(
-                "房号 ${RoomCode.display(room.code)} · 房主 ${room.host_name ?: "未知"} · ${room.game_version ?: "Java 版"}",
+                stringResource(
+                    R.string.hall_room_meta,
+                    RoomCode.display(room.code),
+                    room.host_name ?: stringResource(R.string.hall_unknown_host),
+                    room.game_version ?: stringResource(R.string.hall_java_edition),
+                ),
                 color = WoodDark.copy(alpha = 0.7f),
                 fontSize = 12.sp,
                 maxLines = 1,
@@ -218,7 +224,7 @@ private fun PublicRoomCard(room: PublicRoom, onClick: () -> Unit) {
         Spacer(Modifier.width(8.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("${room.players}/${room.max_players}", color = WoodDark, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            Text("加入", color = Color(0xFF2F6E2F), fontSize = 12.sp)
+            Text(stringResource(R.string.hall_join), color = Color(0xFF2F6E2F), fontSize = 12.sp)
         }
     }
 }
@@ -238,20 +244,20 @@ private fun CreateRoomSheet(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CardBg,
-        title = { Text("创建房间", color = WoodDark) },
+        title = { Text(stringResource(R.string.hall_dialog_create), color = WoodDark) },
         text = {
             Column {
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it.take(40) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("房间名（可留空）", color = WoodDark) },
+                    label = { Text(stringResource(R.string.hall_room_name_optional), color = WoodDark) },
                     singleLine = true,
                 )
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    WoodButton(if (public) "公开房 ✓" else "公开房", onClick = { public = true }, modifier = Modifier.weight(1f))
-                    WoodButton(if (public) "私密房" else "私密房 ✓", onClick = { public = false }, modifier = Modifier.weight(1f))
+                    WoodButton(stringResource(if (public) R.string.hall_public_on else R.string.hall_public_off), onClick = { public = true }, modifier = Modifier.weight(1f))
+                    WoodButton(stringResource(if (public) R.string.hall_private_off else R.string.hall_private_on), onClick = { public = false }, modifier = Modifier.weight(1f))
                 }
                 if (!public) {
                     Spacer(Modifier.height(10.dp))
@@ -259,7 +265,7 @@ private fun CreateRoomSheet(
                         value = password,
                         onValueChange = { password = it.take(32) },
                         modifier = Modifier.fillMaxWidth(),
-                        label = { Text("密码（至少 $minPassword 位）", color = WoodDark) },
+                        label = { Text(stringResource(R.string.hall_password_hint, minPassword), color = WoodDark) },
                         isError = !pwdOk,
                         singleLine = true,
                     )
@@ -269,19 +275,19 @@ private fun CreateRoomSheet(
                     value = maxPlayers,
                     onValueChange = { maxPlayers = it.filter(Char::isDigit).take(2) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("人数上限", color = WoodDark) },
+                    label = { Text(stringResource(R.string.hall_max_players), color = WoodDark) },
                     singleLine = true,
                 )
             }
         },
         confirmButton = {
             WoodButton(
-                if (creating) "创建中…" else "创建",
+                if (creating) stringResource(R.string.hall_creating) else stringResource(R.string.hall_create),
                 enabled = !creating && pwdOk,
                 onClick = { onCreate(title, public, password, maxPlayers.toIntOrNull()?.coerceIn(2, 32) ?: 8) },
             )
         },
-        dismissButton = { WoodButton("取消", onClick = onDismiss) },
+        dismissButton = { WoodButton(stringResource(R.string.hall_cancel), onClick = onDismiss) },
     )
 }
 
@@ -290,20 +296,15 @@ fun AgreementSheet(version: String, onAccept: () -> Unit, onDismiss: () -> Unit)
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CardBg,
-        title = { Text("联机大厅用户协议 v$version", color = WoodDark) },
+        title = { Text(stringResource(R.string.hall_eula_title, version), color = WoodDark) },
         text = {
             Text(
-                "使用联机大厅前请确认：\n\n" +
-                    "1. 联机大厅仅提供房间号协调服务，游戏连接由 Terracotta（陶瓦）以独立进程建立，无需虚拟网卡或 VPN 授权；\n" +
-                    "2. 服务器不存储、不转发任何游戏内容，房间信息在房主离线一段时间后自动清除；\n" +
-                    "3. 请勿在房间内发布违法违规内容，房主可封禁或拉黑违规用户；\n" +
-                    "4. 陶瓦的版权与许可信息见「设置 → 关于 → 开源许可」。\n\n" +
-                    "点击“同意并继续”即表示你已阅读并同意本协议。",
+                stringResource(R.string.hall_eula_body),
                 color = WoodDark,
                 fontSize = 13.sp,
             )
         },
-        confirmButton = { WoodButton("同意并继续", onClick = onAccept) },
-        dismissButton = { WoodButton("暂不", onClick = onDismiss) },
+        confirmButton = { WoodButton(stringResource(R.string.hall_eula_accept), onClick = onAccept) },
+        dismissButton = { WoodButton(stringResource(R.string.hall_eula_later), onClick = onDismiss) },
     )
 }
