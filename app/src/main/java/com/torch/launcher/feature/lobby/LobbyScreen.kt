@@ -60,6 +60,7 @@ import com.torch.launcher.core.protocol.ServerPing
 import com.torch.launcher.core.server.ServerList
 import com.torch.launcher.feature.server.ServerUi
 import com.torch.launcher.feature.server.ServerViewModel
+import androidx.compose.ui.res.stringResource
 
 private val Cream = TorchPalette.Paper
 private val Wood = TorchPalette.WoodEdge
@@ -84,13 +85,13 @@ fun LobbyScreen(
             Modifier.fillMaxWidth().background(Wood).padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("联机大厅", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TorchPalette.PaperLight,
+            Text(stringResource(R.string.lobby_title), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = TorchPalette.PaperLight,
                 modifier = Modifier.weight(1f))
             IconButton(onClick = vm::scanLan, enabled = !state.scanningLan) {
-                Icon(Icons.Filled.Refresh, "扫描", tint = TorchPalette.PaperLight)
+                Icon(Icons.Filled.Refresh, stringResource(R.string.lobby_scan), tint = TorchPalette.PaperLight)
             }
             IconButton(onClick = { adding = true }) {
-                Icon(Icons.Filled.Add, "添加房间", tint = TorchPalette.PaperLight)
+                Icon(Icons.Filled.Add, stringResource(R.string.lobby_add_room), tint = TorchPalette.PaperLight)
             }
         }
 
@@ -100,7 +101,7 @@ fun LobbyScreen(
         ) {
             item {
                 Spacer(Modifier.height(8.dp))
-                Text("我的房间 · ${state.entries.size}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+                Text(stringResource(R.string.lobby_my_rooms, state.entries.size), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
                 Spacer(Modifier.height(2.dp))
             }
 
@@ -111,7 +112,7 @@ fun LobbyScreen(
                             .background(TorchPalette.PaperShade).border(2.dp, TorchPalette.WoodMid, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text("还没有房间\n点右上角 + 添加，或扫描局域网", fontSize = 13.sp,
+                        Text(stringResource(R.string.lobby_empty_rooms), fontSize = 13.sp,
                             color = Color(0xFF8A7A62), textAlign = TextAlign.Center)
                     }
                 }
@@ -128,7 +129,7 @@ fun LobbyScreen(
             if (state.lan.isNotEmpty()) {
                 item {
                     Spacer(Modifier.height(6.dp))
-                    Text("附近局域网 · ${state.lan.size}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+                    Text(stringResource(R.string.lobby_nearby_lan, state.lan.size), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
                 }
                 items(state.lan) { w ->
                     Row(
@@ -145,7 +146,7 @@ fun LobbyScreen(
                         Spacer(Modifier.width(10.dp))
                         Text(w.motd, Modifier.weight(1f), fontSize = 13.sp, color = Wood,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("加入 +", fontSize = 12.sp, color = Green, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.lobby_join), fontSize = 12.sp, color = Green, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -170,9 +171,9 @@ fun LobbyScreen(
     state.error?.let {
         AlertDialog(
             onDismissRequest = vm::clearError,
-            title = { Text("提示") },
+            title = { Text(stringResource(R.string.lobby_tip)) },
             text = { Text(it) },
-            confirmButton = { TextButton(onClick = vm::clearError) { Text("确定") } },
+            confirmButton = { TextButton(onClick = vm::clearError) { Text(stringResource(R.string.lobby_ok)) } },
         )
     }
 }
@@ -220,9 +221,9 @@ private fun RoomCard(entry: ServerList.Entry, status: ServerPing.Status?, onFavo
                 Spacer(Modifier.height(3.dp))
                 Text(
                     when {
-                        status == null -> "点击检测状态"
-                        !online -> "离线"
-                        else -> "${status.versionName} · ${status.online}/${status.max} 人 · ${status.latencyMs}ms"
+                        status == null -> stringResource(R.string.lobby_detect_status)
+                        !online -> stringResource(R.string.lobby_offline)
+                        else -> stringResource(R.string.lobby_status_detail, status.versionName, status.online, status.max, status.latencyMs)
                     },
                     fontSize = 12.sp,
                     color = Color(0xFFF0E0B8),
@@ -236,7 +237,7 @@ private fun RoomCard(entry: ServerList.Entry, status: ServerPing.Status?, onFavo
                     .clickable(interactionSource = interaction, indication = null) { onFavorite() }
                     .padding(horizontal = 12.dp, vertical = 7.dp),
             ) {
-                Text(if (entry.favorite) "已收藏" else "收藏", fontSize = 12.sp,
+                Text(stringResource(if (entry.favorite) R.string.lobby_favorited else R.string.lobby_favorite), fontSize = 12.sp,
                     fontWeight = FontWeight.Bold, color = Color.White)
             }
         }
@@ -249,17 +250,17 @@ private fun AddRoomDialog(onDismiss: () -> Unit, onAdd: (String, String) -> Unit
     var name by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("添加房间") },
+        title = { Text(stringResource(R.string.lobby_add_room)) },
         text = {
             Column {
-                OutlinedTextField(addr, { addr = it }, label = { Text("地址") },
+                OutlinedTextField(addr, { addr = it }, label = { Text(stringResource(R.string.lobby_addr)) },
                     placeholder = { Text("play.example.com:25565") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
-                OutlinedTextField(name, { name = it }, label = { Text("房间名（可空）") },
+                OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.lobby_room_name_optional)) },
                     singleLine = true, modifier = Modifier.fillMaxWidth())
             }
         },
-        confirmButton = { TextButton(enabled = addr.isNotBlank(), onClick = { onAdd(addr, name) }) { Text("添加") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+        confirmButton = { TextButton(enabled = addr.isNotBlank(), onClick = { onAdd(addr, name) }) { Text(stringResource(R.string.lobby_add)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.lobby_cancel)) } },
     )
 }

@@ -46,6 +46,8 @@ import com.torch.launcher.core.host.HostManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.torch.launcher.R
 
 private val Cream = TorchPalette.Paper
 private val Wood = TorchPalette.WoodEdge
@@ -57,8 +59,9 @@ private val Red = Color(0xFFB4453B)
 fun HostScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val host = AppGraph.host
+    val ctx = androidx.compose.ui.platform.LocalContext.current
 
-    var name by remember { mutableStateOf("我的服务器") }
+    var name by remember { mutableStateOf(ctx.getString(R.string.host_default_name)) }
     var version by remember { mutableStateOf("1.20.1") }
     var core by remember { mutableStateOf(HostManager.Core.VANILLA) }
     var memory by remember { mutableStateOf("1024") }
@@ -83,20 +86,20 @@ fun HostScreen(onBack: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回", tint = Wood)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), tint = Wood)
             }
-            Text("手机开服", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Wood)
+            Text(stringResource(R.string.host_title), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Wood)
         }
-        Text("用自带 Java 在手机上跑一个 MC 服务器", fontSize = 12.sp, color = Wood.copy(0.7f))
+        Text(stringResource(R.string.host_subtitle), fontSize = 12.sp, color = Wood.copy(0.7f))
 
         Spacer(Modifier.height(12.dp))
-        Field("服务器名", name) { name = it }
-        Field("MC 版本", version) { version = it }
-        Field("内存 MB", memory) { memory = it }
-        Field("端口", port) { port = it }
+        Field(stringResource(R.string.host_field_name), name) { name = it }
+        Field(stringResource(R.string.host_field_version), version) { version = it }
+        Field(stringResource(R.string.host_field_memory), memory) { memory = it }
+        Field(stringResource(R.string.host_field_port), port) { port = it }
 
         Spacer(Modifier.height(8.dp))
-        Text("核心类型", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Wood)
+        Text(stringResource(R.string.host_section_core), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Wood)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HostManager.Core.entries.forEach { c ->
                 FilterChip(
@@ -112,34 +115,35 @@ fun HostScreen(onBack: () -> Unit) {
             FilterChip(
                 selected = eula,
                 onClick = { eula = !eula; if (eula && installed) host.acceptEula(name.trim()) },
-                label = { Text("我已同意 Mojang EULA", fontSize = 12.sp) },
+                label = { Text(stringResource(R.string.host_eula_check), fontSize = 12.sp) },
             )
         }
-        Text("开服前必须同意 EULA，点勾选即表示同意。", fontSize = 11.sp, color = Wood.copy(0.6f))
+        Text(stringResource(R.string.host_eula_hint), fontSize = 11.sp, color = Wood.copy(0.6f))
 
         Spacer(Modifier.height(14.dp))
         Button(
             onClick = {
-                busy = true; msg = "下载服务端核心…"
+                busy = true; msg = ctx.getString(R.string.host_download_core)
                 scope.launch(Dispatchers.IO) {
                     try {
                         val dirName = name.trim()
                         host.install(dirName, config()) { done, total ->
-                            msg = if (total > 0) "下载中 $done / $total" else "下载中 ${done / 1024} KB"
+                            msg = if (total > 0) ctx.getString(R.string.host_download_progress, done, total)
+                                else ctx.getString(R.string.host_download_progress_kb, done / 1024)
                         }
                         withContext(Dispatchers.Main) {
                             busy = false; installed = true
-                            msg = "核心已就绪，检查 EULA 后即可启动"
+                            msg = ctx.getString(R.string.host_core_ready)
                         }
                     } catch (t: Throwable) {
-                        withContext(Dispatchers.Main) { busy = false; msg = "安装失败：${t.message}" }
+                        withContext(Dispatchers.Main) { busy = false; msg = ctx.getString(R.string.host_install_failed, t.message ?: "") }
                     }
                 }
             },
             enabled = !busy,
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = Wood),
-        ) { Text("1. 下载服务端核心") }
+        ) { Text(stringResource(R.string.host_step_download)) }
 
         Spacer(Modifier.height(8.dp))
         Button(
@@ -155,17 +159,17 @@ fun HostScreen(onBack: () -> Unit) {
             enabled = !busy && installed && eula,
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(containerColor = Green),
-        ) { Text("2. 启动服务器") }
+        ) { Text(stringResource(R.string.host_step_start)) }
 
         if (running) {
             Spacer(Modifier.height(8.dp))
             Text(
-                "服务端已在后台运行，同一个 WiFi 下的设备可用 手机IP:${port} 连接（IP 可在 WiFi 设置里查看）。",
+                stringResource(R.string.host_running_hint, port),
                 fontSize = 12.sp,
                 color = Wood,
             )
             Text(
-                "实时控制台需要 native stdin 通道，当前版本暂不支持。停止服务请从系统通知或应用设置中结束进程。",
+                stringResource(R.string.host_console_hint),
                 fontSize = 11.sp,
                 color = Wood.copy(0.6f),
             )
