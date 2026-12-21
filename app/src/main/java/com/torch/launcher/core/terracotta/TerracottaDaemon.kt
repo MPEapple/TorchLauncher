@@ -4,6 +4,7 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.concurrent.TimeUnit
 import java.io.IOException
 
 /**
@@ -34,6 +35,8 @@ class TerracottaDaemon(private val context: Context) {
     var status: String = "未启动"
         private set
 
+    private val lastLines = ArrayDeque<String>()
+
     private val binFile: File
         get() = File(context.filesDir, "terracotta/terracotta")
 
@@ -52,10 +55,20 @@ class TerracottaDaemon(private val context: Context) {
         val pb = ProcessBuilder(binFile.absolutePath, "--hmcl", portFile.absolutePath)
         pb.redirectErrorStream(true)
         pb.directory(binFile.parentFile)
-        process = pb.start()
+        val started = pb.start()
+        process = started
+        drain(started)
 
         status = "等待 HTTP 端口"
-        val port = waitForPort(timeoutMs = 15_000)
+        val port = try {
+            waitForPort(timeoutMs = 15_000)
+        } catch (t: Throwable) {
+            // 端口没等到就别把进程留在后台
+            started.destroyForcibly()
+            process = null
+            status = "启动失败"
+            throw t
+        }
         val base = "http://127.0.0.1:$port"
         httpBase = base
         status = "已就绪"
@@ -64,7 +77,10 @@ class TerracottaDaemon(private val context: Context) {
 
     /** 停止陶瓦进程，清理状态。 */
     fun stop() {
-        process?.destroy()
+        process?.let { p ->
+            p.destroy()
+            if (!p.waitFor(3, TimeUnit.SECONDS)) p.destroyForcibly()
+        }
         process = null
         httpBase = null
         status = "已停止"
@@ -72,6 +88,20 @@ class TerracottaDaemon(private val context: Context) {
 
     /** 进程是否存活。 */
     fun isAlive(): Boolean = process?.isAlive == true
+
+    /**
+     * 把子进程输出抽干。
+     * 合并了 stderr 却不读，管道满 64K 后陶瓦会写阻塞、整个进程卡死。
+     */
+    private fun drain(p: Process) {
+        Thread {
+            runCatching {
+                p.inputStream.bufferedReader().forEachLine { line ->
+                    if (line.isNotBlank()) lastLines.addLast(line.take(200))
+                }
+            }
+        }.apply { isDaemon = true }.start()
+    }
 
     /** 从 assets 释放 BIN 到 filesDir，校验 sha256，设可执行位。 */
     private fun ensureBinReleased() {

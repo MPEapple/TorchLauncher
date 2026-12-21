@@ -1,5 +1,7 @@
 package com.torch.launcher.core.install.loader
 
+import java.util.concurrent.TimeUnit
+
 import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.CoreMessages
 import com.torch.launcher.core.download.DownloadQueue
@@ -158,14 +160,31 @@ class ForgeLikeInstaller(
             .start()
 
         val tail = ArrayDeque<String>()
-        proc.inputStream.bufferedReader().useLines { lines ->
-            lines.forEach { line ->
-                if (tail.size >= LOG_TAIL) tail.removeFirst()
-                tail.addLast(line)
+        val reader = Thread {
+            runCatching {
+                proc.inputStream.bufferedReader().useLines { lines ->
+                    lines.forEach { line ->
+                        synchronized(tail) {
+                            if (tail.size >= LOG_TAIL) tail.removeFirst()
+                            tail.addLast(line)
+                        }
+                    }
+                }
             }
+        }.apply { isDaemon = true }
+        reader.start()
+
+        // 处理器卡住时不能无限等，日志读完之前就可能一直挂着
+        if (!proc.waitFor(PROCESSOR_TIMEOUT_MS, TimeUnit.MILLISECONDS)) {
+            proc.destroyForcibly()
+            reader.join(2_000)
+            log.add("处理器超过 ${PROCESSOR_TIMEOUT_MS / 60_000} 分钟未结束，已强制终止")
+            synchronized(tail) { log.addAll(tail) }
+            return -1
         }
-        val code = proc.waitFor()
-        if (code != 0) log.addAll(tail)
+        reader.join(2_000)
+        val code = proc.exitValue()
+        if (code != 0) synchronized(tail) { log.addAll(tail) }
         return code
     }
 
@@ -293,3 +312,5 @@ class ForgeLikeInstaller(
         private const val LOG_TAIL = 24
     }
 }
+
+private const val PROCESSOR_TIMEOUT_MS = 10 * 60_000L
