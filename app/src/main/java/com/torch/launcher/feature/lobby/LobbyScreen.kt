@@ -100,7 +100,12 @@ fun LobbyScreen(
         ) {
             item {
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.lobby_my_rooms, state.entries.size), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+                Text(
+                    stringResource(R.string.lobby_my_rooms, state.entries.size),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Wood,
+                )
                 Spacer(Modifier.height(2.dp))
             }
 
@@ -128,7 +133,12 @@ fun LobbyScreen(
             if (state.lan.isNotEmpty()) {
                 item {
                     Spacer(Modifier.height(6.dp))
-                    Text(stringResource(R.string.lobby_nearby_lan, state.lan.size), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+                    Text(
+                        stringResource(R.string.lobby_nearby_lan, state.lan.size),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Wood,
+                    )
                 }
                 items(state.lan) { w ->
                     Row(
@@ -145,7 +155,12 @@ fun LobbyScreen(
                         Spacer(Modifier.width(10.dp))
                         Text(w.motd, Modifier.weight(1f), fontSize = 13.sp, color = Wood,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(stringResource(R.string.lobby_join), fontSize = 12.sp, color = Green, fontWeight = FontWeight.Bold)
+                        Text(
+                            stringResource(R.string.lobby_join),
+                            fontSize = 12.sp,
+                            color = Green,
+                            fontWeight = FontWeight.Bold,
+                        )
                     }
                 }
             }
@@ -222,7 +237,13 @@ private fun RoomCard(entry: ServerList.Entry, status: ServerPing.Status?, onFavo
                     when {
                         status == null -> stringResource(R.string.lobby_detect_status)
                         !online -> stringResource(R.string.lobby_offline)
-                        else -> stringResource(R.string.lobby_status_detail, status.versionName, status.online, status.max, status.latencyMs)
+                        else -> stringResource(
+                            R.string.lobby_status_detail,
+                            status.versionName,
+                            status.online,
+                            status.max,
+                            status.latencyMs,
+                        )
                     },
                     fontSize = 12.sp,
                     color = Color(0xFFF0E0B8),

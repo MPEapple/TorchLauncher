@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.discover
 
+import com.torch.launcher.R
+import androidx.compose.ui.res.stringResource
 import android.app.Application
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -171,7 +173,7 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("下载${state.type.label}", fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = onBack) { Text("返回") }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
         }
         OutlinedTextField(
             value = state.query,
@@ -182,11 +184,11 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
             shape = RoundedCornerShape(10.dp),
             modifier = Modifier.fillMaxWidth(),
             trailingIcon = {
-                TextButton(onClick = { vm.search(state.query) }) { Text("搜索") }
+                TextButton(onClick = { vm.search(state.query) }) { Text(stringResource(R.string.content_search)) }
             },
         )
         if (state.query.isBlank()) {
-            Text("热门榜", fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
+            Text(stringResource(R.string.content_hot), fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
         }
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, fontSize = 12.sp) }
         when {
@@ -195,7 +197,11 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
             }
             state.items.isEmpty() && state.query.isNotBlank() && state.error == null ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("没有找到相关内容", fontSize = 13.sp, color = MaterialTheme.colorScheme.outline)
+                    Text(
+                        stringResource(R.string.content_empty),
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
                 }
             else -> LazyColumn(
                 Modifier.fillMaxSize().padding(top = 8.dp),
@@ -208,9 +214,18 @@ private fun ListView(state: ContentUi, vm: ContentViewModel, onBack: () -> Unit)
                     ) {
                         Column(Modifier.padding(12.dp)) {
                             Text(item.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                            Text(item.description, fontSize = 12.sp, color = MaterialTheme.colorScheme.outline, maxLines = 2)
+                            Text(
+                                item.description,
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.outline,
+                                maxLines = 2,
+                            )
                             Spacer(Modifier.height(4.dp))
-                            Text("作者 ${item.author} · 下载 ${formatCount(item.downloads)}", fontSize = 11.sp, color = MaterialTheme.colorScheme.outline)
+                            Text(
+                                "作者 ${item.author} · 下载 ${formatCount(item.downloads)}",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.outline,
+                            )
                         }
                     }
                 }
@@ -226,12 +241,12 @@ private fun DetailView(state: ContentUi, vm: ContentViewModel) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(item.title, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            TextButton(onClick = vm::closeDetail) { Text("返回") }
+            TextButton(onClick = vm::closeDetail) { Text(stringResource(R.string.action_back)) }
         }
         Text(item.description, fontSize = 12.sp, color = MaterialTheme.colorScheme.outline)
         Spacer(Modifier.height(8.dp))
 
-        Text("选择游戏实例：", fontSize = 12.sp)
+        Text(stringResource(R.string.content_pick_instance_colon), fontSize = 12.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             state.instances.forEach { name ->
                 FilterChip(
@@ -245,7 +260,7 @@ private fun DetailView(state: ContentUi, vm: ContentViewModel) {
 
         state.message?.let {
             Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
-            TextButton(onClick = vm::clearMessage) { Text("知道了") }
+            TextButton(onClick = vm::clearMessage) { Text(stringResource(R.string.content_got_it)) }
         }
 
         when {
@@ -256,11 +271,19 @@ private fun DetailView(state: ContentUi, vm: ContentViewModel) {
                 items(state.versions, key = { it.versionNumber + it.fileName }) { f ->
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(10.dp)) {
-                            Text("${f.versionNumber}  ${f.loaders.joinToString("/")}", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            Text("适配 ${f.gameVersions.take(4).joinToString(", ")}", fontSize = 11.sp, color = MaterialTheme.colorScheme.outline)
+                            Text(
+                                "${f.versionNumber}  ${f.loaders.joinToString("/")}",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Text(
+                                "适配 ${f.gameVersions.take(4).joinToString(", ")}",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.outline,
+                            )
                             Spacer(Modifier.height(6.dp))
                             Button(onClick = { vm.download(f) }, enabled = !state.downloading) {
-                                Text(if (state.downloading) "下载中…" else "下载")
+                                Text(if (state.downloading) stringResource(R.string.content_downloading) else stringResource(R.string.content_download))
                             }
                         }
                     }

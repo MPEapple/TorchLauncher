@@ -162,8 +162,12 @@ fun GameHomePage(
                     style = TextStyle(shadow = Shadow(Color(0xCC000000), Offset(1f, 1f), 2f)),
                 )
                 Text(
-                    skinPath?.let { com.torch.launcher.core.AppGraph.skinVault.list().firstOrNull { e -> e.path == it }?.name }
-                        ?: if (builtinRes == R.drawable.nt_skin_jdk21) "蓝衣披风" else "史蒂夫",
+                    skinPath?.let {
+                        com.torch.launcher.core.AppGraph.skinVault.list().firstOrNull { e -> e.path == it }?.name
+                    } ?: stringResource(
+                        if (builtinRes == R.drawable.nt_skin_jdk21) R.string.nt_skin_cloak
+                        else R.string.nt_skin_steve,
+                    ),
                     fontSize = 9.sp,
                     color = Color(0xFFE8F4D0),
                     maxLines = 1,
@@ -194,32 +198,80 @@ fun GameHomePage(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("玩家互动", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
                         Text(
-                            "关闭",
+                            stringResource(R.string.nt_interact_title),
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TorchPalette.Ink,
+                        )
+                        Text(
+                            stringResource(R.string.action_close),
                             fontSize = 13.sp,
                             color = TorchPalette.InkSoft,
                             modifier = Modifier.clickable { showInteract = false },
                         )
                     }
-                    Text("动作", fontSize = 11.sp, color = Color(0xFF7A6A50), modifier = Modifier.padding(top = 10.dp))
-                    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        InteractTile("跳跃", false, Modifier.weight(1f)) { actions.jump() }
-                        InteractTile(if (actions.waving) "收手" else "挥手", actions.waving, Modifier.weight(1f)) { actions.toggleWave() }
-                        InteractTile("转圈", false, Modifier.weight(1f)) { actions.spin() }
+                    Text(
+                        stringResource(R.string.nt_interact_action),
+                        fontSize = 11.sp,
+                        color = Color(0xFF7A6A50),
+                        modifier = Modifier.padding(top = 10.dp),
+                    )
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        InteractTile(stringResource(R.string.nt_interact_jump), false, Modifier.weight(1f)) {
+                            actions.jump()
+                        }
+                        InteractTile(
+                            stringResource(
+                                if (actions.waving) R.string.nt_interact_wave_stop
+                                else R.string.nt_interact_wave,
+                            ),
+                            actions.waving, Modifier.weight(1f),
+                        ) { actions.toggleWave() }
+                        InteractTile(stringResource(R.string.nt_interact_spin), false, Modifier.weight(1f)) {
+                            actions.spin()
+                        }
                     }
-                    Row(Modifier.fillMaxWidth().padding(top = 7.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        InteractTile(if (actions.running) "停下" else "奔跑", actions.running, Modifier.weight(1f)) { actions.toggleRun() }
-                        InteractTile(if (actions.squatting) "站起" else "下蹲", actions.squatting, Modifier.weight(1f)) { actions.toggleSquat() }
-                        InteractTile("待机", false, Modifier.weight(1f)) { actions.resetPose() }
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 7.dp),
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        InteractTile(
+                            stringResource(
+                                if (actions.running) R.string.nt_interact_run_stop
+                                else R.string.nt_interact_run,
+                            ),
+                            actions.running, Modifier.weight(1f),
+                        ) { actions.toggleRun() }
+                        InteractTile(
+                            stringResource(
+                                if (actions.squatting) R.string.nt_interact_squat_stop
+                                else R.string.nt_interact_squat,
+                            ),
+                            actions.squatting, Modifier.weight(1f),
+                        ) { actions.toggleSquat() }
+                        InteractTile(stringResource(R.string.nt_interact_idle), false, Modifier.weight(1f)) {
+                            actions.resetPose()
+                        }
                     }
-                    Text("外观", fontSize = 11.sp, color = Color(0xFF7A6A50), modifier = Modifier.padding(top = 12.dp))
-                    Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        InteractTile("换皮肤", false, Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.nt_interact_look),
+                        fontSize = 11.sp,
+                        color = Color(0xFF7A6A50),
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        InteractTile(stringResource(R.string.nt_interact_skin), false, Modifier.weight(1f)) {
                             showInteract = false
                             onOpenWardrobe()
                         }
-                        InteractTile("开服", false, Modifier.weight(1f)) {
+                        InteractTile(stringResource(R.string.nt_interact_host), false, Modifier.weight(1f)) {
                             showInteract = false
                             onOpenHost()
                         }

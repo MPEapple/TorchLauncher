@@ -85,7 +85,10 @@ internal fun OverviewTab(
             if (inst.lastPlayedAt == 0L) stringResource(R.string.detail_never_played) else fmt.format(Date(inst.lastPlayedAt)),
         )
         InfoRow(stringResource(R.string.detail_label_mod_count), stringResource(R.string.detail_count_items, modCount))
-        InfoRow(stringResource(R.string.detail_label_save_count), stringResource(R.string.detail_count_items, worldCount))
+        InfoRow(
+            stringResource(R.string.detail_label_save_count),
+            stringResource(R.string.detail_count_items, worldCount),
+        )
 
         Spacer(Modifier.height(18.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -110,7 +113,11 @@ internal fun OverviewTab(
         }
 
         Spacer(Modifier.height(18.dp))
-        Text(stringResource(R.string.detail_game_dir), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            stringResource(R.string.detail_game_dir),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Spacer(Modifier.height(4.dp))
         Text(
             AppGraph.paths.instanceGame(instanceId).absolutePath,
@@ -195,7 +202,11 @@ internal fun ModsTab(
                         }
                         Switch(checked = m.enabled, onCheckedChange = { onToggle(m, it) })
                         IconButton(onClick = { onDelete(m) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete), Modifier.size(18.dp))
+                            Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.action_delete),
+                                Modifier.size(18.dp),
+                            )
                         }
                     }
                 }
@@ -249,7 +260,7 @@ internal fun WorldsTab(
                                 w.info?.let { i ->
                                     append(i.versionName)
                                     append(" · ")
-                                    append(if (i.hardcore) "极限" else i.gameModeText)
+                                    append(if (i.hardcore) stringResource(R.string.detail_extreme) else i.gameModeText)
                                     append(" · ")
                                 }
                                 append(fmt.format(Date(w.lastModified)))
@@ -271,7 +282,11 @@ internal fun WorldsTab(
                         }
                         TextButton(onClick = { onExport(w) }) { Text(stringResource(R.string.action_export)) }
                         IconButton(onClick = { onDelete(w) }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete), Modifier.size(18.dp))
+                            Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.action_delete),
+                                Modifier.size(18.dp),
+                            )
                         }
                     }
                 }

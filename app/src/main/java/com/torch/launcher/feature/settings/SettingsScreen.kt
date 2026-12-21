@@ -85,7 +85,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
                 title = { Text(stringResource(R.string.settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back),
+                        )
                     }
                 },
             )
@@ -178,14 +181,14 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
                     FilterChip(
                         selected = javaChoice == major,
                         onClick = { javaChoice = major; settings.javaMajorOverride = major },
-                        label = { Text(if (major == null) "跟随版本" else "Java $major") },
+                        label = { Text(if (major == null) stringResource(R.string.settings_theme_version) else "Java $major") },
                     )
                 }
             }
 
             SectionLabel(stringResource(R.string.settings_section_look))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(0 to "跟随系统", 1 to "浅色", 2 to "深色").forEach { (mode, label) ->
+                listOf(0 to stringResource(R.string.settings_theme_system), 1 to stringResource(R.string.settings_theme_light), 2 to stringResource(R.string.settings_theme_dark)).forEach { (mode, label) ->
                     FilterChip(
                         selected = themeMode == mode,
                         onClick = { themeMode = mode; settings.themeMode = mode },
@@ -217,7 +220,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
 
             HorizontalDivider(Modifier.padding(vertical = 10.dp))
 
-            ReadOnlyRow(stringResource(R.string.settings_about_version), stringResource(R.string.settings_about_version_value))
+            ReadOnlyRow(
+                stringResource(R.string.settings_about_version),
+                stringResource(R.string.settings_about_version_value),
+            )
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -243,7 +249,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenLayouts: () -> Unit = {}) {
                 Text(stringResource(R.string.settings_check_update), Modifier.weight(1f))
                 Text(
                     when {
-                        checkingUpdate -> "检查中"
+                        checkingUpdate -> stringResource(R.string.settings_update_checking)
                         updateResult.isNotBlank() -> updateResult
                         else -> "›"
                     },

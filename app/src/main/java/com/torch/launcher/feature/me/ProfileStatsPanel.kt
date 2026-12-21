@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.me
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,13 +51,28 @@ fun ProfileStatsPanel() {
             .border(2.dp, Wood, RoundedCornerShape(12.dp))
             .padding(14.dp),
     ) {
-        Text("探索档案", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = TorchPalette.Ink)
+        Text(
+            stringResource(R.string.stat_profile),
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Bold,
+            color = TorchPalette.Ink,
+        )
         Spacer(Modifier.height(10.dp))
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatCell(R.drawable.ic_flame, "${stats.launches}", "打开次数", Modifier.weight(1f))
-            StatCell(R.drawable.ic_gamepad, "${stats.plays}", "游玩次数", Modifier.weight(1f))
-            StatCell(R.drawable.ic_hourglass, "${stats.minutes}", "游玩分钟", Modifier.weight(1f))
+            StatCell(
+                R.drawable.ic_flame,
+                "${stats.launches}",
+                stringResource(R.string.stat_launches),
+                Modifier.weight(1f),
+            )
+            StatCell(R.drawable.ic_gamepad, "${stats.plays}", stringResource(R.string.stat_plays), Modifier.weight(1f))
+            StatCell(
+                R.drawable.ic_hourglass,
+                "${stats.minutes}",
+                stringResource(R.string.stat_minutes),
+                Modifier.weight(1f),
+            )
         }
 
         Spacer(Modifier.height(14.dp))

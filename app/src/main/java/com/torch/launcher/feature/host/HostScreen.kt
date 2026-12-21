@@ -98,7 +98,12 @@ fun HostScreen(onBack: () -> Unit) {
         Field(stringResource(R.string.host_field_port), port) { port = it }
 
         Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.host_section_core), fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Wood)
+        Text(
+            stringResource(R.string.host_section_core),
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = Wood,
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HostManager.Core.entries.forEach { c ->
                 FilterChip(

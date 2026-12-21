@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.skin
 
+import androidx.compose.ui.res.stringResource
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -106,12 +107,18 @@ fun SkinWardrobeScreen(
         ) {
             if (showBack) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回", tint = Wood)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), tint = Wood)
                 }
             }
-            Text("皮肤衣柜", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Wood, modifier = Modifier.weight(1f))
+            Text(
+                stringResource(R.string.skin_wardrobe),
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                color = Wood,
+                modifier = Modifier.weight(1f),
+            )
             IconButton(onClick = { pickLauncher.launch("image/png") }) {
-                Icon(Icons.Filled.Add, "导入皮肤", tint = Green)
+                Icon(Icons.Filled.Add, stringResource(R.string.skin_import), tint = Green)
             }
         }
 
@@ -153,7 +160,7 @@ fun SkinWardrobeScreen(
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("皮肤窃取器", fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                            Text(stringResource(R.string.skin_stealer), fontSize = 15.sp, fontWeight = FontWeight.Bold,
                                 color = Color(0xFFF0E3C8))
                             Spacer(Modifier.width(6.dp))
                             Box(
@@ -165,30 +172,35 @@ fun SkinWardrobeScreen(
                                 Text("BETA", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.White)
                             }
                         }
-                        Text("输入玩家名，从国内皮肤站获取皮肤", fontSize = 11.sp,
+                        Text(stringResource(R.string.skin_stealer_hint), fontSize = 11.sp,
                             color = Color(0xFFC9B892))
                     }
                     Text("›", fontSize = 26.sp, color = Color(0xFFC9B892))
                 }
                 Spacer(Modifier.height(12.dp))
-                Text("内置皮肤", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+                Text(
+                    stringResource(R.string.skin_builtin),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Wood,
+                )
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     BuiltinCard(
                         res = R.drawable.nt_steve_skin,
-                        name = "史蒂夫",
+                        name = stringResource(R.string.skin_steve),
                         selected = selection.importedId == null && selection.builtinRes == R.drawable.nt_steve_skin,
                         onClick = { vault.selectBuiltin(R.drawable.nt_steve_skin) },
                     )
                     BuiltinCard(
                         res = R.drawable.nt_skin_jdk21,
-                        name = "蓝衣披风",
+                        name = stringResource(R.string.skin_cloak),
                         selected = selection.importedId == null && selection.builtinRes == R.drawable.nt_skin_jdk21,
                         onClick = { vault.selectBuiltin(R.drawable.nt_skin_jdk21) },
                     )
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("我的导入", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
+                Text(stringResource(R.string.skin_mine), fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Wood)
             }
 
             if (entries.isEmpty()) {
@@ -199,7 +211,7 @@ fun SkinWardrobeScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            "还没有导入皮肤\n点右上角 + 导入 PNG",
+                            stringResource(R.string.skin_empty_hint),
                             fontSize = 13.sp,
                             color = Color(0xFF8A7A62),
                             textAlign = TextAlign.Center,
@@ -265,10 +277,15 @@ private fun ImportedRow(entry: SkinEntry, selected: Boolean, onPick: () -> Unit,
         Text(entry.name, Modifier.weight(1f), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Wood,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (selected) {
-            Text("使用中", fontSize = 11.sp, color = Green, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.skin_in_use), fontSize = 11.sp, color = Green, fontWeight = FontWeight.Bold)
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, "删除", tint = Color(0xFFD2453B), modifier = Modifier.size(20.dp))
+            Icon(
+                Icons.Filled.Delete,
+                stringResource(R.string.action_delete),
+                tint = Color(0xFFD2453B),
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }

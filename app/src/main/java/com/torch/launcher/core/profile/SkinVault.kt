@@ -57,7 +57,12 @@ class SkinVault(private val context: Context) {
                 out.outputStream().use { os -> normalized.compress(Bitmap.CompressFormat.PNG, 100, os) }
             }.isSuccess) return null
         val cleanName = displayName.substringBeforeLast('.').take(24).ifBlank { "导入皮肤" }
-        val entry = SkinEntry(id = id, name = cleanName, path = out.absolutePath, importedAt = System.currentTimeMillis())
+        val entry = SkinEntry(
+            id = id,
+            name = cleanName,
+            path = out.absolutePath,
+            importedAt = System.currentTimeMillis(),
+        )
         save(list() + entry)
         return entry
     }

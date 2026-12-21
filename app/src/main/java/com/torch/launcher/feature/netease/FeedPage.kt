@@ -94,7 +94,7 @@ fun FeedPage() {
                         )
                     }
                     Text(
-                        "重试",
+                        stringResource(R.string.action_retry),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.primary,

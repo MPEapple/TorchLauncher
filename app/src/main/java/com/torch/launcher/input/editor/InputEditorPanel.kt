@@ -65,7 +65,11 @@ fun InputEditorPanel(
             .padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.editor_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(
+                stringResource(R.string.editor_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
             Spacer(Modifier.weight(1f))
             TextButton(onClick = { renaming = true }) { Text(stringResource(R.string.editor_save_as)) }
             TextButton(onClick = onClose) { Text(stringResource(R.string.action_close)) }
@@ -255,13 +259,19 @@ fun InputEditorPanel(
 private fun SizeSliders(w: Widget, onChange: (Box) -> Unit) {
     val cur = w.box
     Column {
-        Text(stringResource(R.string.editor_width, (cur.width as? Dim.Screen)?.value ?: 0f), style = MaterialTheme.typography.labelSmall)
+        Text(
+            stringResource(R.string.editor_width, (cur.width as? Dim.Screen)?.value ?: 0f),
+            style = MaterialTheme.typography.labelSmall,
+        )
         Slider(
             value = (cur.width as? Dim.Screen)?.value ?: 0.1f,
             onValueChange = { v -> onChange(cur.copy(width = Dim.Screen(v))) },
             valueRange = 0.04f..0.4f,
         )
-        Text(stringResource(R.string.editor_height, (cur.height as? Dim.Screen)?.value ?: 0f), style = MaterialTheme.typography.labelSmall)
+        Text(
+            stringResource(R.string.editor_height, (cur.height as? Dim.Screen)?.value ?: 0f),
+            style = MaterialTheme.typography.labelSmall,
+        )
         Slider(
             value = (cur.height as? Dim.Screen)?.value ?: 0.1f,
             onValueChange = { v -> onChange(cur.copy(height = Dim.Screen(v))) },

@@ -25,6 +25,11 @@ data class Env(
 
 object RuleEvaluator {
 
+    /**
+     * 按 Mojang 规则表决定某个库/参数在当前环境是否可用。
+     * 规则是顺序覆盖的：后匹配的 allow/disallow 会盖掉前面的结果，
+     * 所以不能遇到第一个 allow 就返回，必须走完整张表。
+     */
     fun allowed(rules: List<Rule>?, env: Env): Boolean {
         if (rules.isNullOrEmpty()) return true
         var result = false
@@ -51,6 +56,10 @@ object RuleEvaluator {
         return true
     }
 
+    /**
+     * Mojang 规则里的架构名和 JVM 的 os.arch 取值不是一套：
+     * 规则写 arm64，JVM 报 aarch64；写 x86_64，JVM 报 amd64。这里做一层等价映射。
+     */
     private fun archMatches(mcArch: String, javaArch: String): Boolean = when (mcArch) {
         "x86" -> javaArch in setOf("i386", "x86", "i686")
         "x86_64" -> javaArch in setOf("amd64", "x86_64")

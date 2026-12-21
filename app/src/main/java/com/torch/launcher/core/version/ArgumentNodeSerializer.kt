@@ -18,6 +18,10 @@ import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
+/**
+ * Mojang 的启动参数在 JSON 里有两种形态：直接是字符串，或带 rules 的对象。
+ * 数据类装不下这种联合类型，所以自定义序列化器把两种形态归一到 ArgumentNode。
+ */
 object ArgumentNodeSerializer : KSerializer<ArgumentNode> {
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor("ArgumentNode")
 

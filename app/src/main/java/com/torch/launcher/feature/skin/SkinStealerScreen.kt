@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.skin
 
+import com.torch.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -71,7 +73,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var msg by remember { mutableStateOf("") }
 
-    val allSites = listOf("自动搜索" to "") + SkinSources.sites.map { it.label to it.id }
+    val allSites = listOf(stringResource(R.string.skin_auto_search) to "") + SkinSources.sites.map { it.label to it.id }
 
     Column(
         Modifier
@@ -86,9 +88,14 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回", tint = StealWood)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), tint = StealWood)
             }
-            Text("皮肤窃取器", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = StealWood)
+            Text(
+                stringResource(R.string.skin_stealer),
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                color = StealWood,
+            )
             Spacer(Modifier.width(8.dp))
             Box(
                 Modifier
@@ -101,7 +108,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
         }
 
         Text(
-            "输入玩家名，从国内皮肤站获取他的皮肤并换上。",
+            stringResource(R.string.skin_stealer_hint2),
             fontSize = 12.sp,
             color = TorchPalette.InkSoft,
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp),
@@ -110,7 +117,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
         OutlinedTextField(
             value = name,
             onValueChange = { name = it; result = null; msg = "" },
-            label = { Text("玩家名", fontSize = 13.sp) },
+            label = { Text(stringResource(R.string.skin_player_name), fontSize = 13.sp) },
             singleLine = true,
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,7 +129,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
             ),
         )
 
-        Text("皮肤站", fontSize = 12.sp, color = TorchPalette.InkSoft,
+        Text(stringResource(R.string.skin_site), fontSize = 12.sp, color = TorchPalette.InkSoft,
             modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp))
         Row(
             Modifier
@@ -180,7 +187,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
         ) {
-            Text("窃取皮肤", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.skin_steal), fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
 
         if (busy) {
@@ -249,7 +256,7 @@ fun SkinStealerScreen(onBack: () -> Unit) {
                     enabled = !busy,
                     colors = ButtonDefaults.buttonColors(containerColor = StealGreen),
                 ) {
-                    Text("应用到账号", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.skin_apply_to_account), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

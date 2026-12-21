@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.netease
 
+import androidx.compose.ui.res.stringResource
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -161,14 +162,14 @@ fun MainScreenCharacter(
 
         if (showActionBar) {
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                ActionBtn("跳跃") { startJump() }
-                ActionBtn(if (waving) "收手" else "挥手") { actions.toggleWave() }
-                ActionBtn("转圈") { startSpin() }
+                ActionBtn(stringResource(R.string.nt_interact_jump)) { startJump() }
+                ActionBtn(if (waving) stringResource(R.string.nt_interact_wave_stop) else stringResource(R.string.nt_interact_wave)) { actions.toggleWave() }
+                ActionBtn(stringResource(R.string.nt_interact_spin)) { startSpin() }
             }
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                ActionBtn(if (running) "停下" else "奔跑") { actions.toggleRun() }
-                ActionBtn(if (squatting) "站起" else "下蹲") { actions.toggleSquat() }
+                ActionBtn(if (running) stringResource(R.string.nt_interact_run_stop) else stringResource(R.string.nt_interact_run)) { actions.toggleRun() }
+                ActionBtn(if (squatting) stringResource(R.string.nt_interact_squat_stop) else stringResource(R.string.nt_interact_squat)) { actions.toggleSquat() }
             }
         }
     }
@@ -368,8 +369,28 @@ private fun DrawScope.drawSteve3D(
     faces += boxFaces(-4f, 0f, 0f, legH, -2f, 2f, UV_LEG_R, V3(-2f, legH, 0f), legR)
     faces += boxFaces(0f, 4f, 0f, legH, -2f, 2f, UV_LEG_L, V3(2f, legH, 0f), legL)
     faces += boxFaces(-4f, 4f, 12f + up + bodyBob, 24f + up + bodyBob, -2f, 2f, UV_BODY)
-    faces += boxFaces(-8f, -4f, 12f + up + bodyBob, 24f + up + bodyBob, -2f, 2f, UV_ARM_R, V3(-6f, 22f + up + bodyBob, 0f), armR)
-    faces += boxFaces(4f, 8f, 12f + up + bodyBob, 24f + up + bodyBob, -2f, 2f, UV_ARM_L, V3(6f, 22f + up + bodyBob, 0f), armL)
+    faces += boxFaces(
+        -8f,
+        -4f,
+        12f + up + bodyBob,
+        24f + up + bodyBob,
+        -2f,
+        2f,
+        UV_ARM_R,
+        V3(-6f, 22f + up + bodyBob, 0f),
+        armR,
+    )
+    faces += boxFaces(
+        4f,
+        8f,
+        12f + up + bodyBob,
+        24f + up + bodyBob,
+        -2f,
+        2f,
+        UV_ARM_L,
+        V3(6f, 22f + up + bodyBob, 0f),
+        armL,
+    )
     val neck = V3(0f, 24f + up + bodyBob, 0f)
     faces += boxFaces(-4f, 4f, 24f + up + bodyBob, 32f + up + bodyBob, -4f, 4f, UV_HEAD, neck, headPitch, neck, headYaw)
 
@@ -378,7 +399,20 @@ private fun DrawScope.drawSteve3D(
         val ct = 24f + up + bodyBob
         val cb = 8f + up + bodyBob
         faces += Face3(V3(5f, ct, cz), V3(-5f, ct, cz), V3(-5f, cb, cz), V3(5f, cb, cz), 0f, 0f, -1f, 1, 1, 10, 16, 1)
-        faces += Face3(V3(-5f, ct, cz + 0.05f), V3(5f, ct, cz + 0.05f), V3(5f, cb, cz + 0.05f), V3(-5f, cb, cz + 0.05f), 0f, 0f, 1f, 12, 1, 10, 16, 1)
+        faces += Face3(
+            V3(-5f, ct, cz + 0.05f),
+            V3(5f, ct, cz + 0.05f),
+            V3(5f, cb, cz + 0.05f),
+            V3(-5f, cb, cz + 0.05f),
+            0f,
+            0f,
+            1f,
+            12,
+            1,
+            10,
+            16,
+            1,
+        )
     }
 
     val baseYaw = -24f + if (running) 0f else sin(idlePhase) * 4f

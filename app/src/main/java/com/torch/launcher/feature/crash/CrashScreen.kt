@@ -319,9 +319,9 @@ private fun HeadlineCard(report: CrashAnalyzer.Report) {
 private fun MetaRow(report: CrashAnalyzer.Report) {
     Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         report.javaVersion?.let { Meta("Java", it) }
-        report.gameVersion?.let { Meta("游戏", it) }
-        report.allocatedMb?.let { Meta("内存", "${it}MB") }
-        report.modCount?.let { Meta("模组", "${it} 个") }
+        report.gameVersion?.let { Meta(stringResource(R.string.crash_tab_game), it) }
+        report.allocatedMb?.let { Meta(stringResource(R.string.crash_tab_memory), "${it}MB") }
+        report.modCount?.let { Meta(stringResource(R.string.detail_tab_mods), "${it} 个") }
     }
 }
 

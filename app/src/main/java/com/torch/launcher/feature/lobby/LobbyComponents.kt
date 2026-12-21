@@ -96,7 +96,13 @@ fun WoodButton(
             .padding(vertical = 12.dp, horizontal = 16.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = TorchPalette.PaperLight, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
+        Text(
+            text,
+            color = TorchPalette.PaperLight,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

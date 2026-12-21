@@ -1,6 +1,7 @@
 package com.torch.launcher.core.lobby
 
 object RoomCode {
+    // 去掉 I/O/0/1，手抄和口播房间码时不会认错；normalize 统一大小写和分隔符。
     private const val ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     const val LENGTH = 4
     private val SEPARATORS = charArrayOf(' ', '-', '_')

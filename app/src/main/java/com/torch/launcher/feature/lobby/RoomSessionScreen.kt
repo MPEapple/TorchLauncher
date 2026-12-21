@@ -55,7 +55,10 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
     Box(Modifier.fillMaxSize().background(Color(0xFFE9C98A))) {
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.room_title, RoomCode.display(session.code)), color = WoodDark, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.room_title, RoomCode.display(session.code)),
+                    color = WoodDark, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                )
                 Spacer(Modifier.width(8.dp))
                 Text(session.title, color = WoodDark.copy(alpha = 0.8f), fontSize = 13.sp, maxLines = 1)
                 Spacer(Modifier.weight(1f))
@@ -156,7 +159,11 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = TorchPalette.WoodWarm),
                 )
                 Spacer(Modifier.width(8.dp))
-                WoodButton(stringResource(R.string.room_send), onClick = { vm.sendChat(ui.chatInput) }, enabled = !chatLocked && ui.chatInput.isNotBlank())
+                WoodButton(
+                    stringResource(R.string.room_send),
+                    onClick = { vm.sendChat(ui.chatInput) },
+                    enabled = !chatLocked && ui.chatInput.isNotBlank(),
+                )
             }
             Spacer(Modifier.height(10.dp))
             val started = ui.detail?.started == true
@@ -240,7 +247,10 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
         ) {
         Text(stringResource(R.string.room_host_panel), color = WoodDark, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(10.dp))
-        WoodButton(stringResource(if (showEdit) R.string.room_collapse_settings else R.string.room_edit_settings), onClick = { showEdit = !showEdit })
+        WoodButton(
+            stringResource(if (showEdit) R.string.room_collapse_settings else R.string.room_edit_settings),
+            onClick = { showEdit = !showEdit },
+        )
         if (showEdit) {
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
@@ -253,8 +263,16 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
             )
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                WoodButton(stringResource(if (editPublic) R.string.room_public_on else R.string.room_public_off), onClick = { editPublic = true }, modifier = Modifier.weight(1f))
-                WoodButton(stringResource(if (editPublic) R.string.room_private_off else R.string.room_private_on), onClick = { editPublic = false }, modifier = Modifier.weight(1f))
+                WoodButton(
+                    stringResource(if (editPublic) R.string.room_public_on else R.string.room_public_off),
+                    onClick = { editPublic = true },
+                    modifier = Modifier.weight(1f),
+                )
+                WoodButton(
+                    stringResource(if (editPublic) R.string.room_private_off else R.string.room_private_on),
+                    onClick = { editPublic = false },
+                    modifier = Modifier.weight(1f),
+                )
             }
             if (!editPublic) {
                 Spacer(Modifier.height(8.dp))
@@ -314,8 +332,17 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
                     .padding(vertical = 4.dp, horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(m.nickname ?: stringResource(R.string.room_player), color = WoodDark, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                Text(stringResource(if (m.ready) R.string.room_ready_done else R.string.room_not_ready), color = WoodDark.copy(alpha = 0.6f), fontSize = 11.sp)
+                Text(
+                    m.nickname ?: stringResource(R.string.room_player),
+                    color = WoodDark,
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    stringResource(if (m.ready) R.string.room_ready_done else R.string.room_not_ready),
+                    color = WoodDark.copy(alpha = 0.6f),
+                    fontSize = 11.sp,
+                )
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.room_ban), color = Color(0xFFB03030), fontSize = 12.sp)
             }
@@ -325,8 +352,18 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
         if (ui.roomBans.isEmpty()) Text(stringResource(R.string.room_none), color = WoodDark.copy(alpha = 0.6f), fontSize = 12.sp)
         for (b in ui.roomBans) {
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(b.nickname ?: b.target_client_id.take(8), color = WoodDark, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                Text(stringResource(R.string.room_unban), color = Color(0xFF2F6E2F), fontSize = 12.sp, modifier = Modifier.clickable { vm.unbanInRoom(b.target_client_id) })
+                Text(
+                    b.nickname ?: b.target_client_id.take(8),
+                    color = WoodDark,
+                    fontSize = 13.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    stringResource(R.string.room_unban),
+                    color = Color(0xFF2F6E2F),
+                    fontSize = 12.sp,
+                    modifier = Modifier.clickable { vm.unbanInRoom(b.target_client_id) },
+                )
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -340,18 +377,36 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
             singleLine = true,
         )
         Spacer(Modifier.height(6.dp))
-        WoodButton(stringResource(R.string.room_blacklist_add), enabled = target.isNotBlank(), onClick = { vm.blacklist(target.trim(), null); target = "" })
+        WoodButton(
+            stringResource(R.string.room_blacklist_add),
+            enabled = target.isNotBlank(),
+            onClick = { vm.blacklist(target.trim(), null); target = "" },
+        )
         Spacer(Modifier.height(6.dp))
         if (ui.blacklist.isEmpty()) Text(stringResource(R.string.room_blacklist_empty), color = WoodDark.copy(alpha = 0.6f), fontSize = 12.sp)
         for (b in ui.blacklist) {
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(b.nickname ?: b.target_client_id.take(8), color = WoodDark, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                Text(stringResource(R.string.room_blacklist_remove), color = Color(0xFF2F6E2F), fontSize = 12.sp, modifier = Modifier.clickable { vm.unblacklist(b.target_client_id) })
+                Text(
+                    b.nickname ?: b.target_client_id.take(8),
+                    color = WoodDark,
+                    fontSize = 13.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    stringResource(R.string.room_blacklist_remove),
+                    color = Color(0xFF2F6E2F),
+                    fontSize = 12.sp,
+                    modifier = Modifier.clickable { vm.unblacklist(b.target_client_id) },
+                )
             }
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            WoodButton(stringResource(R.string.room_close), modifier = Modifier.weight(1f), onClick = { vm.closeRoom(); onDismiss() })
+            WoodButton(
+                stringResource(R.string.room_close),
+                modifier = Modifier.weight(1f),
+                onClick = { vm.closeRoom(); onDismiss() },
+            )
             WoodButton(stringResource(R.string.room_back), modifier = Modifier.weight(1f), onClick = onDismiss)
         }
         Spacer(Modifier.height(24.dp))

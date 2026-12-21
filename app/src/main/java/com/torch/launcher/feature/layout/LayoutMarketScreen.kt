@@ -201,7 +201,7 @@ fun LayoutMarketScreen(
                 }
                 shown.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        s.error ?: "没有布局",
+                        s.error ?: stringResource(R.string.layout_empty),
                         color = MaterialTheme.colorScheme.outline,
                         fontSize = 13.sp,
                     )

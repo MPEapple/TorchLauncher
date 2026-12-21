@@ -77,7 +77,7 @@ fun DiscoverScreen(
             FilterChip(
                 selected = contentType == null,
                 onClick = { contentType = null },
-                label = { Text("游戏版本", fontSize = 12.sp) },
+                label = { Text(stringResource(R.string.game_version), fontSize = 12.sp) },
             )
             ContentMirror.ContentType.entries.forEach { t ->
                 FilterChip(
@@ -189,7 +189,11 @@ private fun VersionList(
                 }
 
                 state.visible.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.discover_no_match), fontSize = 13.sp, color = MaterialTheme.colorScheme.outline)
+                    Text(
+                        stringResource(R.string.discover_no_match),
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.outline,
+                    )
                 }
 
                 else -> LazyColumn(

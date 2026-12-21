@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.settings
 
+import com.torch.launcher.R
+import androidx.compose.ui.res.stringResource
 import com.torch.launcher.core.lobby.LobbyApi
 import com.torch.launcher.feature.lobby.LobbyGate
 

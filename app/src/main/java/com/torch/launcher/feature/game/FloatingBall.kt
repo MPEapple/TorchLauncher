@@ -1,5 +1,6 @@
 package com.torch.launcher.feature.game
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -53,9 +54,9 @@ fun FloatingBallHost(
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.96f),
         ) {
             Column(Modifier.padding(8.dp)) {
-                BallMenuItem("虚拟键盘") { expanded = false; onKeyboard() }
-                BallMenuItem("指针模式") { expanded = false; onToggleGrab() }
-                BallMenuItem("返回启动器") { expanded = false; onExit() }
+                BallMenuItem(stringResource(R.string.ball_keyboard)) { expanded = false; onKeyboard() }
+                BallMenuItem(stringResource(R.string.ball_pointer)) { expanded = false; onToggleGrab() }
+                BallMenuItem(stringResource(R.string.ball_exit)) { expanded = false; onExit() }
             }
         }
     } else {
@@ -79,7 +80,7 @@ fun FloatingBallHost(
         ) {
             Image(
                 painter = painterResource(R.mipmap.ic_launcher),
-                contentDescription = "悬浮球",
+                contentDescription = stringResource(R.string.ball_cd),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.size(40.dp).clip(CircleShape),
             )

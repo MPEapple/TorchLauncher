@@ -162,12 +162,21 @@ private fun PackRow(pack: PackScanner.Pack, onDelete: () -> Unit) {
                 Text(formatSize(pack.size), fontSize = 11.sp, color = MaterialTheme.colorScheme.outline)
                 if (pack.kind == PackScanner.Kind.Shader) {
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.pack_shader), fontSize = 10.sp, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        stringResource(R.string.pack_shader),
+                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
                 }
             }
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, "删除", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
+            Icon(
+                Icons.Filled.Delete,
+                stringResource(R.string.action_delete),
+                Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.outline,
+            )
         }
     }
 }

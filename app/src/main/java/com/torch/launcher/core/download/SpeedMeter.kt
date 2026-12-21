@@ -3,6 +3,11 @@ package com.torch.launcher.core.download
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicLong
 
+/**
+ * 下载测速：用环形缓冲存最近若干次采样的累计字节数和时间戳，
+ * 取窗口首尾的差值算瞬时速度，避免单次采样抖动导致速度跳变。
+ * 多线程只累加 total，采样时读快照，所以 add 用原子量即可。
+ */
 class SpeedMeter(private val windowMillis: Long = DEFAULT_WINDOW) {
 
     private val samples = LongArray(SAMPLE_COUNT)

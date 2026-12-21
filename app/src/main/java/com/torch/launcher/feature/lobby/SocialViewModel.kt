@@ -102,7 +102,11 @@ class SocialViewModel(app: Application) : AndroidViewModel(app) {
         if (!isPremium) return
         viewModelScope.launch {
             runCatching { api.socialFriends() }.onSuccess { r ->
-                _ui.value = _ui.value.copy(me = SocialProfile(r.me, _ui.value.me?.nickname ?: ""), friends = r.friends, registered = true)
+                _ui.value = _ui.value.copy(
+                    me = SocialProfile(r.me, _ui.value.me?.nickname ?: ""),
+                    friends = r.friends,
+                    registered = true,
+                )
             }
         }
     }

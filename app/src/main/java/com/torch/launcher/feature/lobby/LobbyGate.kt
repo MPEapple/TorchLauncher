@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -51,12 +53,12 @@ object LobbyGate {
     const val AGREEMENT_TEXT: String = """使用联机功能前请确认以下条款：
 
 一、服务说明
-1. 联机连接由开源组件 Terracotta（陶瓦，AGPL-3.0）以独立进程 + HTTP 接口方式提供，本应用通过端口转发与之交互，未与其链接、未修改其二进制；版权与许可信息见"设置 → 关于"。
+1. 联机连接由开源组件 Terracotta（陶瓦，AGPL-3.0）以独立进程 + HTTP 接口方式提供，本应用通过端口转发与之交互，未与其链接、未修改其二进制；版权与许可信息见stringResource(R.string.lobby_gate_about)。
 2. 房间号由本应用服务端协调，连接可用性受网络环境、运营商策略及第三方服务影响。
 
 二、风险与免责
 1. 联机数据经由网络在参与设备间传输，开发者不对传输过程中的数据丢失、延迟或泄露承担责任，请自行评估并做好保护。
-2. 联机服务按"现状"提供，不对其可用性、稳定性或适用性作任何明示或默示的保证。
+2. 联机服务按stringResource(R.string.lobby_gate_as_is)提供，不对其可用性、稳定性或适用性作任何明示或默示的保证。
 3. 联机房间内其他参与者的行为由其本人负责；因其他参与者行为造成的任何损失，开发者不承担责任。
 4. 因使用联机功能导致的任何直接或间接损失（包括但不限于存档损坏、账号异常、设备安全），开发者不承担责任。
 
@@ -70,11 +72,11 @@ object LobbyGate {
 1. 联机功能不经开发者服务器中转你的游戏数据；游戏连接由本机的陶瓦进程经端口转发建立。
 2. 陶瓦进程在本机监听回环地址的临时端口供游戏连接，不对外暴露；你的主机名会在房间内可见。
 3. 联机功能不收集、不上传你的个人身份信息、存档内容或游戏数据到开发者侧。
-4. 如需停止联机，可在"设置 → 联机大厅"中关闭，陶瓦进程会随之退出。
+4. 如需停止联机，可在stringResource(R.string.lobby_gate_settings)中关闭，陶瓦进程会随之退出。
 
 五、协议生效与变更
-1. 点击"同意"即表示你已阅读、理解并接受本协议全部内容。
-2. 你可随时在"设置 → 联机大厅"中关闭联机功能；关闭即停止使用本协议项下的全部服务。"""
+1. 点击stringResource(R.string.lobby_gate_agree)即表示你已阅读、理解并接受本协议全部内容。
+2. 你可随时在stringResource(R.string.lobby_gate_settings)中关闭联机功能；关闭即停止使用本协议项下的全部服务。"""
 
     /** 是否已同意当前版本协议。 */
     fun agreed(): Boolean =
@@ -125,10 +127,10 @@ fun LobbyGateHost(onStayOff: () -> Unit = {}, content: @Composable () -> Unit) {
         if (showOnceNotice) {
             AlertDialog(
                 onDismissRequest = { LobbyGate.markPrompted(); showOnceNotice = false },
-                title = { Text("联机大厅已启用") },
-                text = { Text("出问题与开发者无关。设置 → 联机大厅 可关。") },
+                title = { Text(stringResource(R.string.lobby_gate_enabled)) },
+                text = { Text(stringResource(R.string.lobby_gate_enabled_hint)) },
                 confirmButton = {
-                    TextButton(onClick = { LobbyGate.markPrompted(); showOnceNotice = false }) { Text("我知道了") }
+                    TextButton(onClick = { LobbyGate.markPrompted(); showOnceNotice = false }) { Text(stringResource(R.string.lobby_gate_i_know)) }
                 },
             )
         }
@@ -142,20 +144,20 @@ fun LobbyGateHost(onStayOff: () -> Unit = {}, content: @Composable () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(48.dp))
-        Text("联机大厅", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.lobby_gate_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(12.dp))
         Text(
-            "未启用。启用需先同意《联机用户协议》。",
+            stringResource(R.string.lobby_gate_off_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = { showAgreement = true }) {
-                Text("启用")
+                Text(stringResource(R.string.lobby_gate_enable))
             }
             OutlinedButton(onClick = onStayOff) {
-                Text("暂不启用")
+                Text(stringResource(R.string.lobby_gate_not_now))
             }
         }
     }
@@ -196,7 +198,7 @@ fun LobbyAgreementDialog(
 ) {
     AlertDialog(
         onDismissRequest = onRefuse,
-        title = { Text("联机用户协议") },
+        title = { Text(stringResource(R.string.lobby_gate_agreement)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(
@@ -206,12 +208,12 @@ fun LobbyAgreementDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onAgree) { Text("同意") }
+            Button(onClick = onAgree) { Text(stringResource(R.string.lobby_gate_agree)) }
         },
         dismissButton = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = onRefuse) { Text("拒绝") }
-                TextButton(onClick = onOpenViewer) { Text("用户协议") }
+                TextButton(onClick = onRefuse) { Text(stringResource(R.string.lobby_gate_refuse)) }
+                TextButton(onClick = onOpenViewer) { Text(stringResource(R.string.action_agreement)) }
             }
         },
         modifier = Modifier.fillMaxWidth(),

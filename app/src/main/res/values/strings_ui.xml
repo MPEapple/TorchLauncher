@@ -8,6 +8,8 @@
     <string name="action_import">导入</string>
     <string name="action_export">导出</string>
     <string name="action_edit">修改</string>
+    <string name="action_retry">重试</string>
+    <string name="action_agreement">用户协议</string>
 
     <string name="detail_tab_overview">概况</string>
     <string name="detail_tab_mods">模组</string>
@@ -240,6 +242,122 @@
     <string name="lmarket_src_github">GitHub</string>
     <string name="lmarket_src_mirror">国内镜像</string>
     <string name="nt_continue">继续游戏</string>
+    <string name="nt_skin_cloak">蓝衣披风</string>
+    <string name="nt_skin_steve">史蒂夫</string>
+    <string name="nt_interact_title">玩家互动</string>
+    <string name="nt_interact_action">动作</string>
+    <string name="nt_interact_jump">跳跃</string>
+    <string name="nt_interact_wave">挥手</string>
+    <string name="nt_interact_wave_stop">收手</string>
+    <string name="nt_interact_spin">转圈</string>
+    <string name="nt_interact_run">奔跑</string>
+    <string name="nt_interact_run_stop">停下</string>
+    <string name="nt_interact_squat">下蹲</string>
+    <string name="nt_interact_squat_stop">站起</string>
+    <string name="nt_interact_idle">待机</string>
+    <string name="nt_interact_look">外观</string>
+    <string name="nt_interact_skin">换皮肤</string>
+    <string name="nt_interact_host">开服</string>
+
+    <!-- 悬浮球菜单 -->
+    <string name="ball_keyboard">虚拟键盘</string>
+    <string name="ball_pointer">指针模式</string>
+    <string name="ball_exit">返回启动器</string>
+    <string name="ball_cd">悬浮球</string>
+
+    <!-- 邀请浮层 -->
+    <string name="invite_title">有人喊你进房</string>
+    <string name="invite_subtitle">喊你进</string>
+    <string name="invite_accept">进房</string>
+    <string name="invite_decline">不去</string>
+
+    <!-- 探索档案 -->
+    <string name="stat_profile">探索档案</string>
+    <string name="stat_launches">打开次数</string>
+    <string name="stat_plays">游玩次数</string>
+    <string name="stat_minutes">游玩分钟</string>
+
+    <!-- 账号 -->
+    <string name="acct_kind_ms">微软</string>
+    <string name="acct_kind_3rd">第三方</string>
+    <string name="acct_kind_offline">离线</string>
+    <string name="acct_field_type">类型</string>
+    <string name="acct_ms">微软账号</string>
+    <string name="acct_offline_mode">离线模式</string>
+    <string name="acct_token">令牌</string>
+    <string name="acct_token_none">不需要</string>
+    <string name="acct_token_missing">未获取</string>
+    <string name="acct_token_expired">已过期，启动时自动续</string>
+    <string name="acct_token_valid">有效</string>
+
+    <!-- 诊断 -->
+    <string name="crash_tab_game">游戏</string>
+    <string name="crash_tab_memory">内存</string>
+
+    <!-- 设置 -->
+    <string name="settings_theme_version">跟随版本</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_update_checking">检查中</string>
+
+    <!-- 皮肤 -->
+    <string name="skin_wardrobe">皮肤衣柜</string>
+    <string name="skin_import">导入皮肤</string>
+    <string name="skin_builtin">内置皮肤</string>
+    <string name="skin_steve">史蒂夫</string>
+    <string name="skin_cloak">蓝衣披风</string>
+    <string name="skin_mine">我的导入</string>
+    <string name="skin_empty_hint">还没有导入皮肤\n点右上角 + 导入 PNG</string>
+    <string name="skin_in_use">使用中</string>
+    <string name="skin_stealer">皮肤窃取器</string>
+    <string name="skin_stealer_hint">输入玩家名，从国内皮肤站获取皮肤</string>
+    <string name="skin_stealer_hint2">输入玩家名，从国内皮肤站获取他的皮肤并换上。</string>
+    <string name="skin_player_name">玩家名</string>
+    <string name="skin_site">皮肤站</string>
+    <string name="skin_steal">窃取皮肤</string>
+    <string name="skin_apply_to_account">应用到账号</string>
+    <string name="skin_auto_search">自动搜索</string>
+
+    <!-- 好友 -->
+    <string name="friend_need_ms">好友要正版账号</string>
+    <string name="friend_offline_hint">离线账号用房间码进房</string>
+    <string name="friend_title">好友</string>
+    <string name="friend_registering">登记中…</string>
+    <string name="friend_uid_hint">UID 或名字</string>
+    <string name="friend_found">找到这些</string>
+    <string name="friend_add">加</string>
+    <string name="friend_invite">邀请</string>
+
+    <!-- 内容下载 -->
+    <string name="content_downloading">下载中…</string>
+    <string name="content_search">搜索</string>
+    <string name="content_hot">热门榜</string>
+    <string name="content_empty">没有找到相关内容</string>
+    <string name="content_pick_instance_colon">选择游戏实例：</string>
+    <string name="content_got_it">知道了</string>
+    <string name="content_download">下载</string>
+
+    <!-- 布局市场 -->
+    <string name="layout_empty">没有布局</string>
+
+    <!-- 联机大厅门禁 -->
+    <string name="lobby_gate_about">设置 → 关于</string>
+    <string name="lobby_gate_as_is">现状</string>
+    <string name="lobby_gate_settings">设置 → 联机大厅</string>
+    <string name="lobby_gate_enabled">联机大厅已启用</string>
+    <string name="lobby_gate_enabled_hint">出问题与开发者无关。设置 → 联机大厅 可关。</string>
+    <string name="lobby_gate_i_know">我知道了</string>
+    <string name="lobby_gate_title">联机大厅</string>
+    <string name="lobby_gate_off_hint">未启用。启用需先同意《联机用户协议》。</string>
+    <string name="lobby_gate_enable">启用</string>
+    <string name="lobby_gate_not_now">暂不启用</string>
+    <string name="lobby_gate_agreement">联机用户协议</string>
+    <string name="lobby_gate_agree">同意</string>
+    <string name="lobby_gate_refuse">拒绝</string>
+
+    <string name="detail_extreme">极限</string>
+    <string name="game_version">游戏版本</string>
 
     <string name="lobby_sub_room">房间</string>
     <string name="lobby_sub_server">服务器</string>

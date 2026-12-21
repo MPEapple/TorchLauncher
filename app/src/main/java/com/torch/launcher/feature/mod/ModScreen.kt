@@ -183,7 +183,7 @@ fun ModScreen(
                 navigationIcon = { TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) } },
                 actions = {
                     IconButton(onClick = { picker.launch(arrayOf("application/java-archive", "application/zip", "*/*")) }) {
-                        Icon(Icons.Filled.Add, "导入")
+                        Icon(Icons.Filled.Add, stringResource(R.string.action_import))
                     }
                 },
             )
@@ -302,7 +302,12 @@ private fun ModItem(row: ModRow, onToggle: () -> Unit, onDelete: () -> Unit) {
         }
         Switch(checked = row.enabled, onCheckedChange = { onToggle() }, modifier = Modifier.size(44.dp))
         IconButton(onClick = onDelete) {
-            Icon(Icons.Filled.Delete, "删除", Modifier.size(18.dp), tint = MaterialTheme.colorScheme.outline)
+            Icon(
+                Icons.Filled.Delete,
+                stringResource(R.string.action_delete),
+                Modifier.size(18.dp),
+                tint = MaterialTheme.colorScheme.outline,
+            )
         }
     }
 }

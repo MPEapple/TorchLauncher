@@ -1,5 +1,7 @@
 package com.torch.launcher.feature.lobby
 
+import com.torch.launcher.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -70,25 +72,40 @@ fun FriendsScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             ) {
-                WoodSign("好友要正版账号", Modifier.fillMaxWidth())
+                WoodSign(stringResource(R.string.friend_need_ms), Modifier.fillMaxWidth())
                 Spacer(Modifier.height(12.dp))
-                Text("离线账号用房间码进房", color = SignWood, fontSize = 13.sp)
+                Text(stringResource(R.string.friend_offline_hint), color = SignWood, fontSize = 13.sp)
                 Spacer(Modifier.height(20.dp))
-                Text("返回", color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
+                Text(
+                    stringResource(R.string.action_back),
+                    color = SignWood,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clickable(onClick = onBack),
+                )
             }
             return@Box
         }
 
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("返回", color = SignWood, fontSize = 14.sp, modifier = Modifier.clickable(onClick = onBack))
+                Text(
+                    stringResource(R.string.action_back),
+                    color = SignWood,
+                    fontSize = 14.sp,
+                    modifier = Modifier.clickable(onClick = onBack),
+                )
                 Spacer(Modifier.width(14.dp))
-                Text("好友", color = SignWood, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.friend_title),
+                    color = SignWood,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                )
             }
             Spacer(Modifier.height(10.dp))
 
             ui.me?.let { WoodSign("我的号 ${meUid(ui.me)}", Modifier.fillMaxWidth()) }
-                ?: Text("登记中…", color = SignWood, fontSize = 13.sp)
+                ?: Text(stringResource(R.string.friend_registering), color = SignWood, fontSize = 13.sp)
             Spacer(Modifier.height(10.dp))
 
             var query = ""
@@ -96,17 +113,22 @@ fun FriendsScreen(
                 value = query,
                 onValueChange = { query = it; vm.search(it) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("UID 或名字", fontSize = 13.sp) },
+                placeholder = { Text(stringResource(R.string.friend_uid_hint), fontSize = 13.sp) },
                 singleLine = true,
                 shape = RoundedCornerShape(6.dp),
             )
 
             ui.searchResults.takeIf { it.isNotEmpty() }?.let { results ->
                 Spacer(Modifier.height(8.dp))
-                Text("找到这些", color = SignWood, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.friend_found),
+                    color = SignWood,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                )
                 LazyColumn(Modifier.height(130.dp)) {
                     items(results) { p ->
-                        FriendRow(p, "加") { vm.addFriend(p.uid) }
+                        FriendRow(p, stringResource(R.string.friend_add)) { vm.addFriend(p.uid) }
                     }
                 }
             }
@@ -118,7 +140,7 @@ fun FriendsScreen(
             Spacer(Modifier.height(4.dp))
             LazyColumn(Modifier.fillMaxSize()) {
                 items(ui.friends) { p ->
-                    FriendRow(p, "邀请") { vm.inviteToMyRoom(p.uid) }
+                    FriendRow(p, stringResource(R.string.friend_invite)) { vm.inviteToMyRoom(p.uid) }
                 }
             }
         }

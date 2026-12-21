@@ -84,7 +84,12 @@ fun LobbyHallScreen(
         Column(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.hall_title), color = WoodDark, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(R.string.hall_title),
+                    color = WoodDark,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                )
                 Spacer(Modifier.weight(1f))
                 StatusChip(
                     when {
@@ -123,7 +128,11 @@ fun LobbyHallScreen(
                     ),
                 )
                 Spacer(Modifier.width(8.dp))
-                WoodButton(stringResource(R.string.hall_enter), onClick = vm::joinByCode, enabled = RoomCode.isValid(ui.codeInput) && !ui.joining)
+                WoodButton(
+                    stringResource(R.string.hall_enter),
+                    onClick = vm::joinByCode,
+                    enabled = RoomCode.isValid(ui.codeInput) && !ui.joining,
+                )
             }
             if (ui.joining) {
                 Spacer(Modifier.height(6.dp))
@@ -135,7 +144,12 @@ fun LobbyHallScreen(
             }
             ui.error?.let {
                 Spacer(Modifier.height(6.dp))
-                Text(it, color = Color(0xFFB03030), fontSize = 13.sp, modifier = Modifier.clickable { vm.dismissError() })
+                Text(
+                    it,
+                    color = Color(0xFFB03030),
+                    fontSize = 13.sp,
+                    modifier = Modifier.clickable { vm.dismissError() },
+                )
             }
             Spacer(Modifier.height(12.dp))
             SectionTitle(stringResource(R.string.hall_public_section))
@@ -205,7 +219,14 @@ private fun PublicRoomCard(room: PublicRoom, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(room.title, color = WoodDark, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                room.title,
+                color = WoodDark,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             Spacer(Modifier.height(2.dp))
             Text(
                 stringResource(
@@ -222,7 +243,12 @@ private fun PublicRoomCard(room: PublicRoom, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(8.dp))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("${room.players}/${room.max_players}", color = WoodDark, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text(
+                "${room.players}/${room.max_players}",
+                color = WoodDark,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+            )
             Text(stringResource(R.string.hall_join), color = Color(0xFF2F6E2F), fontSize = 12.sp)
         }
     }
@@ -255,8 +281,16 @@ private fun CreateRoomSheet(
                 )
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    WoodButton(stringResource(if (public) R.string.hall_public_on else R.string.hall_public_off), onClick = { public = true }, modifier = Modifier.weight(1f))
-                    WoodButton(stringResource(if (public) R.string.hall_private_off else R.string.hall_private_on), onClick = { public = false }, modifier = Modifier.weight(1f))
+                    WoodButton(
+                        stringResource(if (public) R.string.hall_public_on else R.string.hall_public_off),
+                        onClick = { public = true },
+                        modifier = Modifier.weight(1f),
+                    )
+                    WoodButton(
+                        stringResource(if (public) R.string.hall_private_off else R.string.hall_private_on),
+                        onClick = { public = false },
+                        modifier = Modifier.weight(1f),
+                    )
                 }
                 if (!public) {
                     Spacer(Modifier.height(10.dp))
