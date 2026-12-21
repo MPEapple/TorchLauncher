@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.torch.launcher.core.lobby.LinkMode
 import com.torch.launcher.core.lobby.RoomCode
+import androidx.compose.ui.res.stringResource
+import com.torch.launcher.R
 
 private val WoodDark = TorchPalette.Wood
 private val CardBg = TorchPalette.TabPaper
@@ -54,15 +56,15 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
     Box(Modifier.fillMaxSize().background(Color(0xFFE9C98A))) {
         Column(Modifier.fillMaxSize().padding(14.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("房间 ${RoomCode.display(session.code)}", color = WoodDark, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.room_title, RoomCode.display(session.code)), color = WoodDark, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.width(8.dp))
                 Text(session.title, color = WoodDark.copy(alpha = 0.8f), fontSize = 13.sp, maxLines = 1)
                 Spacer(Modifier.weight(1f))
                 StatusChip(
                     when (ui.linkMode) {
-                        LinkMode.Connected -> "陶瓦已连接"
-                        LinkMode.Connecting -> "连接中"
-                        else -> "未连接"
+                        LinkMode.Connected -> stringResource(R.string.room_link_connected)
+                        LinkMode.Connecting -> stringResource(R.string.room_link_connecting)
+                        else -> stringResource(R.string.room_link_none)
                     },
                     when (ui.linkMode) {
                         LinkMode.Connected -> Color(0xFF2F7D2F)
@@ -72,20 +74,20 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                 )
                 Spacer(Modifier.width(8.dp))
                 if (session.isHost) {
-                    WoodButton("房主面板", onClick = { showHostPanel = true })
+                    WoodButton(stringResource(R.string.room_host_panel), onClick = { showHostPanel = true })
                     Spacer(Modifier.width(8.dp))
                 }
-                WoodButton("离开", onClick = vm::leave)
+                WoodButton(stringResource(R.string.room_leave), onClick = vm::leave)
             }
             Spacer(Modifier.height(6.dp))
             Text(
-                ui.linkMessage.ifBlank { "房间 ${RoomCode.display(session.code)} · 连接由陶瓦建立" },
+                ui.linkMessage.ifBlank { stringResource(R.string.room_sub_link, RoomCode.display(session.code)) },
                 color = WoodDark.copy(alpha = 0.75f),
                 fontSize = 12.sp,
             )
             Spacer(Modifier.height(12.dp))
 
-            SectionTitle("成员 ${ui.members.size}")
+            SectionTitle(stringResource(R.string.room_members, ui.members.size))
             Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (m in ui.members.take(6)) {
@@ -99,7 +101,8 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            (m.nickname ?: "玩家") + if (m.ready) " ✓" else "",
+                            if (m.ready) stringResource(R.string.room_ready_mark, m.nickname ?: stringResource(R.string.room_player))
+                            else m.nickname ?: stringResource(R.string.room_player),
                             color = if (m.ready) Color(0xFF2F7D2F) else WoodDark,
                             fontSize = 11.sp,
                             maxLines = 1,
@@ -109,7 +112,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
             }
             Spacer(Modifier.height(12.dp))
 
-            SectionTitle("房间消息")
+            SectionTitle(stringResource(R.string.room_messages))
             Spacer(Modifier.height(6.dp))
             LazyColumn(
                 Modifier
@@ -124,7 +127,12 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                 items(ui.messages, key = { it.id }) { msg ->
                     val color = if (msg.kind == "system") Color(0xFF8A6A3A) else WoodDark
                     Text(
-                        if (msg.kind == "system") "• ${msg.content}" else "${msg.nickname ?: "玩家"}：${msg.content}",
+                        if (msg.kind == "system") stringResource(R.string.room_system_message, msg.content)
+                        else stringResource(
+                            R.string.room_chat_line,
+                            msg.nickname ?: stringResource(R.string.room_player),
+                            msg.content,
+                        ),
                         color = color,
                         fontSize = 13.sp,
                     )
@@ -137,14 +145,19 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                     onValueChange = vm::onChatInput,
                     enabled = !chatLocked,
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text(if (chatLocked) "游戏已开始，局外聊天已关闭" else "发消息…", fontSize = 13.sp) },
+                    placeholder = {
+                        Text(
+                            stringResource(if (chatLocked) R.string.room_chat_locked_hint else R.string.room_chat_hint),
+                            fontSize = 13.sp,
+                        )
+                    },
                     textStyle = TextStyle(color = WoodDark),
                     singleLine = true,
                     shape = RoundedCornerShape(10.dp),
                     colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = TorchPalette.WoodWarm),
                 )
                 Spacer(Modifier.width(8.dp))
-                WoodButton("发送", onClick = { vm.sendChat(ui.chatInput) }, enabled = !chatLocked && ui.chatInput.isNotBlank())
+                WoodButton(stringResource(R.string.room_send), onClick = { vm.sendChat(ui.chatInput) }, enabled = !chatLocked && ui.chatInput.isNotBlank())
             }
             Spacer(Modifier.height(10.dp))
             val started = ui.detail?.started == true
@@ -154,7 +167,7 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                 started -> {
                     // 已开局：任何人（含后加入者）点立即加入，QuickPlay 直连房主
                     WoodButton(
-                        "进房",
+                        stringResource(R.string.room_enter_game),
                         onClick = vm::launchGame,
                         modifier = Modifier.fillMaxWidth(),
                         enabled = ui.linkMode == LinkMode.Connected,
@@ -162,21 +175,21 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
                 }
                 session.isHost -> {
                     WoodButton(
-                        "开局",
+                        stringResource(R.string.room_start_game),
                         onClick = { vm.startGame(ui.detail?.host_ip.orEmpty(), 25565) },
                         modifier = Modifier.fillMaxWidth(),
                         enabled = allReady && ui.linkMode == LinkMode.Connected,
                     )
                     Spacer(Modifier.height(6.dp))
                     WoodButton(
-                        "开图",
+                        stringResource(R.string.room_open_map),
                         onClick = vm::launchGame,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 else -> {
                     WoodButton(
-                        if (meReady) "已准备" else "准备",
+                        stringResource(if (meReady) R.string.room_ready_done else R.string.room_ready),
                         onClick = vm::markReady,
                         modifier = Modifier.fillMaxWidth(),
                         enabled = !meReady,
@@ -186,9 +199,9 @@ fun RoomSessionScreen(vm: LobbyViewModel, ui: LobbyUiState, onLaunchGame: (Strin
             Spacer(Modifier.height(8.dp))
             Text(
                 when {
-                    started -> "房主已开局"
-                    session.isHost -> if (allReady) "人可以开了" else "等人齐"
-                    else -> "等房主开局"
+                    started -> stringResource(R.string.room_status_started)
+                    session.isHost -> stringResource(if (allReady) R.string.room_status_can_start else R.string.room_status_wait_all)
+                    else -> stringResource(R.string.room_status_wait_host)
                 },
                 color = WoodDark.copy(alpha = 0.7f),
                 fontSize = 11.sp,
@@ -226,23 +239,23 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
                 .verticalScroll(rememberScrollState())
                 .padding(14.dp),
         ) {
-        Text("房主面板", color = WoodDark, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.room_host_panel), color = WoodDark, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(10.dp))
-        WoodButton(if (showEdit) "收起设置" else "改房设置", onClick = { showEdit = !showEdit })
+        WoodButton(stringResource(if (showEdit) R.string.room_collapse_settings else R.string.room_edit_settings), onClick = { showEdit = !showEdit })
         if (showEdit) {
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = editTitle,
                 onValueChange = { editTitle = it.take(40) },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("房间名", color = WoodDark) },
+                label = { Text(stringResource(R.string.room_name), color = WoodDark) },
                 textStyle = TextStyle(color = WoodDark),
                 singleLine = true,
             )
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                WoodButton(if (editPublic) "公开房 ✓" else "公开房", onClick = { editPublic = true }, modifier = Modifier.weight(1f))
-                WoodButton(if (editPublic) "私密房" else "私密房 ✓", onClick = { editPublic = false }, modifier = Modifier.weight(1f))
+                WoodButton(stringResource(if (editPublic) R.string.room_public_on else R.string.room_public_off), onClick = { editPublic = true }, modifier = Modifier.weight(1f))
+                WoodButton(stringResource(if (editPublic) R.string.room_private_off else R.string.room_private_on), onClick = { editPublic = false }, modifier = Modifier.weight(1f))
             }
             if (!editPublic) {
                 Spacer(Modifier.height(8.dp))
@@ -250,7 +263,15 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
                     value = editPassword,
                     onValueChange = { editPassword = it.take(32) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(if (needNewPassword) "新密码（至少 $minPassword 位）" else "新密码（留空沿用旧密码）", color = WoodDark) },
+                    label = {
+                        Text(
+                            stringResource(
+                                if (needNewPassword) R.string.room_new_password_min else R.string.room_new_password_keep,
+                                minPassword,
+                            ),
+                            color = WoodDark,
+                        )
+                    },
                     isError = !passwordOk,
                     textStyle = TextStyle(color = WoodDark),
                     singleLine = true,
@@ -261,13 +282,13 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
                 value = editMax,
                 onValueChange = { editMax = it.filter(Char::isDigit).take(2) },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("人数上限", color = WoodDark) },
+                label = { Text(stringResource(R.string.room_max_players), color = WoodDark) },
                 textStyle = TextStyle(color = WoodDark),
                 singleLine = true,
             )
             Spacer(Modifier.height(8.dp))
             WoodButton(
-                "保存",
+                stringResource(R.string.room_save),
                 enabled = editTitle.isNotBlank() && passwordOk,
                 onClick = {
                     val max = editMax.toIntOrNull()?.coerceIn(2, 64)
@@ -282,7 +303,7 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
             )
             Spacer(Modifier.height(8.dp))
         }
-        SectionTitle("本房间成员（点击单项封禁）")
+        SectionTitle(stringResource(R.string.room_member_section))
         Spacer(Modifier.height(4.dp))
         for (m in ui.members) {
             if (m.client_id == me) continue
@@ -294,45 +315,45 @@ private fun HostPanel(vm: LobbyViewModel, ui: LobbyUiState, onDismiss: () -> Uni
                     .padding(vertical = 4.dp, horizontal = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(m.nickname ?: "玩家", color = WoodDark, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                Text(if (m.ready) "已准备" else "未准备", color = WoodDark.copy(alpha = 0.6f), fontSize = 11.sp)
+                Text(m.nickname ?: stringResource(R.string.room_player), color = WoodDark, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text(stringResource(if (m.ready) R.string.room_ready_done else R.string.room_not_ready), color = WoodDark.copy(alpha = 0.6f), fontSize = 11.sp)
                 Spacer(Modifier.width(8.dp))
-                Text("封禁", color = Color(0xFFB03030), fontSize = 12.sp)
+                Text(stringResource(R.string.room_ban), color = Color(0xFFB03030), fontSize = 12.sp)
             }
         }
         Spacer(Modifier.height(10.dp))
-        SectionTitle("本房间已封禁")
-        if (ui.roomBans.isEmpty()) Text("暂无", color = WoodDark.copy(alpha = 0.6f), fontSize = 12.sp)
+        SectionTitle(stringResource(R.string.room_banned_section))
+        if (ui.roomBans.isEmpty()) Text(stringResource(R.string.room_none), color = WoodDark.copy(alpha = 0.6f), fontSize = 12.sp)
         for (b in ui.roomBans) {
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(b.nickname ?: b.target_client_id.take(8), color = WoodDark, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                Text("解除", color = Color(0xFF2F6E2F), fontSize = 12.sp, modifier = Modifier.clickable { vm.unbanInRoom(b.target_client_id) })
+                Text(stringResource(R.string.room_unban), color = Color(0xFF2F6E2F), fontSize = 12.sp, modifier = Modifier.clickable { vm.unbanInRoom(b.target_client_id) })
             }
         }
         Spacer(Modifier.height(10.dp))
-        SectionTitle("永久黑名单（所有房间生效，含离线）")
+        SectionTitle(stringResource(R.string.room_blacklist_section))
         OutlinedTextField(
             value = target,
             onValueChange = { target = it.take(64) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("输入对方客户端 ID", fontSize = 12.sp) },
+            placeholder = { Text(stringResource(R.string.room_blacklist_hint), fontSize = 12.sp) },
             textStyle = TextStyle(color = WoodDark),
             singleLine = true,
         )
         Spacer(Modifier.height(6.dp))
-        WoodButton("加入黑名单", enabled = target.isNotBlank(), onClick = { vm.blacklist(target.trim(), null); target = "" })
+        WoodButton(stringResource(R.string.room_blacklist_add), enabled = target.isNotBlank(), onClick = { vm.blacklist(target.trim(), null); target = "" })
         Spacer(Modifier.height(6.dp))
-        if (ui.blacklist.isEmpty()) Text("黑名单为空", color = WoodDark.copy(alpha = 0.6f), fontSize = 12.sp)
+        if (ui.blacklist.isEmpty()) Text(stringResource(R.string.room_blacklist_empty), color = WoodDark.copy(alpha = 0.6f), fontSize = 12.sp)
         for (b in ui.blacklist) {
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(b.nickname ?: b.target_client_id.take(8), color = WoodDark, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                Text("移除", color = Color(0xFF2F6E2F), fontSize = 12.sp, modifier = Modifier.clickable { vm.unblacklist(b.target_client_id) })
+                Text(stringResource(R.string.room_blacklist_remove), color = Color(0xFF2F6E2F), fontSize = 12.sp, modifier = Modifier.clickable { vm.unblacklist(b.target_client_id) })
             }
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            WoodButton("关闭房间", modifier = Modifier.weight(1f), onClick = { vm.closeRoom(); onDismiss() })
-            WoodButton("返回", modifier = Modifier.weight(1f), onClick = onDismiss)
+            WoodButton(stringResource(R.string.room_close), modifier = Modifier.weight(1f), onClick = { vm.closeRoom(); onDismiss() })
+            WoodButton(stringResource(R.string.room_back), modifier = Modifier.weight(1f), onClick = onDismiss)
         }
         Spacer(Modifier.height(24.dp))
         }
