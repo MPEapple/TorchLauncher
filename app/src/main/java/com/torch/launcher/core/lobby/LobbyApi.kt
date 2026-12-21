@@ -212,8 +212,8 @@ class LobbyApi(
     companion object {
         private val JSON = "application/json; charset=utf-8".toMediaType()
         private const val UA = "TorchLauncher/0.3 (Lobby)"
-        /** 联机服务地址，开源包默认留空，需要的人自己填。 */
-        const val DEFAULT_BASE: String = ""
+        /** 联机大厅服务地址。默认指向官方协调服务，用户改过就走用户自己的。 */
+        const val DEFAULT_BASE: String = "67hub.cc.cd"
 
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
