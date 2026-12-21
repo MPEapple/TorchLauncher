@@ -65,11 +65,8 @@ class HostManager(
     ): File = withContext(Dispatchers.IO) {
         val dir = hostDir(name).also { it.mkdirs() }
         val jar = File(dir, "server.jar")
-        // 原版走 BMCL 清单解析；Paper 走 v3 API 拿真实直链（两者都返回直链）
-        val resolved = when (config.core) {
-            Core.VANILLA -> resolveVanillaUrl(config.version)
-            Core.PAPER -> resolvePaperUrl(config.version)
-        }
+        // FastMirror 优先（国内快且稳），失败降级原版 BMCL / Paper 官方 Fill。
+        val resolved = resolveCoreUrl(config.version, config.core)
         // 直链已经指向具体下载域名，只有原版 piston-data 需要镜像改写；
         // 反代类镜像不改下载直链，避免把 fill-data 之类改坏。
         val candidates = listOf(Mirror.BMCLAPI.rewrite(resolved), resolved).distinct()
@@ -143,6 +140,37 @@ class HostManager(
             ?.map { it.name } ?: emptyList()
 
     /**
+     * 解析服务端核心直链：FastMirror 优先，失败降级官方源。
+     * FastMirror 是第三方服务端核心镜像（国内快且稳），API 返回 data.builds，
+     * 取第一个即最新稳定构建，直链格式 /download/{core}/{mcVersion}/{coreVersion}。
+     */
+    private suspend fun resolveCoreUrl(version: String, core: Core): String {
+        val fmName = when (core) {
+            Core.VANILLA -> "Vanilla"
+            Core.PAPER -> "Paper"
+        }
+        try {
+            val api = "$FASTMIRROR_API/$fmName/$version?offset=0&limit=1"
+            val text = http.getString(api)
+            val root = json.parseToJsonElement(text).jsonObject
+            val builds = root.get("data")?.jsonObject
+                ?.get("builds")?.jsonArray
+                ?: throw IllegalStateException("FastMirror 返回里没有 builds")
+            val first = builds.firstOrNull()
+                ?: throw IllegalStateException("FastMirror 没有版本 $version 的构建")
+            val coreVersion = first.jsonObject["core_version"]?.jsonPrimitive?.content
+                ?: throw IllegalStateException("FastMirror 构建缺少 core_version")
+            return "$FASTMIRROR_DOWNLOAD/$fmName/$version/$coreVersion"
+        } catch (t: Throwable) {
+            // FastMirror 不可用则降级官方源，不让开服卡在镜像故障上。
+            return when (core) {
+                Core.VANILLA -> resolveVanillaUrl(version)
+                Core.PAPER -> resolvePaperUrl(version)
+            }
+        }
+    }
+
+    /**
      * Paper 核心直链：走 PaperMC v3 (Fill) API。
      * 老 api.papermc.io/v2 已于 2026-07 下线（返回 sunset），builds/latest 路径也不存在。
      * v3 的 builds 是降序数组，第一个即最新；直链在 downloads["server:default"].url。
@@ -213,5 +241,10 @@ class HostManager(
             minor >= 17 -> 16
             else -> 8
         }
+    }
+
+    companion object {
+        private const val FASTMIRROR_API = "https://download.fastmirror.net/api/v3"
+        private const val FASTMIRROR_DOWNLOAD = "https://download.fastmirror.net/download"
     }
 }
