@@ -1,24 +1,23 @@
 package com.torch.launcher.core.runtime
 
-import com.torch.launcher.core.server.ServersDat
-
 import android.content.Context
-import com.torch.launcher.core.CoreMessages
 import android.graphics.SurfaceTexture
 import android.os.Build
 import android.view.Surface
+import com.oracle.dalvik.VMLauncher
+import com.torch.launcher.core.CoreMessages
+import com.torch.launcher.core.Defaults
+import com.torch.launcher.core.Protocol
+import com.torch.launcher.core.server.ServersDat
 import com.torch.launcher.core.util.Paths
 import com.torch.launcher.core.version.Env
 import com.torch.launcher.core.version.Library
 import com.torch.launcher.core.version.VersionJson
-import com.oracle.dalvik.VMLauncher
 import com.tungsten.fclauncher.bridge.FCLBridge
-import net.kdt.pojavlaunch.utils.JREUtils
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
-import com.torch.launcher.core.Defaults
-import com.torch.launcher.core.Protocol
+import net.kdt.pojavlaunch.utils.JREUtils
 
 class GameLauncher(
     private val ctx: Context,

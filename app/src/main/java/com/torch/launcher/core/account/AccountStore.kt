@@ -1,12 +1,12 @@
 package com.torch.launcher.core.account
 
 import com.torch.launcher.core.AppJsonPretty
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.File
-import java.util.UUID
 
 class AccountStore(
     private val file: File,

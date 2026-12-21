@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.netease
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -39,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.torch.launcher.R
 import com.torch.launcher.core.instance.Instance
+import com.torch.launcher.ui.theme.TorchPalette
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

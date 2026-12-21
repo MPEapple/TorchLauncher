@@ -1,15 +1,15 @@
 package com.torch.launcher.core.download
 
 import com.torch.launcher.core.CoreMessages
+import java.io.File
+import java.io.IOException
+import java.io.RandomAccessFile
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import java.io.File
-import java.io.IOException
-import java.io.RandomAccessFile
 
 class FileDownloader(
     private val client: OkHttpClient,

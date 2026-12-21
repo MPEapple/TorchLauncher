@@ -2,10 +2,10 @@ package com.torch.launcher.core.profile
 
 import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
+import java.io.IOException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import java.io.IOException
 
 object SkinSources {
 

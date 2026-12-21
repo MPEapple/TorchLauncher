@@ -1,7 +1,7 @@
 package com.torch.launcher.core.profile
 
-import com.torch.launcher.R
 import com.tencent.mmkv.MMKV
+import com.torch.launcher.R
 
 class PlayerProfile {
 

@@ -1,11 +1,11 @@
 package com.torch.launcher.core.terracotta
 
 import android.content.Context
+import java.io.File
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.concurrent.TimeUnit
-import java.io.IOException
 
 /**
  * 陶瓦守护进程管理：把 assets 里的静态 BIN 释放到 app 私有目录并以独立进程启动，

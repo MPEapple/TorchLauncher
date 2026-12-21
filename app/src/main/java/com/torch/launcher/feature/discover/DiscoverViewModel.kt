@@ -13,13 +13,13 @@ import com.torch.launcher.core.install.InstallStage
 import com.torch.launcher.core.install.loader.LoaderCatalog
 import com.torch.launcher.core.instance.Instance
 import com.torch.launcher.core.version.VersionEntry
+import java.io.File
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.File
 
 data class DiscoverUi(
     val loading: Boolean = true,

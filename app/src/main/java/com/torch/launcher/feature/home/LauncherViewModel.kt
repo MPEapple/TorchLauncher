@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.instance.Instance
 import com.torch.launcher.core.version.VersionEntry
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,7 +14,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 data class LocalVersion(
     val id: String,

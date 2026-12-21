@@ -1,7 +1,5 @@
 package com.torch.launcher.ui.theme
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import android.app.Activity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -15,6 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import com.torch.launcher.ui.theme.TorchPalette
 
 private val Dark = darkColorScheme(
     primary = Color(0xFFA8C7FA),

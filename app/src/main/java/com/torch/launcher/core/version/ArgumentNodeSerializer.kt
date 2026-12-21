@@ -1,5 +1,6 @@
 package com.torch.launcher.core.version
 
+import com.torch.launcher.core.CoreMessages
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
@@ -16,7 +17,6 @@ import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
-import com.torch.launcher.core.CoreMessages
 
 object ArgumentNodeSerializer : KSerializer<ArgumentNode> {
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor("ArgumentNode")

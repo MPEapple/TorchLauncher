@@ -1,7 +1,5 @@
 package com.torch.launcher.ui
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -72,6 +70,7 @@ import com.torch.launcher.feature.resource.PackScreen
 import com.torch.launcher.feature.settings.SettingsScreen
 import com.torch.launcher.feature.skin.SkinStealerScreen
 import com.torch.launcher.feature.skin.SkinWardrobeScreen
+import com.torch.launcher.ui.theme.TorchPalette
 
 private const val TAB_FEED = 0
 private const val TAB_FRIENDS = 1

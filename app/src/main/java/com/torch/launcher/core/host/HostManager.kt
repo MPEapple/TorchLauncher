@@ -1,19 +1,19 @@
 package com.torch.launcher.core.host
 
-import com.torch.launcher.core.AppJson
 import com.oracle.dalvik.VMLauncher
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.download.FileDownloader
 import com.torch.launcher.core.network.Mirror
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.runtime.JreManager
 import com.torch.launcher.core.util.Paths
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
 
 /**
  * 手机端开服管理：下载服务端核心、生成配置、用内置 JRE 启动、控制台。

@@ -1,11 +1,11 @@
 package com.torch.launcher.core.resource
 
 import com.torch.launcher.core.AppJson
+import java.io.File
+import java.util.zip.ZipFile
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
-import java.util.zip.ZipFile
 
 class PackScanner {
 

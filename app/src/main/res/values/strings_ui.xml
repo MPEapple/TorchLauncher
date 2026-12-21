@@ -16,7 +16,7 @@
     <string name="detail_instance_missing">实例不存在</string>
     <string name="detail_label_version">游戏版本</string>
     <string name="detail_label_loader">加载器</string>
-<string name="detail_label_memory">内存</string>
+    <string name="detail_label_memory">内存</string>
     <string name="detail_label_isolation">版本隔离</string>
     <string name="detail_isolation_on">开启（实例独立目录）</string>
     <string name="detail_label_created">创建时间</string>
@@ -86,13 +86,13 @@
     <string name="settings_resolution_hint">0 表示跟随屏幕</string>
 
     <string name="action_close">关闭</string>
-<string name="manage_title">版本管理</string>
+    <string name="manage_title">版本管理</string>
     <string name="manage_empty">还没有已安装的版本</string>
     <string name="manage_size">%1$d MB</string>
     <string name="manage_delete">删除版本文件</string>
     <string name="manage_delete_body">只删版本目录里的文件，实例记录保留</string>
     <string name="manage_confirm">删除</string>
-<string name="game_preparing">正在准备…</string>
+    <string name="game_preparing">正在准备…</string>
     <string name="game_installing">正在安装：%1$s %2$s</string>
     <string name="game_starting">正在启动 JVM…</string>
     <string name="game_exited">游戏已退出（code %1$d）</string>
@@ -106,24 +106,22 @@
     <string name="stage_natives">校验原生库</string>
     <string name="stage_done">完成</string>
     <string name="editor_title">布局编辑</string>
-    <string name="editor_add">添加</string>
     <string name="editor_delete">删除</string>
-<string name="editor_save">保存</string>
     <string name="editor_save_as">另存为</string>
-<string name="editor_none">没有选中控件</string>
+    <string name="editor_none">没有选中控件</string>
     <string name="editor_section_size">大小</string>
     <string name="editor_section_binding">绑定</string>
-<string name="editor_binding_keys">按键</string>
-<string name="editor_pick_key">选择按键</string>
+    <string name="editor_binding_keys">按键</string>
+    <string name="editor_pick_key">选择按键</string>
     <string name="editor_add_button">按钮</string>
     <string name="editor_add_stick">摇杆</string>
     <string name="editor_add_dpad">方向键</string>
     <string name="editor_add_touchpad">触控板</string>
     <string name="editor_add_slider">滑条</string>
-<string name="editor_delete_confirm">删除这个控件？</string>
+    <string name="editor_delete_confirm">删除这个控件？</string>
     <string name="menu_resume">继续游戏</string>
     <string name="menu_layout">布局</string>
-<string name="menu_exit">退出</string>
+    <string name="menu_exit">退出</string>
     <string name="menu_screenshot">截图</string>
     <string name="editor_add_itembar">物品栏</string>
     <string name="widget_button">按钮</string>
@@ -198,7 +196,7 @@
     <string name="detail_seed">种子 %1$s</string>
     <string name="discover_title">下载</string>
     <string name="discover_search">搜索版本</string>
-<string name="discover_loader">加载器</string>
+    <string name="discover_loader">加载器</string>
     <string name="discover_loader_fetch">获取 %1$s 版本</string>
     <string name="discover_loader_empty">这个游戏版本没有可用的 %1$s</string>
     <string name="discover_version">版本</string>
@@ -226,10 +224,9 @@
     <string name="editor_height">高 %1$.2f</string>
     <string name="menu_title">菜单</string>
     <string name="menu_sensitivity">视角灵敏度 %1$.2f</string>
-<string name="nt_skin">皮肤</string>
+    <string name="nt_skin">皮肤</string>
     <string name="nt_single">单人游戏</string>
-    <string name="nt_friend">朋友联机</string>
-<string name="nt_last_play">上次游玩</string>
+    <string name="nt_last_play">上次游玩</string>
     <string name="nt_no_save">还没有存档</string>
     <string name="nt_no_save_hint">先装一个版本再回来</string>
     <string name="nt_launch">启动</string>
@@ -242,7 +239,7 @@
     <string name="feed_empty">暂无公告</string>
     <string name="lmarket_src_github">GitHub</string>
     <string name="lmarket_src_mirror">国内镜像</string>
-<string name="nt_continue">继续游戏</string>
+    <string name="nt_continue">继续游戏</string>
 
     <string name="lobby_sub_room">房间</string>
     <string name="lobby_sub_server">服务器</string>

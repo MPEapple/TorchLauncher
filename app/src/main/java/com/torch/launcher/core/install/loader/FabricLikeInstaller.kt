@@ -9,10 +9,10 @@ import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
 import com.torch.launcher.core.version.Library
 import com.torch.launcher.core.version.VersionJson
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.io.File
 
 class FabricLikeInstaller(
     private val http: TorchHttp,

@@ -1,14 +1,14 @@
 package com.torch.launcher.core.version
 
 import com.torch.launcher.core.AppJson
+import com.torch.launcher.core.CoreMessages
 import com.torch.launcher.core.network.Mirror
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.io.File
-import com.torch.launcher.core.CoreMessages
 
 class VersionRepository(
     private val http: TorchHttp,

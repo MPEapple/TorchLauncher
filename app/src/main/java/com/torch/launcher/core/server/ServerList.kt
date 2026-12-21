@@ -2,6 +2,8 @@ package com.torch.launcher.core.server
 
 import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.protocol.ServerPing
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -11,8 +13,6 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.File
-import java.util.UUID
 
 class ServerList(private val file: File) {
 

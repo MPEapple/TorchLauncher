@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.skin
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.SkinSources
+import com.torch.launcher.ui.theme.TorchPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

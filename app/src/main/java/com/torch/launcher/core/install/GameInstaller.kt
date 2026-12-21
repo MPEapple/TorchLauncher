@@ -1,21 +1,24 @@
 package com.torch.launcher.core.install
 
-import com.torch.launcher.core.AppJson
 import android.content.Context
-import com.torch.launcher.core.DirName
-import com.torch.launcher.core.Defaults
-import com.torch.launcher.core.network.Mirror
-import com.torch.launcher.core.network.UpstreamHost
+import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.CoreMessages
+import com.torch.launcher.core.Defaults
+import com.torch.launcher.core.DirName
 import com.torch.launcher.core.download.DownloadQueue
 import com.torch.launcher.core.download.FileDownloader
+import com.torch.launcher.core.network.Mirror
 import com.torch.launcher.core.network.TorchHttp
+import com.torch.launcher.core.network.UpstreamHost
 import com.torch.launcher.core.util.Paths
 import com.torch.launcher.core.version.Env
 import com.torch.launcher.core.version.JreCatalog
 import com.torch.launcher.core.version.RuleEvaluator
 import com.torch.launcher.core.version.VersionJson
 import com.torch.launcher.core.version.VersionRepository
+import java.io.File
+import java.security.MessageDigest
+import java.util.zip.ZipInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -27,9 +30,6 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
-import java.security.MessageDigest
-import java.util.zip.ZipInputStream
 
 class GameInstaller(
     private val ctx: Context,

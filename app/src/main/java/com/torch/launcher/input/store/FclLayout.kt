@@ -7,13 +7,13 @@ import com.torch.launcher.input.model.Group
 import com.torch.launcher.input.model.Layout
 import com.torch.launcher.input.model.Style
 import com.torch.launcher.input.model.Widget
+import java.util.UUID
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.util.UUID
 
 object FclLayout {
 

@@ -1,14 +1,14 @@
 package com.torch.launcher.core.runtime
 
 import android.content.Context
+import com.torch.launcher.core.Defaults
+import com.torch.launcher.core.FileName
 import com.torch.launcher.core.util.Paths
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.tukaani.xz.XZInputStream
-import com.torch.launcher.core.Defaults
-import com.torch.launcher.core.FileName
-import java.io.File
 
 class JreManager(
     private val ctx: Context,

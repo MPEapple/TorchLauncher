@@ -5,6 +5,8 @@ import com.torch.launcher.core.download.FileDownloader
 import com.torch.launcher.core.network.ContentMirror
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
+import java.io.File
+import java.io.IOException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -12,8 +14,6 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
-import java.io.IOException
 
 /**
  * 内容仓库：从 Modrinth（经 MCIM 镜像）搜索并下载模组 / 光影 / 资源包 / 数据包。

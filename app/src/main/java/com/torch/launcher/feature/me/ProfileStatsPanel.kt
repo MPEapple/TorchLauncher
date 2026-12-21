@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.me
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,6 +30,7 @@ import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.profile.Achievement
 import com.torch.launcher.core.profile.Stats
+import com.torch.launcher.ui.theme.TorchPalette
 
 private val Cream = TorchPalette.Paper
 private val Wood = TorchPalette.WoodEdge

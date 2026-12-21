@@ -1,6 +1,5 @@
 package com.torch.launcher.feature.netease
 
-import com.torch.launcher.core.AppJson
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
+import com.torch.launcher.core.AppJson
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json

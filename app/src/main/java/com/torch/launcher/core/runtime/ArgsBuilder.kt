@@ -1,10 +1,10 @@
 package com.torch.launcher.core.runtime
 
+import com.torch.launcher.core.Defaults
+import com.torch.launcher.core.Protocol
 import com.torch.launcher.core.version.Env
 import com.torch.launcher.core.version.Library
 import com.torch.launcher.core.version.RuleEvaluator
-import com.torch.launcher.core.Defaults
-import com.torch.launcher.core.Protocol
 import com.torch.launcher.core.version.VersionJson
 import java.io.File
 

@@ -1,7 +1,9 @@
 package com.torch.launcher.core.lobby
 
-import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.AppGraph
+import com.torch.launcher.core.AppJson
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
@@ -10,8 +12,6 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 class LobbyApi(
     private val baseUrl: String,

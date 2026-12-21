@@ -3,7 +3,6 @@ package com.torch.launcher.input.editor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import com.torch.launcher.input.model.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.torch.launcher.R
 import com.torch.launcher.input.GlfwKey
 import com.torch.launcher.input.model.Binding
+import com.torch.launcher.input.model.Box
 import com.torch.launcher.input.model.Dim
 import com.torch.launcher.input.model.Layout
 import com.torch.launcher.input.model.Widget

@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.lobby
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.torch.launcher.core.lobby.SocialProfile
+import com.torch.launcher.ui.theme.TorchPalette
 
 // 木牌风：与联机页同一套色，不另起 Material 通用卡片。
 private val SignWood = TorchPalette.Wood

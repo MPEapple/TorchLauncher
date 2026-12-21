@@ -1,9 +1,9 @@
 package com.torch.launcher.core.lobby
 
 import com.tencent.mmkv.MMKV
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import java.util.UUID
 
 /**
  * 大厅会话。陶瓦架构下服务端只做协调，连接由陶瓦按 4 位房间码建立，

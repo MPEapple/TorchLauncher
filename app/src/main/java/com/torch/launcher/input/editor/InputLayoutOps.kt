@@ -4,8 +4,8 @@ import androidx.compose.material3.Slider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.torch.launcher.input.GlfwKey
-import com.torch.launcher.input.model.Box
 import com.torch.launcher.input.model.Binding
+import com.torch.launcher.input.model.Box
 import com.torch.launcher.input.model.Dim
 import com.torch.launcher.input.model.Layout
 import com.torch.launcher.input.model.StickFeel

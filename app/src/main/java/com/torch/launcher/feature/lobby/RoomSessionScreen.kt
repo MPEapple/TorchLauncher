@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.lobby
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,14 +31,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.torch.launcher.R
 import com.torch.launcher.core.lobby.LinkMode
 import com.torch.launcher.core.lobby.RoomCode
-import androidx.compose.ui.res.stringResource
-import com.torch.launcher.R
+import com.torch.launcher.ui.theme.TorchPalette
 
 private val WoodDark = TorchPalette.Wood
 private val CardBg = TorchPalette.TabPaper

@@ -27,17 +27,16 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,13 +45,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.torch.launcher.R
-import com.torch.launcher.feature.lobby.LobbyAgreementDialog
-import com.torch.launcher.feature.lobby.LobbyGate
-import com.torch.launcher.feature.lobby.TextViewer
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.Defaults
 import com.torch.launcher.core.network.Mirror
 import com.torch.launcher.core.runtime.RendererSpec
+import com.torch.launcher.feature.lobby.LobbyAgreementDialog
+import com.torch.launcher.feature.lobby.LobbyGate
+import com.torch.launcher.feature.lobby.TextViewer
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

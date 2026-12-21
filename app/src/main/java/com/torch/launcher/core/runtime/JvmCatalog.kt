@@ -3,6 +3,7 @@ package com.torch.launcher.core.runtime
 import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -11,7 +12,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
 
 class JvmCatalog(
     private val http: TorchHttp,

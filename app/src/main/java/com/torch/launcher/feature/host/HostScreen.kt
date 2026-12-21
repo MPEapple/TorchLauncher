@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.host
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,16 +36,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
 import com.torch.launcher.core.host.HostManager
+import com.torch.launcher.ui.theme.TorchPalette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.ui.res.stringResource
-import com.torch.launcher.R
 
 private val Cream = TorchPalette.Paper
 private val Wood = TorchPalette.WoodEdge

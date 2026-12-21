@@ -1,7 +1,5 @@
 package com.torch.launcher.core.install.loader
 
-import java.util.concurrent.TimeUnit
-
 import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.CoreMessages
 import com.torch.launcher.core.download.DownloadQueue
@@ -10,6 +8,9 @@ import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
 import com.torch.launcher.core.version.Library
 import com.torch.launcher.core.version.VersionJson
+import java.io.File
+import java.util.concurrent.TimeUnit
+import java.util.zip.ZipFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -20,8 +21,6 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
-import java.util.zip.ZipFile
 
 class ForgeLikeInstaller(
     private val http: TorchHttp,

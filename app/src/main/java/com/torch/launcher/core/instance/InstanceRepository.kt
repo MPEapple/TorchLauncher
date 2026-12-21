@@ -1,12 +1,12 @@
 package com.torch.launcher.core.instance
 
+import android.util.Log
 import com.torch.launcher.core.AppJsonPretty
 import com.torch.launcher.core.util.Paths
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import android.util.Log
-import java.io.File
 
 private const val TAG = "InstanceRepository"
 

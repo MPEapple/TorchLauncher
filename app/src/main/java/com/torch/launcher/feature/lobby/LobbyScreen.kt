@@ -1,10 +1,7 @@
 package com.torch.launcher.feature.lobby
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -49,18 +46,20 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.torch.launcher.R
 import com.torch.launcher.core.protocol.ServerPing
 import com.torch.launcher.core.server.ServerList
 import com.torch.launcher.feature.server.ServerUi
 import com.torch.launcher.feature.server.ServerViewModel
-import androidx.compose.ui.res.stringResource
+import com.torch.launcher.ui.theme.TorchPalette
 
 private val Cream = TorchPalette.Paper
 private val Wood = TorchPalette.WoodEdge

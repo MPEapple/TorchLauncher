@@ -1,12 +1,12 @@
 package com.torch.launcher.core.instance
 
 import com.torch.launcher.core.AppJsonPretty
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 class InstanceArchive(private val json: Json = AppJsonPretty) {
 

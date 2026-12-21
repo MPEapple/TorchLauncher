@@ -1,7 +1,5 @@
 package com.torch.launcher.feature.lobby
 
-import com.torch.launcher.ui.theme.TorchPalette
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.torch.launcher.core.lobby.RoomCode
+import com.torch.launcher.ui.theme.TorchPalette
 
 @Composable
 fun RoomCodeEntry(

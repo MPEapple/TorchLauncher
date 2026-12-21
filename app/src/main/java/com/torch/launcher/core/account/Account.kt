@@ -1,7 +1,7 @@
 package com.torch.launcher.core.account
 
-import kotlinx.serialization.Serializable
 import java.security.MessageDigest
+import kotlinx.serialization.Serializable
 
 @Serializable
 data class Account(

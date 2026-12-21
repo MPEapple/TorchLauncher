@@ -6,6 +6,8 @@ import com.torch.launcher.core.download.DownloadQueue
 import com.torch.launcher.core.network.ContentMirror
 import com.torch.launcher.core.network.TorchHttp
 import com.torch.launcher.core.util.Paths
+import java.io.File
+import java.util.zip.ZipFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -15,8 +17,6 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
-import java.util.zip.ZipFile
 
 class ModpackImporter(
     private val http: TorchHttp,

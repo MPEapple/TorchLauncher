@@ -2,6 +2,7 @@ package com.torch.launcher.core.account
 
 import com.torch.launcher.core.AppJson
 import com.torch.launcher.core.network.TorchHttp
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -15,7 +16,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
-import java.util.concurrent.TimeUnit
 
 class MicrosoftAuth(private val http: TorchHttp) {
 

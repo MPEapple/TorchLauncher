@@ -37,14 +37,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.torch.launcher.R
 import com.torch.launcher.core.AppGraph
-import com.torch.launcher.core.instance.InstanceArchive
 import com.torch.launcher.core.instance.Instance
+import com.torch.launcher.core.instance.InstanceArchive
 import com.torch.launcher.core.mod.ModRepository
 import com.torch.launcher.core.save.SaveRepository
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 private val TAB_RES = listOf(
     R.string.detail_tab_overview,
