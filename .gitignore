@@ -30,3 +30,7 @@ local.properties
 .idea/
 *.iml
 .vscode/
+
+# 发布密钥与口令，只留在本机
+signing/
+*.jks

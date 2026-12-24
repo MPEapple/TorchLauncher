@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -6,6 +8,12 @@ plugins {
 }
 
 val uiShell = (findProperty("uiShell") as String?) == "1"
+
+// 发布签名：密钥与口令放在 signing/keystore.properties，不进仓库
+val keystoreProps = Properties().apply {
+    val file = rootProject.file("signing/keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
 @Suppress("UNUSED_VARIABLE")
 
 
@@ -19,9 +27,23 @@ android {
         versionCode = 202
         versionName = "2.0.2"
     }
+    signingConfigs {
+        if (keystoreProps.isNotEmpty()) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
     buildTypes {
         // 项目 Apache-2.0 全开源，混淆/加密无意义，release 与 debug 一样不混淆。
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            // 没给密钥时仍出未签名包，CI 之类没有密钥的场景不会因此失败
+            if (keystoreProps.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
+        }
         debug { isMinifyEnabled = false }
     }
     compileOptions {
